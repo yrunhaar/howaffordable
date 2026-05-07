@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1.0, changeFrequency: "weekly" },
     { path: "/compare", priority: 0.8, changeFrequency: "weekly" },
     { path: "/decades", priority: 0.85, changeFrequency: "monthly" },
+    { path: "/map", priority: 0.9, changeFrequency: "weekly" },
     { path: "/rent-vs-buy", priority: 0.85, changeFrequency: "monthly" },
     { path: "/cities", priority: 0.85, changeFrequency: "monthly" },
     { path: "/mortgage-types", priority: 0.85, changeFrequency: "monthly" },

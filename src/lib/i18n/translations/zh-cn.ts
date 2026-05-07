@@ -14,6 +14,7 @@ export const zhCn: Dictionary = {
     home: "可负担吗？",
     compare: "比较国家",
     report: "Report",
+    map: "Map",
     methodology: "方法论",
     faq: "常见问题",
     about: "关于",
@@ -25,6 +26,20 @@ export const zhCn: Dictionary = {
     subheadline:
       "输入收入和储蓄。输出你能负担的房价、攒够首付要多久，以及和1990年的对比。",
     chooseCountryLabel: "你住在哪里？",
+  },
+  map: {
+    title: "World map of housing affordability",
+    subtitle:
+      "Price-to-income ratio by country. Tap or click any country for the full breakdown — median home price, median income, mortgage rate, historical trajectory, and how it compares to the OECD long-term norm.",
+    metricPriceToIncome: "Price-to-income",
+    metricMortgageRate: "Mortgage rate",
+    metricMedianPrice: "Median home price (USD-equiv)",
+    legendLow: "More affordable",
+    legendHigh: "Less affordable",
+    noDataLabel: "No data",
+    source: "Median prices and incomes from OECD Affordable Housing Database and BIS Selected Property Price Series. Mortgage rates from ECB / Federal Reserve / Bank of England / national central banks.",
+    previewTitle: "Where countries sit on the affordability map",
+    previewCta: "Open the full map",
   },
   country: {
     headlineTemplate: "你在{country}能买得起房吗？",

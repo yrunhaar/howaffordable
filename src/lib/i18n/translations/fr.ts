@@ -14,6 +14,7 @@ export const fr: Dictionary = {
     home: "À quel point abordable ?",
     compare: "Comparer les pays",
     report: "Report",
+    map: "Map",
     methodology: "Méthodologie",
     faq: "FAQ",
     about: "À propos",
@@ -25,6 +26,20 @@ export const fr: Dictionary = {
     subheadline:
       "Revenus et épargne en entrée. En sortie : prix de logement abordable, années pour réunir l'apport et comparaison avec 1990.",
     chooseCountryLabel: "Où vivez-vous ?",
+  },
+  map: {
+    title: "World map of housing affordability",
+    subtitle:
+      "Price-to-income ratio by country. Tap or click any country for the full breakdown — median home price, median income, mortgage rate, historical trajectory, and how it compares to the OECD long-term norm.",
+    metricPriceToIncome: "Price-to-income",
+    metricMortgageRate: "Mortgage rate",
+    metricMedianPrice: "Median home price (USD-equiv)",
+    legendLow: "More affordable",
+    legendHigh: "Less affordable",
+    noDataLabel: "No data",
+    source: "Median prices and incomes from OECD Affordable Housing Database and BIS Selected Property Price Series. Mortgage rates from ECB / Federal Reserve / Bank of England / national central banks.",
+    previewTitle: "Where countries sit on the affordability map",
+    previewCta: "Open the full map",
   },
   country: {
     headlineTemplate: "Pouvez-vous vous offrir un logement en {country} ?",

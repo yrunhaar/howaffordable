@@ -14,6 +14,7 @@ export const de: Dictionary = {
     home: "Wie bezahlbar?",
     compare: "Länder vergleichen",
     report: "Report",
+    map: "Map",
     methodology: "Methodik",
     faq: "FAQ",
     about: "Über",
@@ -25,6 +26,20 @@ export const de: Dictionary = {
     subheadline:
       "Einkommen und Ersparnisse rein. Bezahlbarer Hauspreis, Jahre bis zur Anzahlung und der Vergleich mit 1990 raus.",
     chooseCountryLabel: "Wo wohnen Sie?",
+  },
+  map: {
+    title: "World map of housing affordability",
+    subtitle:
+      "Price-to-income ratio by country. Tap or click any country for the full breakdown — median home price, median income, mortgage rate, historical trajectory, and how it compares to the OECD long-term norm.",
+    metricPriceToIncome: "Price-to-income",
+    metricMortgageRate: "Mortgage rate",
+    metricMedianPrice: "Median home price (USD-equiv)",
+    legendLow: "More affordable",
+    legendHigh: "Less affordable",
+    noDataLabel: "No data",
+    source: "Median prices and incomes from OECD Affordable Housing Database and BIS Selected Property Price Series. Mortgage rates from ECB / Federal Reserve / Bank of England / national central banks.",
+    previewTitle: "Where countries sit on the affordability map",
+    previewCta: "Open the full map",
   },
   country: {
     headlineTemplate: "Können Sie sich ein Haus in {country} leisten?",

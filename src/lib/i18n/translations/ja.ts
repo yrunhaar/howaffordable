@@ -14,6 +14,7 @@ export const ja: Dictionary = {
     home: "どれくらい手頃？",
     compare: "国を比較",
     report: "Report",
+    map: "Map",
     methodology: "方法論",
     faq: "FAQ",
     about: "概要",
@@ -25,6 +26,20 @@ export const ja: Dictionary = {
     subheadline:
       "収入と貯蓄を入れる。買える家の価格、頭金までの年数、1990年との比較が出ます。",
     chooseCountryLabel: "お住まいはどこですか？",
+  },
+  map: {
+    title: "World map of housing affordability",
+    subtitle:
+      "Price-to-income ratio by country. Tap or click any country for the full breakdown — median home price, median income, mortgage rate, historical trajectory, and how it compares to the OECD long-term norm.",
+    metricPriceToIncome: "Price-to-income",
+    metricMortgageRate: "Mortgage rate",
+    metricMedianPrice: "Median home price (USD-equiv)",
+    legendLow: "More affordable",
+    legendHigh: "Less affordable",
+    noDataLabel: "No data",
+    source: "Median prices and incomes from OECD Affordable Housing Database and BIS Selected Property Price Series. Mortgage rates from ECB / Federal Reserve / Bank of England / national central banks.",
+    previewTitle: "Where countries sit on the affordability map",
+    previewCta: "Open the full map",
   },
   country: {
     headlineTemplate: "{country}で家を買えますか？",

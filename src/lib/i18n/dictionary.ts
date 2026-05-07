@@ -15,6 +15,7 @@ export interface Dictionary {
     readonly home: string;
     readonly compare: string;
     readonly report: string;
+    readonly map: string;
     readonly methodology: string;
     readonly faq: string;
     readonly about: string;
@@ -25,6 +26,20 @@ export interface Dictionary {
     readonly headline: string;
     readonly subheadline: string;
     readonly chooseCountryLabel: string;
+  };
+  /** World map page (`/map`) strings. */
+  readonly map: {
+    readonly title: string;
+    readonly subtitle: string;
+    readonly metricPriceToIncome: string;
+    readonly metricMortgageRate: string;
+    readonly metricMedianPrice: string;
+    readonly legendLow: string;
+    readonly legendHigh: string;
+    readonly noDataLabel: string;
+    readonly source: string;
+    readonly previewTitle: string;
+    readonly previewCta: string;
   };
   /** Country-landing page (`/{country}`) strings. */
   readonly country: {

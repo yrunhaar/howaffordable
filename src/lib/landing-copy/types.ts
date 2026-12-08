@@ -9,8 +9,8 @@ export interface LandingCopy {
   readonly description: string;
   readonly answer: string;
   readonly sections: readonly CopySection[];
-  /** Page-specific FAQ (English); other locales use the shared FAQ. */
-  readonly faq?: readonly CopyFaq[];
+  /** Page-specific FAQ (at least 5 questions). */
+  readonly faq: readonly CopyFaq[];
 }
 export type LandingSlug =
   | "how-much-house-can-i-afford" | "mortgage-on-my-salary" | "years-to-buy-a-house" | "will-i-ever-afford-a-house"

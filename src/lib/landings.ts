@@ -3,7 +3,7 @@ import type { IntentLink, IntentSection } from "@family/ui/IntentLanding";
 import type { FaqItem } from "@family/ui/Faq";
 import { interpolate } from "@/lib/i18n";
 import type { CalcPreset } from "@/lib/landing-preset";
-import { REFERENCE_COUNTRY, buildTable, figures, nameIn, rankedByRatio, type TableKind } from "@/lib/landing-figures";
+import { CALCULATOR_DEFAULT, REFERENCE_COUNTRY, buildTable, figures, nameIn, rankedByRatio, type TableKind } from "@/lib/landing-figures";
 import { EN_A } from "@/lib/landing-copy/en-a";
 import { EN_B } from "@/lib/landing-copy/en-b";
 import { LOCAL_COPY } from "@/lib/landing-copy/local";
@@ -68,23 +68,23 @@ export function buildLanding(slug: LandingSlug, locale: LocaleCode, guideTitle: 
   const def = LANDING_DEFS[slug];
   const ui = LANDING_UI[locale];
   const copy: LandingCopy = locale === "en" ? EN[slug] : LOCAL_COPY[locale][slug];
-  const country = REFERENCE_COUNTRY[locale];
+  const reference = REFERENCE_COUNTRY[locale];
+  const country = reference ?? CALCULATOR_DEFAULT;
   const v = figures(country, locale, def.preset);
   const table = (kind: TableKind) => buildTable(kind, locale, def.preset, ui.table);
-  const sections: IntentSection[] = copy.sections.map((s, i) => {
-    const kind = s.table ?? (locale !== "en" && i === copy.sections.length - 1 ? def.table : undefined);
+  const sections: IntentSection[] = copy.sections.map((s) => {
+    const kind = s.table;
     return { heading: fill(s.heading, v), paragraphs: s.paragraphs.map((p) => fill(p, v)), ...(kind ? { table: table(kind) } : {}) };
   });
-  const faqSource = copy.faq ?? ui.faq;
-  const faq: FaqItem[] = faqSource.map((f) => ({ question: fill(f.question, v), answer: fill(f.answer, v) }));
-  const ref = getCountryByIso2(country);
+  const faq: FaqItem[] = copy.faq.map((f) => ({ question: fill(f.question, v), answer: fill(f.answer, v) }));
+  const ref = reference ? getCountryByIso2(reference) : undefined;
   const best = rankedByRatio()[0];
   const bestSlug = getCountryByIso2(best)?.slug;
   const related: IntentLink[] = [
     { href: "/", label: ui.links.calculator },
     ...def.related.map((r) => ({ href: `/${r}`, label: (locale === "en" ? EN[r] : LOCAL_COPY[locale][r]).title })),
     ...def.guides.flatMap((g) => { const t = guideTitle(g); return t ? [{ href: `/guides/${g}`, label: t }] : []; }),
-    ...(ref ? [{ href: `/${ref.slug}`, label: nameIn(country, locale) }] : []),
+    ...(ref && reference ? [{ href: `/${ref.slug}`, label: nameIn(reference, locale) }] : []),
     ...(bestSlug && bestSlug !== ref?.slug ? [{ href: `/${bestSlug}`, label: nameIn(best, locale) }] : []),
     ...(locale === "en" ? def.insights.map((i) => ({ href: `/insights/${i}`, label: LINK_LABELS[`/insights/${i}`] ?? i })) : []),
     { href: "/methodology", label: ui.links.methodology },

@@ -14,10 +14,15 @@ const ratioOf = (c: CountryCode): number => COUNTRIES[c].medianHomePrice / COUNT
 export const rankedByRatio = (): readonly CountryCode[] => [...COUNTRY_CODES].sort((a, b) => ratioOf(a) - ratioOf(b));
 export const nameIn = (c: CountryCode, locale: LocaleCode): string => localizedCountryName(c, locale, COUNTRIES[c].name);
 
-/** The country a locale's landing copy refers to first (the calculator opens on it; the user can switch). */
-export const REFERENCE_COUNTRY: Readonly<Record<LocaleCode, CountryCode>> = {
-  en: "US", de: "BE", es: "PT", fr: "FR", it: "FR", pt: "PT", ja: "AU", "zh-cn": "AU",
-};
+/**
+ * The country a locale's landing copy refers to. Only where that country speaks the language and has
+ * data (en, fr, pt). Other locales get country-neutral copy and a multi-country table.
+ */
+export const REFERENCE_COUNTRY: Readonly<Partial<Record<LocaleCode, CountryCode>>> = { en: "US", fr: "FR", pt: "PT" };
+/** The country the embedded calculator opens on when a locale has no reference country (the user can switch). */
+export const CALCULATOR_DEFAULT: CountryCode = "US";
+/** Tokens that name one country's figures; country-neutral copy must not use them. */
+export const COUNTRY_TOKENS = ["c", "price", "income", "rate", "ratio", "max", "dep", "depAmt", "years", "pay", "burden", "delta", "firstYear", "firstRatio", "lastYear", "lastRatio", "period", "tenth"] as const;
 
 export function figures(code: CountryCode, locale: LocaleCode, preset: CalcPreset): Vars {
   const c = COUNTRIES[code];

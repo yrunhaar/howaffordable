@@ -7,6 +7,8 @@ import { QUOTES } from "@/lib/quotes";
 import { loadInsights } from "@family/insights/loader";
 import { presetInputs } from "@/lib/landing-preset";
 import { COUNTRIES } from "@/data/housing-data";
+import { COUNTRY_TOKENS, REFERENCE_COUNTRY } from "@/lib/landing-figures";
+import { LOCAL_COPY } from "@/lib/landing-copy/local";
 import { computeAffordability } from "@/lib/affordability";
 
 const title = () => "Guide";
@@ -23,12 +25,26 @@ describe("intent landings (thin-page gate)", () => {
         const l = buildLanding(slug, locale, title);
         expect(l.faq.length, `${locale} ${slug}`).toBeGreaterThanOrEqual(5);
         expect(l.sections.some((s) => (s.table?.rows.length ?? 0) >= 3), `${locale} ${slug}`).toBe(true);
-        expect(l.words, `${locale} ${slug}`).toBeGreaterThanOrEqual(locale === "en" ? 300 : 150);
+        expect(l.words, `${locale} ${slug}`).toBeGreaterThanOrEqual(locale === "en" ? 300 : 250);
         expect(l.related.length, `${locale} ${slug}`).toBeGreaterThanOrEqual(6);
         expect(l.description.length, `${locale} ${slug}`).toBeLessThanOrEqual(190);
         expect(JSON.stringify(l), `${locale} ${slug}`).not.toMatch(/\{\w+\}|\{\{|NaN|undefined|Infinity/);
         expect(seen.has(l.title), `${locale} ${slug} unique title`).toBe(false);
         seen.add(l.title);
+      }
+    });
+  }
+  it("uses a single reference country only where it speaks the language and has data", () => {
+    expect(REFERENCE_COUNTRY).toEqual({ en: "US", fr: "FR", pt: "PT" });
+  });
+  for (const locale of LOCALE_CODES.filter((l) => l !== "en" && !REFERENCE_COUNTRY[l])) {
+    it(`${locale}: country-neutral copy names no single country's figures`, () => {
+      const tokens = COUNTRY_TOKENS.map((t) => `{${t}}`);
+      for (const slug of LANDING_SLUGS) {
+        const raw = JSON.stringify(LOCAL_COPY[locale as Exclude<typeof locale, "en">][slug]);
+        for (const t of tokens) expect(raw.includes(t), `${locale} ${slug} ${t}`).toBe(false);
+        const l = buildLanding(slug, locale, title);
+        expect(l.sections.filter((s) => (s.table?.rows.length ?? 0) >= 10).length, `${locale} ${slug} multi-country table`).toBeGreaterThan(0);
       }
     });
   }

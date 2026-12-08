@@ -9,7 +9,7 @@ import { EN_B } from "@/lib/landing-copy/en-b";
 import { LOCAL_COPY } from "@/lib/landing-copy/local";
 import { LANDING_UI } from "@/lib/landing-copy/ui";
 import type { LandingCopy, LandingSlug } from "@/lib/landing-copy/types";
-import { LINK_LABELS } from "@/lib/insights";
+import { insights, LINK_LABELS } from "@/lib/insights";
 import { getCountryByIso2 } from "@family/i18n/countries";
 import type { LocaleCode } from "@family/i18n/locales";
 
@@ -86,7 +86,10 @@ export function buildLanding(slug: LandingSlug, locale: LocaleCode, guideTitle: 
     ...def.guides.flatMap((g) => { const t = guideTitle(g); return t ? [{ href: `/guides/${g}`, label: t }] : []; }),
     ...(ref && reference ? [{ href: `/${ref.slug}`, label: nameIn(reference, locale) }] : []),
     ...(bestSlug && bestSlug !== ref?.slug ? [{ href: `/${bestSlug}`, label: nameIn(best, locale) }] : []),
-    ...(locale === "en" ? def.insights.map((i) => ({ href: `/insights/${i}`, label: LINK_LABELS[`/insights/${i}`] ?? i })) : []),
+    ...def.insights.flatMap((i) => {
+      const label = locale === "en" ? LINK_LABELS[`/insights/${i}`] ?? i : insights(locale).find((p) => p.slug === i)?.title;
+      return label ? [{ href: `/insights/${i}`, label }] : [];
+    }),
     { href: "/methodology", label: ui.links.methodology },
     { href: "/data", label: ui.links.data },
     { href: "https://howpoorami.org", label: ui.links.sister, external: true },

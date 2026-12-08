@@ -13,7 +13,8 @@ import { HISTORICAL_PRICE_TO_INCOME } from "@/data/historical-affordability";
 import { CATALOG } from "@/lib/catalog";
 import { sectionCopy, countryMetadata } from "@/lib/page-meta";
 import { loadGuides } from "@family/guides/loader";
-import { loadInsights, insightReviewed } from "@family/insights/loader";
+import { insightReviewed } from "@family/insights/loader";
+import { insightLocales, insights } from "@/lib/insights";
 import { LANDING_SLUGS, LANDINGS_UPDATED } from "@/lib/landings";
 import { landingFor } from "@/components/LandingPage";
 import { GUIDES_HUB } from "@/lib/guides-hub";
@@ -86,16 +87,16 @@ if (english.length > 0) {
   }
 }
 
-const insightPosts = loadInsights(process.cwd());
+const insightPosts = insights("en");
 if (insightPosts.length > 0) {
   entries.push({
-    key: "insights", kind: "insights-hub", path: "/insights", locales: ["en"], indexable: true,
+    key: "insights", kind: "insights-hub", path: "/insights", locales: [...insightLocales()], indexable: true,
     lastmod: insightPosts.map(insightReviewed).sort().at(-1) ?? TEMPLATE_VERSION, og: "own", title: "Insights", description: "Data-driven reads on how affordable homes are, built on official statistics.",
     datasets: [], facts: 0, words: 0, links: insightPosts.length,
   });
   for (const p of insightPosts) {
     entries.push({
-      key: `insights-${p.slug}`, kind: "insight", path: `/insights/${p.slug}`, locales: ["en"], indexable: true, lastmod: insightReviewed(p), og: "own",
+      key: `insights-${p.slug}`, kind: "insight", path: `/insights/${p.slug}`, locales: LOCALE_CODES.filter((l) => insights(l).some((t) => t.slug === p.slug)), indexable: true, lastmod: insightReviewed(p), og: "own",
       title: p.title, description: p.description, datasets: [], facts: 3, words: p.body.split(/\s+/).length, links: p.links.length,
     });
   }

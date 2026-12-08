@@ -1,27 +1,57 @@
-/** howaffordable insights: the shared engine plus this site's chrome. English only. */
-import { loadInsights, type Insight } from "@family/insights/loader";
+/** howaffordable insights: the shared engine plus this site's chrome, for every locale. Translations live in content/insights/<locale>/ and inherit date, links and bindings from the English post. */
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import matter from "gray-matter";
+import { loadInsights, parseInsight, type Insight } from "@family/insights/loader";
 import { INSIGHT_LABELS } from "@family/insights/labels";
 import type { InsightChrome } from "@family/insights/InsightArticle";
+import { LOCALE_CODES, type LocaleCode } from "@family/i18n/locales";
 import { buildMetadata } from "@family/seo/metadata";
 import { SITE_URL, SITE_OG_IMAGE } from "@/site.config";
-import { BRAND } from "@/lib/guides";
+import { getDictionary } from "@/lib/i18n";
+import { INSIGHTS_HUB_COPY } from "@/lib/insights-hub";
 import type { Metadata } from "next";
 
-let cache: readonly Insight[] | undefined;
-export function insights(): readonly Insight[] {
-  cache ??= loadInsights(process.cwd());
-  return cache;
+/** The In-short box renders plain text, so the markdown emphasis is dropped. */
+const plain = (p: Insight): Insight => ({ ...p, inShort: p.inShort.replace(/\*\*/g, "") });
+
+/** A translated post: its own slug, title, description and body, with every other field inherited from the English post. */
+export function parseLocaleInsight(raw: string, base: Insight, locale: LocaleCode): Insight {
+  const { data, content } = matter(raw);
+  const inherited = { type: base.type, dataYear: base.dataYear, bindings: base.bindings, links: base.links, date: base.date, reviewed: base.reviewed, draft: base.draft };
+  const merged = { ...Object.fromEntries(Object.entries(inherited).filter(([, v]) => v !== undefined)), ...data };
+  return parseInsight(matter.stringify(content, merged), locale);
 }
 
-export const INSIGHTS_HUB = {
-  title: "Insights: housing prices, incomes and mortgage rates",
-  description: "Data-driven reads on how affordable homes are, built on official statistics, with the source and year for every number.",
-  intro: "Short, sourced reads on what homes cost relative to incomes and interest rates. Every figure is bound to the data on this site, labelled with its year and linked to its source.",
-} as const;
+const cache = new Map<LocaleCode, readonly Insight[]>();
+export function insights(locale: LocaleCode = "en"): readonly Insight[] {
+  const hit = cache.get(locale);
+  if (hit) return hit;
+  const english = loadInsights(process.cwd()).map(plain);
+  let loaded: readonly Insight[] = english;
+  if (locale !== "en") {
+    const dir = join(process.cwd(), "content", "insights", locale);
+    loaded = !existsSync(dir) ? [] : readdirSync(dir).filter((f) => f.endsWith(".md")).flatMap((f) => {
+      const base = english.find((e) => `${e.slug}.md` === f);
+      if (!base) throw new Error(`insight ${locale}/${f}: no English original`);
+      return [plain(parseLocaleInsight(readFileSync(join(dir, f), "utf8"), base, locale))];
+    }).sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+  }
+  cache.set(locale, loaded);
+  return loaded;
+}
 
-export const insightChrome: InsightChrome = {
-  siteUrl: SITE_URL, brand: BRAND, ogImage: SITE_OG_IMAGE, logo: `${SITE_URL}${SITE_OG_IMAGE}`, labels: INSIGHT_LABELS.en,
-};
+/** Locales with at least one insight (English first). */
+export const insightLocales = (): readonly LocaleCode[] => LOCALE_CODES.filter((l) => insights(l).length > 0);
+/** Locales in which `slug` exists. */
+export const insightSlugLocales = (slug: string): readonly LocaleCode[] => LOCALE_CODES.filter((l) => insights(l).some((p) => p.slug === slug));
+
+export const INSIGHTS_HUB = INSIGHTS_HUB_COPY.en;
+
+export function insightChromeFor(locale: LocaleCode = "en"): InsightChrome {
+  return { siteUrl: SITE_URL, brand: getDictionary(locale).meta.siteTitle, ogImage: SITE_OG_IMAGE, logo: `${SITE_URL}${SITE_OG_IMAGE}`, labels: INSIGHT_LABELS[locale] };
+}
+export const insightChrome: InsightChrome = insightChromeFor("en");
 
 export const LINK_LABELS: Readonly<Record<string, string>> = {
   "/how-much-house-can-i-afford": "How much house can I afford?", "/mortgage-on-my-salary": "How much can I borrow on my salary?",
@@ -36,11 +66,18 @@ export const LINK_LABELS: Readonly<Record<string, string>> = {
   "/insights/rates-this-month": "Insight: mortgage rates this month", "howpoorami.org/insights/who-owns-what": "howpoorami.org: who owns what",
 };
 
-export function insightMetadata(p: Insight): Metadata {
-  const m = buildMetadata({ siteUrl: SITE_URL, brand: insightChrome.brand, locale: "en", defaultPath: `/insights/${p.slug}`, title: p.title, description: p.description, ogImage: `/og/en/insights-${p.slug}.png`, locales: ["en"] });
+export function insightMetadata(p: Insight, locale: LocaleCode = "en"): Metadata {
+  const m = buildMetadata({
+    siteUrl: SITE_URL, brand: insightChromeFor(locale).brand, locale, defaultPath: `/insights/${p.slug}`, title: p.title, description: p.description,
+    ogImage: `/og/en/insights-${p.slug}.png`, locales: insightSlugLocales(p.slug),
+  });
   return { ...m, openGraph: { ...m.openGraph, type: "article", publishedTime: p.date, modifiedTime: p.reviewed ?? p.date } };
 }
 
-export function insightsHubMetadata(): Metadata {
-  return buildMetadata({ siteUrl: SITE_URL, brand: insightChrome.brand, locale: "en", defaultPath: "/insights", title: INSIGHTS_HUB.title, description: INSIGHTS_HUB.description, ogImage: "/og/en/insights.png", locales: ["en"] });
+export function insightsHubMetadata(locale: LocaleCode = "en"): Metadata {
+  const c = INSIGHTS_HUB_COPY[locale];
+  return buildMetadata({
+    siteUrl: SITE_URL, brand: insightChromeFor(locale).brand, locale, defaultPath: "/insights", title: c.title, description: c.description,
+    ogImage: "/og/en/insights.png", locales: insightLocales(),
+  });
 }

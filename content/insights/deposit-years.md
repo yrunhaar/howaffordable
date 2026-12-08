@@ -10,8 +10,8 @@ links: [/years-to-buy-a-house, /will-i-ever-afford-a-house, /guides/lending-limi
 
 # How long a deposit takes in 12 countries
 
-**In short:** if you could set aside 15% of a typical yearly income, a 20% deposit on a typical home would take about
-**6 years** in the US and Finland and about **14 years** in Australia. The spread comes from two things: how many years of income a
+**In short:** if you could set aside 20% of a typical yearly income, a 20% deposit on a typical home would take about
+**4.5 years** in the US and Finland and about **10.7 years** in Australia. The spread comes from two things: how many years of income a
 home costs, and how large a deposit lenders ask for.
 
 ## The arithmetic

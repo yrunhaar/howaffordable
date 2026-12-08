@@ -5,6 +5,7 @@ import { CHROME } from "@family/i18n/chrome";
 import { localePath } from "@family/i18n/urls";
 import { SiteFooter, type FooterColumn, type FooterLink } from "@family/layout/SiteFooter";
 import { LOCALES } from "@family/i18n/locales";
+import { INSIGHT_LABELS } from "@family/insights/labels";
 
 /** Build date stamped at module evaluation time (static export). */
 const BUILD_DATE = new Date();
@@ -29,7 +30,7 @@ export default function Footer() {
       title: chrome.explore,
       links: [
         { href: p("/"), label: t.nav.home },
-        
+        { href: p("/insights"), label: INSIGHT_LABELS[locale].insights },
         { href: p("/compare"), label: t.nav.compare },
         { href: p("/map"), label: t.nav.map },
         { href: p("/report"), label: t.nav.report },

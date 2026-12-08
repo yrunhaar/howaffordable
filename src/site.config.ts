@@ -7,6 +7,9 @@ import { COUNTRIES, type Country } from "@family/i18n/countries";
 import { createRouter } from "@family/i18n/routes";
 
 export const SITE_URL = "https://howaffordable.org";
+/** The one publisher string rendered on About and in the citation. */
+export const publisher = "an independent, non-commercial project";
+export const REPO_URL = "https://github.com/yrunhaar/howaffordable";
 export const SITE_OG_IMAGE = "/og/en/home.png";
 
 /** Sections that exist in every locale (English at `/x`, others at `/{locale}/x`). */

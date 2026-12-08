@@ -19,18 +19,21 @@ import { formatCurrency } from "@/lib/format";
 import { SITE_COPY } from "@/lib/i18n/site-copy";
 import { fmtPercent } from "@family/lib/format";
 import AffordabilityResultView from "./AffordabilityResultView";
+import { presetInputs, type CalcPreset } from "@/lib/landing-preset";
 
 interface Props {
   readonly initialCountry: CountryCode;
+  /** Landing-page starting point (savings, debt, term, savings rate); the home page passes none. */
+  readonly preset?: CalcPreset;
 }
 
-export default function AffordabilityCalculator({ initialCountry }: Props) {
+export default function AffordabilityCalculator({ initialCountry, preset }: Props) {
   const t = useDictionary();
   const { locale } = useLanguage();
   const copy = SITE_COPY[locale];
   const [countryCode, setCountryCode] = useState<CountryCode>(initialCountry);
   const country: CountryHousingData = COUNTRIES[countryCode];
-  const [inputs, setInputs] = useState<AffordabilityInputs>(() => defaultInputs(country));
+  const [inputs, setInputs] = useState<AffordabilityInputs>(() => (preset ? presetInputs(country, preset) : defaultInputs(country)));
   const [showResult, setShowResult] = useState(false);
 
   const result: AffordabilityResult = useMemo(() => computeAffordability(inputs, country), [inputs, country]);
@@ -39,7 +42,7 @@ export default function AffordabilityCalculator({ initialCountry }: Props) {
     if (code in COUNTRIES) {
       const next = code as CountryCode;
       setCountryCode(next);
-      setInputs((prev) => ({ ...prev, annualIncome: COUNTRIES[next].medianHouseholdIncome }));
+      setInputs((prev) => (preset ? presetInputs(COUNTRIES[next], preset) : { ...prev, annualIncome: COUNTRIES[next].medianHouseholdIncome }));
     }
   };
 

@@ -11,8 +11,12 @@ import { router } from "@/site.config";
 import { COUNTRIES } from "@/data/housing-data";
 import HomeClient from "@/components/HomeClient";
 import HomeTopics from "@/components/HomeTopics";
+import HomeOtherWays from "@/components/HomeOtherWays";
 import { UI_COPY } from "@family/i18n/ui-copy";
 import CountryHome from "@/components/CountryHome";
+import LandingPage from "@/components/LandingPage";
+import { LANDING_SLUGS, isLandingSlug } from "@/lib/landings";
+import { landingMetadata } from "@/lib/landing-meta";
 
 interface SlugPageProps {
   readonly params: Promise<{ slug: string }>;
@@ -25,13 +29,14 @@ interface SlugPageProps {
  * Country slugs are English names, so they never collide with locale codes.
  */
 export function generateStaticParams() {
-  return router.rootSlugParams();
+  return [...router.rootSlugParams(), ...LANDING_SLUGS.map((slug) => ({ slug }))];
 }
 
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: SlugPageProps): Promise<Metadata> {
   const { slug } = await params;
+  if (isLandingSlug(slug)) return landingMetadata(slug, "en");
   const route = router.resolve([slug]);
   if (!route) return {};
   if (route.kind === "home") return homeMetadata(route.locale);
@@ -40,6 +45,7 @@ export async function generateMetadata({ params }: SlugPageProps): Promise<Metad
 
 export default async function SlugPage({ params }: SlugPageProps) {
   const { slug } = await params;
+  if (isLandingSlug(slug)) return <LandingPage slug={slug} locale="en" />;
   const route = router.resolve([slug]);
   if (!route) notFound();
 
@@ -47,7 +53,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
     return (
       <>
         <JsonLd blocks={homeBlocks(route.locale)} />
-        <HomeClient initialCountry="US" topics={<HomeTopics locale={route.locale} />} />
+        <HomeClient initialCountry="US" topics={<><HomeTopics locale={route.locale} /><HomeOtherWays locale={route.locale} /></>} />
       </>
     );
   }

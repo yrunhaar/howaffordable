@@ -20,5 +20,5 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function LocaleAbout({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!isLocaleCode(slug)) notFound();
-  return <AboutContent />;
+  return <AboutContent locale={slug} />;
 }

@@ -10,6 +10,10 @@ import CountryGuideLinks from "@/components/CountryGuideLinks";
 import { router } from "@/site.config";
 import { COUNTRIES } from "@/data/housing-data";
 import CountryHome from "@/components/CountryHome";
+import LandingPage from "@/components/LandingPage";
+import { LANDING_SLUGS, isLandingSlug } from "@/lib/landings";
+import { landingMetadata } from "@/lib/landing-meta";
+import { LOCALE_CODES, isLocaleCode } from "@family/i18n/locales";
 
 interface ChildPageProps {
   readonly params: Promise<{ slug: string; child: string }>;
@@ -18,17 +22,20 @@ interface ChildPageProps {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return router.localeCountryParams();
+  const landings = LOCALE_CODES.filter((l) => l !== "en").flatMap((slug) => LANDING_SLUGS.map((child) => ({ slug, child })));
+  return [...router.localeCountryParams(), ...landings];
 }
 
 export async function generateMetadata({ params }: ChildPageProps): Promise<Metadata> {
   const { slug, child } = await params;
+  if (isLocaleCode(slug) && slug !== "en" && isLandingSlug(child)) return landingMetadata(child, slug);
   const route = router.resolve([slug, child]);
   return route?.countrySlug ? countryMetadata(route.locale, route.countrySlug) : {};
 }
 
 export default async function LocaleCountryPage({ params }: ChildPageProps) {
   const { slug, child } = await params;
+  if (isLocaleCode(slug) && slug !== "en" && isLandingSlug(child)) return <LandingPage slug={child} locale={slug} />;
   const route = router.resolve([slug, child]);
   const code = route?.countrySlug ? resolveCountryCode(route.countrySlug) : null;
   const country = route?.countrySlug ? getCountryBySlug(route.countrySlug) : undefined;

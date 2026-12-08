@@ -18,6 +18,10 @@ import { CalculatorShell } from "@family/ui/CalculatorShell";
 import { CountryCard, CountryGrid } from "@family/ui/CountryCard";
 import { Faq } from "@family/ui/Faq";
 import { ChevronRight } from "@family/icons";
+import { PurposeBlock } from "@family/ui/PurposeBlock";
+import { PullQuote } from "@family/ui/PullQuote";
+import { HOME_V2 } from "@/lib/i18n/home-v2";
+import { QUOTES } from "@/lib/quotes";
 
 interface Props {
   readonly initialCountry: CountryCode;
@@ -42,7 +46,7 @@ export default function HomeClient({ initialCountry, topics }: Props) {
   const leastAffordable = ranked[ranked.length - 1];
   const nameOf = (c: CountryCode): string => localizedCountryName(c, locale, COUNTRIES[c].name);
   const ratio = (n: number): string => fmtNumber(locale, n, 1);
-  const first = COUNTRIES[initialCountry];
+  const v2 = HOME_V2[locale];
 
   return (
     <main className="text-base sm:text-[1.0625rem]">
@@ -56,7 +60,7 @@ export default function HomeClient({ initialCountry, topics }: Props) {
             >
               {t.home.headline}
             </h1>
-            <p className="text-lead mt-6 max-w-[52ch]">{t.home.subheadline}</p>
+            <p className="text-lead mt-6 max-w-[52ch]">{v2.heroValue}</p>
             <dl data-teaser className="mt-8 flex flex-col gap-1 border-l-2 border-accent pl-4">
               <dt className="text-label text-fg-muted">{copy.teaserEyebrow}</dt>
               <dd className="num font-display text-4xl font-semibold text-accent-text sm:text-5xl">{ratio(GLOBAL_ANCHORS.panelAveragePriceToIncome)}{"×"}</dd>
@@ -87,6 +91,12 @@ export default function HomeClient({ initialCountry, topics }: Props) {
         </div>
       </section>
 
+      <PurposeBlock
+        id="why" heading={v2.purposeHeading} paragraphs={v2.purpose} learnHeading={v2.learnHeading} learn={v2.learn}
+        footer={<Link href={localePath(locale, "/about#what-we-believe")} className="font-medium text-accent-text underline-offset-2 hover:underline">{v2.aboutLink}</Link>}
+      />
+      <PullQuote {...QUOTES.udhr25} sourceLabel={v2.quoteSource} />
+
       <section className="container-page border-t border-hairline py-16 sm:py-20">
         <h2 className={`${H2} mb-3`}>{ui.exploreCountries}</h2>
         <p className="mb-8 text-sm text-fg-muted">
@@ -114,6 +124,8 @@ export default function HomeClient({ initialCountry, topics }: Props) {
           <ChevronRight size={16} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
         </Link>
       </section>
+
+      <PullQuote {...QUOTES.sdg111} sourceLabel={v2.quoteSource} />
 
       {topics ? (
         <section className="container-page border-t border-hairline py-16 sm:py-20">

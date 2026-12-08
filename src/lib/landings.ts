@@ -98,3 +98,4 @@ export function buildLanding(slug: LandingSlug, locale: LocaleCode, guideTitle: 
   };
 }
 
+export type { LandingSlug } from "@/lib/landing-copy/types";

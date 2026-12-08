@@ -1,9 +1,10 @@
 import { AboutPage, type AboutSection } from "@family/ui/AboutPage";
+import { BRAND } from "@/lib/guides";
 import type { LocaleCode } from "@family/i18n/locales";
 import { SITE_URL, SITE_OG_IMAGE, publisher, REPO_URL } from "@/site.config";
 import { ABOUT_COPY } from "@/lib/about-copy";
 import { LANDING_UI } from "@/lib/landing-copy/ui";
-import { getDictionary, interpolate } from "@/lib/i18n";
+import { interpolate } from "@/lib/i18n";
 
 /** About page, one render path for all eight locales. The publisher string comes from site.config only. */
 export default function AboutContent({ locale }: { readonly locale: LocaleCode }) {
@@ -21,7 +22,7 @@ export default function AboutContent({ locale }: { readonly locale: LocaleCode }
   ];
   return (
     <AboutPage
-      locale={locale} siteUrl={SITE_URL} brand={getDictionary(locale).meta.siteName} homeLabel={LANDING_UI[locale].homeLabel} title={c.title}
+      locale={locale} siteUrl={SITE_URL} brand={BRAND} homeLabel={LANDING_UI[locale].homeLabel} title={c.title}
       description={c.description} inShort={c.inShort} sections={sections} logo={`${SITE_URL}${SITE_OG_IMAGE}`}
       sameAs={[REPO_URL, "https://howpoorami.org", "https://howgreenami.org"]}
     />

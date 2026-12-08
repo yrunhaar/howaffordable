@@ -4,7 +4,7 @@ import { INSIGHT_LABELS } from "@family/insights/labels";
 import type { InsightChrome } from "@family/insights/InsightArticle";
 import { buildMetadata } from "@family/seo/metadata";
 import { SITE_URL, SITE_OG_IMAGE } from "@/site.config";
-import { getDictionary } from "@/lib/i18n";
+import { BRAND } from "@/lib/guides";
 import type { Metadata } from "next";
 
 let cache: readonly Insight[] | undefined;
@@ -20,7 +20,7 @@ export const INSIGHTS_HUB = {
 } as const;
 
 export const insightChrome: InsightChrome = {
-  siteUrl: SITE_URL, brand: getDictionary("en").meta.siteName, ogImage: SITE_OG_IMAGE, logo: `${SITE_URL}${SITE_OG_IMAGE}`, labels: INSIGHT_LABELS.en,
+  siteUrl: SITE_URL, brand: BRAND, ogImage: SITE_OG_IMAGE, logo: `${SITE_URL}${SITE_OG_IMAGE}`, labels: INSIGHT_LABELS.en,
 };
 
 export const LINK_LABELS: Readonly<Record<string, string>> = {

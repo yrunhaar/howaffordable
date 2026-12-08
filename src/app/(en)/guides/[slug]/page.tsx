@@ -8,10 +8,8 @@ interface Props {
   readonly params: Promise<{ slug: string }>;
 }
 
-/** Static export rejects an empty list, so with no guides yet one placeholder param is emitted; it renders notFound(). */
 export function generateStaticParams() {
-  const all = guides();
-  return all.length > 0 ? all.map((g) => ({ slug: g.slug })) : [{ slug: "none-yet" }];
+  return guides().map((g) => ({ slug: g.slug }));
 }
 
 export const dynamicParams = false;

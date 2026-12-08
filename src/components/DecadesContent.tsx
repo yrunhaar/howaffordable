@@ -114,11 +114,6 @@ export default function DecadesContent({ locale, copy }: { readonly locale: Loca
         </section>
 
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">{copy.easedHeading}</h2>
-          <p className="text-text-secondary leading-relaxed">{copy.eased}</p>
-        </section>
-
-        <section className="mb-10">
           <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">{copy.readHeading}</h2>
           <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
             {copy.readItems.map((t) => <li key={t}>{t}</li>)}
@@ -132,7 +127,7 @@ export default function DecadesContent({ locale, copy }: { readonly locale: Loca
           <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
             <li>
               <a
-                href="https://www.oecd.org/housing/data/affordable-housing-database/"
+                href="https://data-explorer.oecd.org/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent-periwinkle hover:underline"

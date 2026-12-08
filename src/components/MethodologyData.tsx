@@ -1,4 +1,10 @@
+"use client";
+
 import { SourceBadge } from "@family/ui/SourceBadge";
+import { useLanguage } from "./LanguageProvider";
+import { DATA_COPY, basisLabel } from "@/lib/i18n/data-copy";
+import { getCountryByIso2 } from "@family/i18n/countries";
+import { LOCALES } from "@family/i18n/locales";
 import { COUNTRIES, COUNTRY_CODES, PENDING_COUNTRIES } from "@/data/housing-data";
 import provenance from "@/generated/provenance.json";
 
@@ -34,36 +40,30 @@ const LABEL: Readonly<Record<string, string>> = {
 
 /** Country-by-country sources, years and the roll-forward method, generated from the pipeline. */
 export default function MethodologyData() {
+  const { locale } = useLanguage();
+  const d = DATA_COPY[locale];
+  const nf = (n: number): string => n.toLocaleString(LOCALES[locale].bcp47);
+  const periodOf = (code: string): string => {
+    const c = COUNTRIES[code]!;
+    const m = /^(.+) rolled to (.+)$/.exec(c.pricePeriod);
+    return m ? d.rolledTo(m[1]!, m[2]!) : c.pricePeriod;
+  };
   return (
     <section className="mt-12" aria-labelledby="method-data">
       <h2 id="method-data" className="font-display text-2xl font-bold mb-3">
-        Data, country by country ({COUNTRY_CODES.length} countries)
+        {d.heading(COUNTRY_CODES.length)}
       </h2>
-      <p className="text-fg-muted leading-relaxed mb-4">
-        The price level is anchored to a national statistics office at its latest period. It is then moved forward to
-        the latest period of the OECD house price index: level now = anchor level x index now / index at the anchor
-        period. When the anchor is as recent as the index, it is used unchanged. Income is the latest published
-        median. Where the source is equivalised income per person (Eurostat, OECD), household income is that figure x
-        1.5, the OECD modified scale for a two-adult household. Deposit sizes are model assumptions, not data. Where a source gives only a price per m² (FI, PT, NO, FR), the
-        dwelling price is that price per m² x a reference floor area of 80 m², a disclosed assumption that is the same for
-        every country. The m² a median household can buy with one year of income needs no such assumption where the
-        source is per m².
-        Countries missing a sourced price level, income or mortgage rate are not published.
-      </p>
+      <p className="text-fg-muted leading-relaxed mb-4">{d.prose}</p>
       <ul className="space-y-4">
         {COUNTRY_CODES.map((code) => {
           const c = COUNTRIES[code]!;
           return (
             <li key={code}>
-              <p className="font-semibold">{c.flag} {c.name} <span className="font-normal text-fg-muted">({c.priceBasis}, {c.pricePeriod})</span></p>
+              <p className="font-semibold">{c.flag} {getCountryByIso2(code)?.forms[locale].name ?? c.name} <span className="font-normal text-fg-muted">({basisLabel(locale, c.priceBasis)}, {periodOf(code)})</span></p>
               {c.perM2 && (
-                <p className="text-sm text-fg-muted">
-                  Price per m² ({c.perM2.anchor.toLocaleString("en")} {c.currency}, {c.perM2.anchorPeriod}) x {c.perM2.areaM2} m² (reference assumption) = dwelling price.
-                </p>
+                <p className="text-sm text-fg-muted">{d.perM2Line(nf(c.perM2.anchor), c.currency, c.perM2.anchorPeriod, c.perM2.areaM2)}</p>
               )}
-              <p className="text-sm text-fg-muted">
-                One year of median household income buys {c.m2PerYearIncome} m² ({c.m2Basis}).
-              </p>
+              <p className="text-sm text-fg-muted">{d.buys(c.m2PerYearIncome, basisLabel(locale, c.m2Basis))}</p>
               {[c.priceDataset, c.incomeDataset, c.rateDataset].map((id) =>
                 P[id] ? <SourceBadge key={id} source={LABEL[id] ?? id} year={P[id]!.latest_year} updated={P[id]!.updated_at} href={P[id]!.source_url} /> : null,
               )}
@@ -73,7 +73,7 @@ export default function MethodologyData() {
       </ul>
       {Object.keys(PENDING_COUNTRIES).length > 0 && (
         <p className="mt-6 text-sm text-fg-muted">
-          Not published yet (missing sourced data): {Object.entries(PENDING_COUNTRIES).map(([k, v]) => `${k} (${v.join(", ")})`).join("; ")}.
+          {d.pending}: {Object.entries(PENDING_COUNTRIES).map(([k, v]) => `${k} (${v.join(", ")})`).join("; ")}.
         </p>
       )}
     </section>

@@ -13,7 +13,7 @@ import { HISTORICAL_PRICE_TO_INCOME } from "@/data/historical-affordability";
 import { CATALOG } from "@/lib/catalog";
 import { sectionCopy, countryMetadata } from "@/lib/page-meta";
 import { loadGuides } from "@family/guides/loader";
-import { guidesHub } from "@/lib/guides-hub";
+import { GUIDES_HUB } from "@/lib/guides-hub";
 import { getDictionary } from "@/lib/i18n";
 import { lastmodOf } from "@family/seo/sitemap";
 import { assess, type QualityModel } from "@family/seo/quality";
@@ -66,16 +66,18 @@ for (const slug of router.config.countrySlugs) {
   });
 }
 
-const all = loadGuides();
-if (all.length > 0) {
+const guideSets = LOCALE_CODES.map((locale) => ({ locale, list: loadGuides(process.cwd(), undefined, locale) })).filter((x) => x.list.length > 0);
+const english = guideSets.find((x) => x.locale === "en")?.list ?? [];
+if (english.length > 0) {
   entries.push({
-    key: "guides", kind: "guides-hub", path: "/guides", locales: ["en"], indexable: true,
-    lastmod: all.map((g) => g.reviewed).sort().at(-1) ?? TEMPLATE_VERSION, og: "own", title: guidesHub.title, description: guidesHub.description,
+    key: "guides", kind: "guides-hub", path: "/guides", locales: guideSets.map((x) => x.locale), indexable: true,
+    lastmod: english.map((g) => g.reviewed).sort().at(-1) ?? TEMPLATE_VERSION, og: "own", title: GUIDES_HUB.en.title, description: GUIDES_HUB.en.description,
     datasets: [], facts: 0, words: 0, links: 0,
   });
-  for (const g of all) {
+  for (const g of english) {
     entries.push({
-      key: `guides-${g.slug}`, kind: "guide", path: `/guides/${g.slug}`, locales: ["en"], indexable: true, lastmod: g.reviewed, og: "own",
+      key: `guides-${g.slug}`, kind: "guide", path: `/guides/${g.slug}`,
+      locales: guideSets.filter((x) => x.list.some((t) => t.slug === g.slug)).map((x) => x.locale), indexable: true, lastmod: g.reviewed, og: "own",
       title: g.title, description: g.description, datasets: [], facts: 0, words: 0, links: g.related.length,
     });
   }

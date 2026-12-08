@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { SourceBadge } from "@family/ui/SourceBadge";
 import { COUNTRIES, COUNTRY_CODES } from "@/data/housing-data";
 import provenance from "@/generated/provenance.json";
+import { basisLabel } from "@/lib/i18n/data-copy";
 import { rentVsBuy } from "@/lib/rent-vs-buy";
 import { getCountryByIso2 } from "@family/i18n/countries";
 import { LOCALES, type LocaleCode } from "@family/i18n/locales";
@@ -66,7 +67,7 @@ export default function RentVsBuyContent({ locale, copy }: { readonly locale: Lo
         {c && (
           <div className="mb-6">
             <SourceBadge labels={{ source: copy.sourceLabel, updated: copy.updatedLabel }} source={`${copy.mortgageRate} ${c.mortgageRatePct.toLocaleString(LOCALES[locale].bcp47, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`} year={P[c.rateDataset]?.latest_year ?? 0} updated={P[c.rateDataset]?.updated_at ?? ""} href={P[c.rateDataset]?.source_url ?? ""} />
-            <SourceBadge labels={{ source: copy.sourceLabel, updated: copy.updatedLabel }} source={`${copy.priceBadge}: ${c.priceBasis}`} year={P[c.priceDataset]?.latest_year ?? 0} updated={P[c.priceDataset]?.updated_at ?? ""} href={P[c.priceDataset]?.source_url ?? ""} />
+            <SourceBadge labels={{ source: copy.sourceLabel, updated: copy.updatedLabel }} source={`${copy.priceBadge}: ${basisLabel(locale, c.priceBasis)}`} year={P[c.priceDataset]?.latest_year ?? 0} updated={P[c.priceDataset]?.updated_at ?? ""} href={P[c.priceDataset]?.source_url ?? ""} />
           </div>
         )}
         {c && result && (

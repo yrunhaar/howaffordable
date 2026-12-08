@@ -17,6 +17,7 @@ import { CompareBars } from "@family/ui/CompareBars";
 import { BigNumber } from "@family/ui/BigNumber";
 import { ShareSheet } from "@family/ui/ShareSheet";
 import HistoricalChart from "./HistoricalChart";
+import { DATA_COPY } from "@/lib/i18n/data-copy";
 import MortgageBurdenChart from "./MortgageBurdenChart";
 import CrossCountrySnapshot from "./CrossCountrySnapshot";
 
@@ -176,6 +177,7 @@ export default function AffordabilityResultView({
         <MortgageBurdenChart
           burdenPct={result.mortgageBurdenPct}
           youLabel={t.result.burdenYouLabel}
+          bandLabels={DATA_COPY[locale].bands}
         />
         <p className="mt-4 text-sm text-fg-muted leading-relaxed">{burdenLabel}</p>
       </div>

@@ -47,7 +47,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
     return (
       <>
         <JsonLd blocks={homeBlocks(route.locale)} />
-        <HomeClient initialCountry="US" topics={<HomeTopics allLabel={UI_COPY[route.locale].viewCountry} />} />
+        <HomeClient initialCountry="US" topics={<HomeTopics locale={route.locale} />} />
       </>
     );
   }

@@ -9,6 +9,7 @@ interface Props {
   /** User's mortgage as a percentage of gross monthly income (0-100). */
   readonly burdenPct: number;
   readonly youLabel: string;
+  readonly bandLabels: readonly [string, string, string, string];
 }
 
 const COMFORTABLE_MAX = 28;
@@ -17,22 +18,22 @@ const STRETCHED_MAX = 43;
 const SCALE_MAX = 60;
 
 const BANDS = [
-  { from: 0, to: COMFORTABLE_MAX, color: "var(--positive)", label: "Comfortable", labelPct: "<28%" },
-  { from: COMFORTABLE_MAX, to: MANAGEABLE_MAX, color: "var(--accent)", label: "Manageable", labelPct: "28-36%" },
-  { from: MANAGEABLE_MAX, to: STRETCHED_MAX, color: "var(--warning)", label: "Stretched", labelPct: "36-43%" },
-  { from: STRETCHED_MAX, to: SCALE_MAX, color: "var(--accent)", label: "Over limit", labelPct: ">43%" },
+  { from: 0, to: COMFORTABLE_MAX, color: "var(--positive)", labelPct: "<28%" },
+  { from: COMFORTABLE_MAX, to: MANAGEABLE_MAX, color: "var(--accent)", labelPct: "28-36%" },
+  { from: MANAGEABLE_MAX, to: STRETCHED_MAX, color: "var(--warning)", labelPct: "36-43%" },
+  { from: STRETCHED_MAX, to: SCALE_MAX, color: "var(--accent)", labelPct: ">43%" },
 ] as const;
 
-export default function MortgageBurdenChart({ burdenPct, youLabel }: Props) {
+export default function MortgageBurdenChart({ burdenPct, youLabel, bandLabels }: Props) {
   const clamped = Math.max(0, Math.min(SCALE_MAX, burdenPct));
   const youPct = (clamped / SCALE_MAX) * 100;
 
   return (
     <div className="w-full">
       <div className="relative h-7 flex rounded-full overflow-hidden border border-hairline">
-        {BANDS.map((b) => (
+        {BANDS.map((b, i) => (
           <div
-            key={b.label}
+            key={bandLabels[i]}
             className="h-full opacity-80"
             style={{
               width: `${((b.to - b.from) / SCALE_MAX) * 100}%`,
@@ -58,15 +59,15 @@ export default function MortgageBurdenChart({ burdenPct, youLabel }: Props) {
 
       {/* Band labels */}
       <div className="grid grid-cols-4 gap-1 text-center mt-2">
-        {BANDS.map((b) => (
-          <div key={b.label}>
+        {BANDS.map((b, i) => (
+          <div key={bandLabels[i]}>
             <div
               aria-hidden="true"
               className="h-1 rounded-full mx-auto"
               style={{ width: "20px", background: b.color }}
             />
             <div className="text-[10px] uppercase tracking-wider text-fg-muted mt-1 leading-tight">
-              {b.label}
+              {bandLabels[i]}
             </div>
             <div className="text-[10px] text-fg-muted">{b.labelPct}</div>
           </div>

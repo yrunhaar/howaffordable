@@ -63,7 +63,8 @@ describe("legacy redirect map", () => {
         const removedCountry = /^[a-z]{2}$/.test(last) && !router.config.countrySlugs.includes(iso2ToSlug[last] ?? "");
         const englishOnlyPage = englishOnly.has(path);
         const localizedEnglishOnly = segs.length === 2 && englishOnly.has(`/${last}`);
-        expect(removedCountry || englishOnlyPage || localizedEnglishOnly, u).toBeTruthy();
+        const removedPage = last === "cities" || last === "rent-vs-buy"; // unsourced data, removed (404)
+        expect(removedCountry || englishOnlyPage || localizedEnglishOnly || removedPage, u).toBeTruthy();
       }
     }
   });
@@ -118,7 +119,7 @@ describe("page metadata", () => {
       ];
       for (const t of titles) expect(t.toLowerCase().split("howaffordable.org").length - 1, `${loc}: ${t}`).toBe(1);
     }
-    expect(title(englishOnlyMetadata("/cities", "Cities", "d"))).toBe("Cities | howaffordable.org");
+    expect(title(englishOnlyMetadata("/decades", "Decades", "d"))).toBe("Decades | howaffordable.org");
   });
 
   it("emits 8 hreflang entries plus x-default on country pages", () => {

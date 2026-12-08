@@ -1,0 +1,17 @@
+{
+  "dataset": "rate-ecb",
+  "source_id": "rate-ecb",
+  "source_url": "https://data.ecb.europa.eu/data/datasets/MIR",
+  "licence": "ECB reuse policy (source named)",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2026,
+  "vintage": "2026-10",
+  "sha256": "48daf1a1ddddbd59a7cbca0e5c41649dfb782d0c1b1fb52e24adbcf3631fd9d1",
+  "snapshot_sha256": "e1a01ab751875909e364a2f20561a616f672eec4ee6c42b93174587eb63e1271",
+  "rows": 7,
+  "countries": 7,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

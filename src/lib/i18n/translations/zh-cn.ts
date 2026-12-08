@@ -28,7 +28,7 @@ export const zhCn: Dictionary = {
     chooseCountryLabel: "你住在哪里？",
   },
   map: {
-    title: "World map of housing affordability",
+    title: "住房可负担性地图",
     subtitle:
       "Price-to-income ratio by country. Tap or click any country for the full breakdown — median home price, median income, mortgage rate, historical trajectory, and how it compares to the OECD long-term norm.",
     metricPriceToIncome: "Price-to-income",

@@ -44,7 +44,7 @@ export default function AffordabilityResultView({
 
   const monthlyRent = country.medianRentMonthly;
   const monthlyMortgage = result.monthlyMortgage;
-  const rentBuyDiff = monthlyMortgage - monthlyRent;
+  const rentBuyDiff = monthlyRent === null ? 0 : monthlyMortgage - monthlyRent;
 
   // Historical context — affordability shift over the country's macro
   // price-to-income ratio (NOT the user's personal ratio). Same income
@@ -157,12 +157,12 @@ export default function AffordabilityResultView({
         />
         <Comparison
           label={t.result.compareOECD}
-          value={GLOBAL_ANCHORS.oecdAveragePriceToIncome}
+          value={GLOBAL_ANCHORS.panelAveragePriceToIncome}
           color="var(--text-muted)"
         />
         <Comparison
           label={t.result.compareHistoric}
-          value={GLOBAL_ANCHORS.historicalPriceToIncome}
+          value={GLOBAL_ANCHORS.panelHistoricalPriceToIncome}
           color="var(--accent-sage)"
         />
       </div>
@@ -208,7 +208,8 @@ export default function AffordabilityResultView({
         />
       </div>
 
-      {/* RENT VS BUY */}
+      {/* RENT VS BUY: only where a verified national rent level exists */}
+      {monthlyRent !== null && (
       <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6">
         <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold mb-2">
           {t.result.rentHeading}
@@ -238,6 +239,7 @@ export default function AffordabilityResultView({
               })}
         </p>
       </div>
+      )}
 
       {/* TAKEAWAYS */}
       <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6">

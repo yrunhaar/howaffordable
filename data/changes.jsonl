@@ -1,0 +1,16 @@
+{"date":"2026-12-08","dataset":"lvl-us","source_id":"lvl-us","vintage_from":null,"vintage_to":"2026-07-01","kind":"added","changes":0,"rows":1}
+{"date":"2026-12-08","dataset":"lvl-gb","source_id":"lvl-gb","vintage_from":null,"vintage_to":"2026-09","kind":"added","changes":0,"rows":1}
+{"date":"2026-12-08","dataset":"lvl-ie","source_id":"lvl-ie","vintage_from":null,"vintage_to":"2026-09","kind":"added","changes":0,"rows":1}
+{"date":"2026-12-08","dataset":"lvl-nl","source_id":"lvl-nl","vintage_from":null,"vintage_to":"1995-01","kind":"added","changes":0,"rows":1}
+{"date":"2026-12-08","dataset":"lvl-se","source_id":"lvl-se","vintage_from":null,"vintage_to":"2026-11","kind":"added","changes":0,"rows":1}
+{"date":"2026-12-08","dataset":"lvl-au","source_id":"lvl-au","vintage_from":null,"vintage_to":"2026-Q3","kind":"added","changes":0,"rows":1}
+{"date":"2026-12-08","dataset":"lvl-be","source_id":"lvl-be","vintage_from":null,"vintage_to":"2026-Q2","kind":"added","changes":0,"rows":1}
+{"date":"2026-12-08","dataset":"idx-oecd-hpi","source_id":"idx-oecd-hpi","vintage_from":null,"vintage_to":"y2026","kind":"added","changes":0,"rows":1939}
+{"date":"2026-12-08","dataset":"inc-us-fred","source_id":"inc-us-fred","vintage_from":null,"vintage_to":"y2025","kind":"added","changes":0,"rows":1}
+{"date":"2026-12-08","dataset":"rate-us","source_id":"rate-us","vintage_from":null,"vintage_to":"2026-12-03","kind":"added","changes":0,"rows":1}
+{"date":"2026-12-08","dataset":"rate-gb","source_id":"rate-gb","vintage_from":null,"vintage_to":"2026-11","kind":"added","changes":0,"rows":1}
+{"date":"2026-12-08","dataset":"inc-eurostat-ilc","source_id":"inc-eurostat-ilc","vintage_from":null,"vintage_to":"y2025","kind":"added","changes":0,"rows":9}
+{"date":"2026-12-08","dataset":"rate-ecb","source_id":"rate-ecb","vintage_from":null,"vintage_to":"2026-10","kind":"added","changes":0,"rows":7}
+{"date":"2026-12-08","dataset":"idx-oecd-hpi","source_id":"idx-oecd-hpi","vintage_from":null,"vintage_to":"y2026","kind":"added","changes":0,"rows":1939}
+{"date":"2026-12-08","dataset":"inc-oecd-idd","source_id":"inc-oecd-idd","vintage_from":null,"vintage_to":"y2023","kind":"added","changes":0,"rows":2}
+{"date":"2026-12-08","dataset":"lvl-nl","source_id":"lvl-nl","vintage_from":null,"vintage_to":"2026-10","kind":"added","changes":0,"rows":1}

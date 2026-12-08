@@ -24,10 +24,10 @@ export default function HomeClient({ initialCountry }: Props) {
           </p>
           <div className="mt-8 inline-flex flex-wrap justify-center gap-2 text-xs text-text-muted">
             <span className="px-3 py-1.5 rounded-full bg-accent-periwinkle/15 text-accent-periwinkle border border-accent-periwinkle/30">
-              🌍 OECD avg price-to-income {GLOBAL_ANCHORS.oecdAveragePriceToIncome}×
+              🌍 Average of countries shown {GLOBAL_ANCHORS.panelAveragePriceToIncome}×
             </span>
             <span className="px-3 py-1.5 rounded-full bg-accent-sage/15 text-accent-sage border border-accent-sage/30">
-              📉 Historical (90-10): {GLOBAL_ANCHORS.historicalPriceToIncome}×
+              📉 Same countries, 1990-2010: {GLOBAL_ANCHORS.panelHistoricalPriceToIncome}×
             </span>
           </div>
         </div>

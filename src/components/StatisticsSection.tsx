@@ -20,8 +20,8 @@ export default function StatisticsSection() {
   const mostAffordable = sorted[sorted.length - 1];
 
   const cells = [
-    { label: "OECD avg", value: `${GLOBAL_ANCHORS.oecdAveragePriceToIncome}×`, color: "var(--accent-periwinkle)" },
-    { label: "Historical avg (90-10)", value: `${GLOBAL_ANCHORS.historicalPriceToIncome}×`, color: "var(--accent-sage)" },
+    { label: "Average of countries shown", value: `${GLOBAL_ANCHORS.panelAveragePriceToIncome}×`, color: "var(--accent-periwinkle)" },
+    { label: "Countries shown, 1990-2010 avg", value: `${GLOBAL_ANCHORS.panelHistoricalPriceToIncome}×`, color: "var(--accent-sage)" },
     { label: "Most unaffordable", value: `${mostUnaffordable.name} ${mostUnaffordable.ratio.toFixed(1)}×`, color: "var(--accent-rose)" },
     { label: "Most affordable", value: `${mostAffordable.name} ${mostAffordable.ratio.toFixed(1)}×`, color: "var(--accent-amber)" },
   ];

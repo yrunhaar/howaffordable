@@ -1,0 +1,1 @@
+{"dataset":"inc-oecd-idd","vintage":"y2023","rows":[{"geo":"AU","year":2020,"metric":"income_median_eq","value":55919,"unit":"LCU/year","tag":"2020"},{"geo":"GB","year":2023,"metric":"income_median_eq","value":26460.83203125,"unit":"LCU/year","tag":"2023"}]}

@@ -10,9 +10,14 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "seo:redirects": "tsx --tsconfig tsconfig.json scripts/seo/redirects.ts",
-    "prebuild": "node scripts/family-sync.mjs check",
+    "prebuild": "node scripts/family-sync.mjs check && pnpm data:verify && pnpm data:generate",
     "family:check": "node scripts/family-sync.mjs check",
-    "data:fetch": "node scripts/fetch-all-data.mjs"
+    "data:refresh": "tsx --tsconfig tsconfig.json scripts/data/refresh.ts",
+    "data:verify": "tsx --tsconfig tsconfig.json scripts/data/verify.ts",
+    "data:generate": "tsx --tsconfig tsconfig.json scripts/data/generate.ts",
+    "data:slo": "tsx --tsconfig tsconfig.json scripts/data/slo.ts",
+    "predev": "pnpm data:generate",
+    "pretest": "pnpm data:generate"
   },
   "dependencies": {
     "@visx/axis": "^3.12.0",

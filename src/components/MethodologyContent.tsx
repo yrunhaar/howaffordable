@@ -1,5 +1,7 @@
 "use client";
 
+import MethodologyData from "./MethodologyData";
+
 import { useLanguage } from "./LanguageProvider";
 import { METHODOLOGY } from "@/lib/i18n/content/methodology";
 
@@ -60,6 +62,7 @@ export default function MethodologyContent() {
             ))}
           </ul>
         </section>
+      <MethodologyData />
       </article>
     </main>
   );

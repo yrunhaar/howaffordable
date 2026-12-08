@@ -1,0 +1,17 @@
+{
+  "dataset": "lvl-au",
+  "source_id": "lvl-au",
+  "source_url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings",
+  "licence": "CC BY 4.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2026,
+  "vintage": "2026-Q3",
+  "sha256": "f0054ecedc11726e01639e135a4071302f1a1ef75cfc642b6f24d9a251f1d02a",
+  "snapshot_sha256": "afd8fb8e21d04962e0b24be28dde09594f6fde57f8c0a3cf99360550f4a6a576",
+  "rows": 1,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

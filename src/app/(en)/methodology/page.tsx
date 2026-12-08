@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { sectionMetadata } from "@/lib/page-meta";
 import MethodologyContent from "@/components/MethodologyContent";
+import { COUNTRY_CODES } from "@/data/housing-data";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 export const metadata: Metadata = sectionMetadata("en", "methodology");
@@ -9,16 +10,17 @@ const datasetJsonLd = {
   "@context": "https://schema.org",
   "@type": "Dataset",
   name: "Country-level housing affordability data",
-  description: "Median home price, median household income, mortgage rate, minimum down payment fraction, and rent for 47 countries.",
+  description: `Median home price, median household income, mortgage rate, minimum down payment fraction, and and mortgage rate for ${COUNTRY_CODES.length} countries (${COUNTRY_CODES.join(", ")}), each with source and year.`,
   url: "https://howaffordable.org/methodology",
   license: "https://creativecommons.org/licenses/by/4.0/",
-  creator: { "@type": "Organization", name: "OECD, BIS, ECB, Federal Reserve, national central banks" },
+  creator: { "@type": "Organization", name: "National statistics offices, OECD, Eurostat, ECB, Federal Reserve, Bank of England" },
   isAccessibleForFree: true,
-  keywords: ["housing affordability","price-to-income ratio","mortgage rate by country","Demographia affordability","OECD housing"],
+  keywords: ["housing affordability","price-to-income ratio","mortgage rate by country","OECD housing"],
   citation: [
-    { "@type": "CreativeWork", url: "https://www.oecd.org/housing/data/affordable-housing-database/", name: "OECD Affordable Housing Database" },
-    { "@type": "CreativeWork", url: "https://www.bis.org/statistics/pp_selected.htm", name: "BIS Selected Property Price Series" },
-    { "@type": "CreativeWork", url: "https://fred.stlouisfed.org/", name: "Federal Reserve FRED" }
+    { "@type": "CreativeWork", url: "https://data-explorer.oecd.org/", name: "OECD analytical house price indices" },
+    { "@type": "CreativeWork", url: "https://ec.europa.eu/eurostat/databrowser/view/ilc_di03", name: "Eurostat EU-SILC" },
+    { "@type": "CreativeWork", url: "https://fred.stlouisfed.org/", name: "Federal Reserve FRED" },
+    { "@type": "CreativeWork", url: "https://landregistry.data.gov.uk/app/ukhpi", name: "HM Land Registry UK HPI" },
   ],
 };
 

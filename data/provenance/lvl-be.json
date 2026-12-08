@@ -1,0 +1,17 @@
+{
+  "dataset": "lvl-be",
+  "source_id": "lvl-be",
+  "source_url": "https://bestat.statbel.fgov.be/bestat/",
+  "licence": "CC BY 4.0 (Statbel open data)",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2026,
+  "vintage": "2026-Q2",
+  "sha256": "6f6e7d6330e1bc930f5a8de43de0fadc7a00ce180594b0ab38016c49a14ca7e9",
+  "snapshot_sha256": "98e75f0699a397faaea32168622b13ad9b826457c67ad444fb2a6c73c2ea2d6c",
+  "rows": 1,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

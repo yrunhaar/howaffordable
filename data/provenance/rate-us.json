@@ -1,0 +1,17 @@
+{
+  "dataset": "rate-us",
+  "source_id": "rate-us",
+  "source_url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
+  "licence": "Freddie Mac PMMS via FRED; cite source",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2026,
+  "vintage": "2026-12-03",
+  "sha256": "47ebd368f86154c1a1c96d65bc38435e6370735117d930bd81ce46d9aea5af34",
+  "snapshot_sha256": "c823e52c6aa270fdd53de31569170ff1947b74da08e7810e8efcb9afa84edbca",
+  "rows": 1,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

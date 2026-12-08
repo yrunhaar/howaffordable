@@ -1,0 +1,17 @@
+{
+  "dataset": "inc-oecd-idd",
+  "source_id": "inc-oecd-idd",
+  "source_url": "https://data-explorer.oecd.org/",
+  "licence": "CC BY 4.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2023,
+  "vintage": "y2023",
+  "sha256": "bd8707042982faf4862471f579c8f3df8af44a0718b52628963e0d539b5817bc",
+  "snapshot_sha256": "03b3806140723b078f5b791b2f53cc09f7c9fd037befa3fd5116a224ed2c2fe8",
+  "rows": 2,
+  "countries": 2,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

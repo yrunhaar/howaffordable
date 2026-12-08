@@ -1,0 +1,17 @@
+{
+  "dataset": "inc-eurostat-ilc",
+  "source_id": "inc-eurostat-ilc",
+  "source_url": "https://ec.europa.eu/eurostat/databrowser/view/ilc_di03",
+  "licence": "CC BY 4.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2025,
+  "vintage": "y2025",
+  "sha256": "2b7694beb8b096191a566266fee59425933c0dc96dcd39cb7dfce747a012e631",
+  "snapshot_sha256": "d40d7937681a7a4f1a22b09e897020845373083bfe5f65e42ab770fa4bd0ab6a",
+  "rows": 9,
+  "countries": 9,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

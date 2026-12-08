@@ -129,7 +129,7 @@ function CountrySelectMini({
         onChange={(e) => onChange(e.target.value)}
         className="w-full px-3 py-2 rounded-lg border border-border-subtle bg-bg-card text-text-primary"
       >
-        {COUNTRY_CODES.sort((a, b) => COUNTRIES[a].name.localeCompare(COUNTRIES[b].name)).map((code) => (
+        {[...COUNTRY_CODES].sort((a, b) => COUNTRIES[a].name.localeCompare(COUNTRIES[b].name)).map((code) => (
           <option key={code} value={code}>
             {COUNTRIES[code].flag} {COUNTRIES[code].name}
           </option>

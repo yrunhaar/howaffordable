@@ -1,0 +1,17 @@
+{
+  "dataset": "lvl-us",
+  "source_id": "lvl-us",
+  "source_url": "https://fred.stlouisfed.org/series/MSPUS",
+  "licence": "Public domain (US Census Bureau / HUD)",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2026,
+  "vintage": "2026-07-01",
+  "sha256": "a9f5886d44aeb6f0bbb14d823b1c2b397e8fb7775fb47b6dfd4c67073fdbea32",
+  "snapshot_sha256": "609577ecd8a4d03d90c28cd391061104ed8fd83cd5d920f963696cfdac2be215",
+  "rows": 1,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

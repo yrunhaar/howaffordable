@@ -1,0 +1,17 @@
+{
+  "dataset": "lvl-ie",
+  "source_id": "lvl-ie",
+  "source_url": "https://data.cso.ie/table/HPM04",
+  "licence": "CC BY 4.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2026,
+  "vintage": "2026-09",
+  "sha256": "d158751e8cbfa543770b6f65385da262d661e11d30a60d579b1f16b6de46ef98",
+  "snapshot_sha256": "3867447170919b8155e30978337acbb1fbf04b07a68c98b43ad629f113edf28e",
+  "rows": 1,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

@@ -1,0 +1,17 @@
+{
+  "dataset": "inc-us-fred",
+  "source_id": "inc-us-fred",
+  "source_url": "https://fred.stlouisfed.org/series/MEHOINUSA672N",
+  "licence": "Public domain (US Census Bureau)",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2025,
+  "vintage": "y2025",
+  "sha256": "71da23316ed3bb831ba4d6a5a92947fc4cf0a0793a2ff2786e914fba6d06cae4",
+  "snapshot_sha256": "b80d836698ed2f442e232a86de66e881169e0a40fdc3336dc83e091853dfaf08",
+  "rows": 1,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

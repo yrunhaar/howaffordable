@@ -1,0 +1,17 @@
+{
+  "dataset": "idx-oecd-hpi",
+  "source_id": "idx-oecd-hpi",
+  "source_url": "https://data-explorer.oecd.org/",
+  "licence": "CC BY 4.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2026,
+  "vintage": "y2026",
+  "sha256": "bb75c20f23824bc72e79ce087d24e3bd95197557b26e5ff134d0096b31c01326",
+  "snapshot_sha256": "e2c5d1871e28af94657c127a7fbff3f686c75b73bf4483d7282da6e5e96296c4",
+  "rows": 1939,
+  "countries": 12,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

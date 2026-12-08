@@ -1,0 +1,17 @@
+{
+  "dataset": "lvl-se",
+  "source_id": "lvl-se",
+  "source_url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BO__BO0501__BO0501B/SmahusT1M/",
+  "licence": "CC0 (SCB open data)",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2026,
+  "vintage": "2026-11",
+  "sha256": "e1ad84a3ff6907f0a321d733468f831c7a4f12c6477998f630a0358c9cd67112",
+  "snapshot_sha256": "df5e5705cf7f761f634582921815615766c6affbffa6959789117f2d5bcd2471",
+  "rows": 1,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

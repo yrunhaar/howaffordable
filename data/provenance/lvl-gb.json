@@ -1,0 +1,17 @@
+{
+  "dataset": "lvl-gb",
+  "source_id": "lvl-gb",
+  "source_url": "https://landregistry.data.gov.uk/app/ukhpi",
+  "licence": "Open Government Licence v3.0",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2026,
+  "vintage": "2026-09",
+  "sha256": "1b3dcf492f5e423e7cadc43eb08afc29740599e081f9d3ff79dd92e84389b42a",
+  "snapshot_sha256": "b447ae281735ed44943912573fc5beb9a9a73a9b28a7004d662a923058e299db",
+  "rows": 1,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

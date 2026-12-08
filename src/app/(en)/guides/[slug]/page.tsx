@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GuideArticle } from "@family/guides/GuideArticle";
 import { relatedGuides } from "@family/guides/loader";
+import GuideLandingLinks from "@/components/GuideLandingLinks";
 import { guideChrome, guideMetadata, guides } from "@/lib/guides";
 
 interface Props {
@@ -24,5 +25,10 @@ export default async function GuidePage({ params }: Props) {
   const { slug } = await params;
   const g = guides("en").find((x) => x.slug === slug);
   if (!g) notFound();
-  return <GuideArticle guide={g} related={relatedGuides(guides("en"), g)} available={new Set(guides("en").map((x) => x.slug))} chrome={guideChrome("en")} />;
+  return (
+    <>
+      <GuideArticle guide={g} related={relatedGuides(guides("en"), g)} available={new Set(guides("en").map((x) => x.slug))} chrome={guideChrome("en")} />
+      <GuideLandingLinks guide={g.slug} locale="en" />
+    </>
+  );
 }

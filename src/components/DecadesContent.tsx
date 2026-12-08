@@ -8,6 +8,11 @@ import { COUNTRIES, COUNTRY_CODES, type CountryCode } from "@/data/housing-data"
 import { getCountryByIso2 } from "@family/i18n/countries";
 import { LOCALES, type LocaleCode } from "@family/i18n/locales";
 import type { DecadesCopy } from "@/lib/i18n/content/decades";
+import { PullQuote } from "@family/ui/PullQuote";
+import { QUOTES } from "@/lib/quotes";
+import { HOME_V2 } from "@/lib/i18n/home-v2";
+import { localizedCountryName } from "@family/i18n/countries";
+import DataCallout from "./DataCallout";
 
 const COUNTRIES_TO_SHOW: CountryCode[] = [...COUNTRY_CODES];
 const DECADES = [1990, 2000, 2010, 2020, 2024] as const;
@@ -148,6 +153,8 @@ export default function DecadesContent({ locale, copy }: { readonly locale: Loca
           </ul>
         </section>
       </article>
+      <DataCallout code="FI" locale={locale} kind="fell" countryName={localizedCountryName("FI", locale, "Finland")} source="Statistics Finland + Eurostat" />
+      <PullQuote {...QUOTES.sdg111} sourceLabel={HOME_V2[locale].quoteSource} />
     </main>
   );
 }

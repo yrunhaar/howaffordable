@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { GuideArticle } from "@family/guides/GuideArticle";
 import { relatedGuides } from "@family/guides/loader";
 import { isLocaleCode } from "@family/i18n/locales";
+import GuideLandingLinks from "@/components/GuideLandingLinks";
 import { guideChrome, guideLocales, guideMetadata, guides } from "@/lib/guides";
 
 interface Props { readonly params: Promise<{ slug: string; guide: string }> }
@@ -33,6 +34,9 @@ export default async function LocaleGuidePage({ params }: Props) {
   if (!hit) notFound();
   const all = guides(hit.locale);
   return (
-    <GuideArticle guide={hit.g} related={relatedGuides(all, hit.g)} chrome={guideChrome(hit.locale)} locale={hit.locale} available={new Set(all.map((x) => x.slug))} />
+    <>
+      <GuideArticle guide={hit.g} related={relatedGuides(all, hit.g)} chrome={guideChrome(hit.locale)} locale={hit.locale} available={new Set(all.map((x) => x.slug))} />
+      <GuideLandingLinks guide={hit.g.slug} locale={hit.locale} />
+    </>
   );
 }

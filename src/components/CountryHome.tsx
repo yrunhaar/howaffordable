@@ -29,6 +29,10 @@ import { CalculatorShell } from "@family/ui/CalculatorShell";
 import { CompareBars } from "@family/ui/CompareBars";
 import { RankStrip } from "@family/ui/RankStrip";
 import { ShareSheet } from "@family/ui/ShareSheet";
+import { PullQuote } from "@family/ui/PullQuote";
+import { QUOTES } from "@/lib/quotes";
+import { HOME_V2 } from "@/lib/i18n/home-v2";
+import DataCallout from "./DataCallout";
 
 interface Props {
   readonly country: CountryHousingData;
@@ -220,6 +224,9 @@ export default function CountryHome({ country }: Props) {
           </div>
         )}
       </section>
+
+      {country.code === "US" && <PullQuote {...QUOTES.us1949} sourceLabel={HOME_V2[locale].quoteSource} />}
+      {country.code === "NL" && <DataCallout code="NL" locale={locale} kind="rose" countryName={localeName} source="CBS + Eurostat" />}
 
       <section className="container-page border-t border-hairline pb-24 pt-16">
         <div className="mx-auto max-w-3xl">

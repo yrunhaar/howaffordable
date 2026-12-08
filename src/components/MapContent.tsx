@@ -8,6 +8,7 @@ import {
   type CountryCode,
 } from "@/data/housing-data";
 import WorldMap from "@family/ui/WorldMap";
+import { MAP_ARIA_LABEL } from "@/lib/i18n/map-aria";
 import { localePath } from "@family/i18n/urls";
 import type { LocaleCode } from "@family/i18n/locales";
 import { fmtNumber, fmtPercent, fmtCompactCurrency } from "@family/lib/format";
@@ -164,6 +165,7 @@ export default function MapContent() {
             unit={cfg.unit}
             formatValue={(v: number) => cfg.format(v, locale)}
             hrefForCountry={(code) => localePath(locale, `/${code.toLowerCase()}`)}
+            ariaLabel={MAP_ARIA_LABEL[locale]}
             noDataLabel={t.map.noDataLabel}
             belowLabel={t.map.legendLow}
             aboveLabel={t.map.legendHigh}

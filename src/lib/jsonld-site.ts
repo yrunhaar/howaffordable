@@ -8,14 +8,15 @@ import { breadcrumbList, dataCatalog, dataset, organization, webSite, type Datas
 import type { Country } from "@family/i18n/countries";
 import { COUNTRIES } from "@/data/housing-data";
 import { CATALOG, catalogEntry } from "@/lib/catalog";
+import { countryDatasetDescription, metricLabel } from "@/lib/i18n/dataset-copy";
 import { getDictionary } from "@/lib/i18n";
 import type { CatalogEntry } from "@family/seo/catalog";
 
 const SITE = SITES.howaffordable;
 
-export function datasetInput(e: CatalogEntry, overrides: Partial<DatasetInput> = {}): DatasetInput {
+export function datasetInput(e: CatalogEntry, overrides: Partial<DatasetInput> = {}, locale: LocaleCode = "en"): DatasetInput {
   return {
-    name: e.title, description: e.metric, url: `${SITE_URL}/data#${e.id}`, sourceUrl: e.sourceUrl, publisher: e.publisher,
+    name: e.title, description: metricLabel(locale, e.metric), url: `${SITE_URL}/data#${e.id}`, sourceUrl: e.sourceUrl, publisher: e.publisher,
     licence: e.licence, citation: e.citation, dateModified: e.updatedAt, temporalCoverage: `/${e.latestYear}`, ...overrides,
   };
 }
@@ -41,7 +42,7 @@ export function dataPageBlocks(locale: LocaleCode): JsonLdBlock[] {
   const url = `${SITE_URL}${localePath(locale, "/data")}`;
   return [
     ...sectionBlocks(locale, "data", c.h1),
-    dataCatalog({ name: c.h1, url, description: c.description, datasets: CATALOG.map((e) => datasetInput(e, { url: `${url}#${e.id}` })) }),
+    dataCatalog({ name: c.h1, url, description: c.description, datasets: CATALOG.map((e) => datasetInput(e, { url: `${url}#${e.id}` }, locale)) }),
   ];
 }
 
@@ -57,9 +58,9 @@ export function countryBlocks(locale: LocaleCode, country: Country, code: string
     ]),
     ...(entry
       ? [dataset(datasetInput(entry, {
-          name: `${country.forms.en.name}: ${entry.title}`, description: `${entry.metric}: housing price level in ${country.forms.en.name}, latest year ${entry.latestYear}.`,
-          url, spatialCoverage: country.forms.en.name, inLanguage: LOCALES[locale].bcp47,
-        }))]
+          name: `${form.name}: ${entry.title}`, description: countryDatasetDescription(locale, entry.metric, form.name, entry.latestYear),
+          url, spatialCoverage: form.name, inLanguage: LOCALES[locale].bcp47,
+        }, locale))]
       : []),
   ];
 }

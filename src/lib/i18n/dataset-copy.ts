@@ -16,13 +16,13 @@ export const METRIC_LABEL: Readonly<Record<LocaleCode, Readonly<Record<MetricId,
 
 const COUNTRY_DESC: Readonly<Record<LocaleCode, (metric: string, country: string, year: number) => string>> = {
   en: (m, c, y) => `${m}: housing price level in ${c}, latest year ${y}.`,
-  es: (m, c, y) => `${m}: nivel de precios de la vivienda en ${c}, último año ${y}.`,
-  de: (m, c, y) => `${m}: Immobilienpreisniveau in ${c}, letztes Jahr ${y}.`,
-  fr: (m, c, y) => `${m} : niveau des prix des logements en ${c}, dernière année ${y}.`,
+  es: (m, c, y) => `${m}: nivel de precios de la vivienda ${c}, último año ${y}.`,
+  de: (m, c, y) => `${m}: Immobilienpreisniveau ${c}, letztes Jahr ${y}.`,
+  fr: (m, c, y) => `${m} : niveau des prix des logements ${c}, dernière année ${y}.`,
   "zh-cn": (m, c, y) => `${m}：${c}的住房价格水平，最新年份 ${y}。`,
   ja: (m, c, y) => `${m}：${c}の住宅価格水準、最新年 ${y}。`,
-  pt: (m, c, y) => `${m}: nível de preços da habitação em ${c}, último ano ${y}.`,
-  it: (m, c, y) => `${m}: livello dei prezzi delle abitazioni in ${c}, ultimo anno ${y}.`,
+  pt: (m, c, y) => `${m}: nível de preços da habitação ${c}, último ano ${y}.`,
+  it: (m, c, y) => `${m}: livello dei prezzi delle abitazioni ${c}, ultimo anno ${y}.`,
 };
 
 export function metricLabel(locale: LocaleCode, metric: string): string {
@@ -30,5 +30,6 @@ export function metricLabel(locale: LocaleCode, metric: string): string {
 }
 
 export function countryDatasetDescription(locale: LocaleCode, metric: string, country: string, year: number): string {
+  // `country` is the full phrase ("en France") for es/de/fr/pt/it, the plain name elsewhere.
   return COUNTRY_DESC[locale](metricLabel(locale, metric), country, year);
 }

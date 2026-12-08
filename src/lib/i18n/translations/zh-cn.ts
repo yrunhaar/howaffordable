@@ -67,7 +67,7 @@ export const zhCn: Dictionary = {
   calculator: {
     heading: "告诉我们你的财务情况",
     intro: "按年计。除非你自己调整，我们使用各国典型的利率和最低首付比例。",
-    incomeLabel: "家庭年收入（税后）",
+    incomeLabel: "家庭税后年收入",
     incomeHelp: "家庭中所有人的实得收入合计。",
     savingsLabel: "可用于首付的储蓄",
     savingsHelp: "仅指流动储蓄，不含养老金。",
@@ -189,7 +189,7 @@ export const zhCn: Dictionary = {
       title: "生成你的报告",
       subtitle: "选择国家，输入收入和储蓄，剩下的交给我们。",
       countryLabel: "国家",
-      incomeLabel: "家庭年收入（税后）",
+      incomeLabel: "家庭税后年收入",
       incomeHelp: "家庭中所有人的实得收入合计。",
       savingsLabel: "可用于首付的储蓄",
       savingsHelp: "仅指流动储蓄，不含养老金。",

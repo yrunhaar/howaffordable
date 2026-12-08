@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@family/ui/Link";
 import { LANDING_DEFS, LANDING_SLUGS, type LandingSlug } from "@/lib/landings";
 import { EN_A } from "@/lib/landing-copy/en-a";
 import { EN_B } from "@/lib/landing-copy/en-b";

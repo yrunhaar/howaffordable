@@ -3,7 +3,7 @@ import { getCountryBySlug, getCountryByIso2 } from "@family/i18n/countries";
 import { SITE_URL, SITE_OG_IMAGE as OG_PATH, router } from "@/site.config";
 
 export { SITE_URL };
-export const SITE_NAME = "How Affordable?";
+export const SITE_NAME = "How affordable?";
 export const SITE_OG_IMAGE = `${SITE_URL}${OG_PATH}`;
 
 /** URL slug for a country code: the English kebab name ("US" -> "united-states"). */

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@family/ui/Link";
 import { BookOpen, ChevronRight } from "@family/icons";
 import { localePath } from "@family/i18n/urls";
 import type { LocaleCode } from "@family/i18n/locales";

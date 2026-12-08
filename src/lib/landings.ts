@@ -1,4 +1,5 @@
 /** Intent landing pages: definitions, presets and the locale-aware builder. Copy lives in landing-copy/. */
+import { fillWithCountries } from "@family/i18n/country-phrases";
 import type { IntentLink, IntentSection } from "@family/ui/IntentLanding";
 import type { FaqItem } from "@family/ui/Faq";
 import { interpolate } from "@/lib/i18n";
@@ -71,6 +72,7 @@ export function buildLanding(slug: LandingSlug, locale: LocaleCode, guideTitle: 
   const reference = REFERENCE_COUNTRY[locale];
   const country = reference ?? CALCULATOR_DEFAULT;
   const v = figures(country, locale, def.preset);
+  const fill = (s: string, vars: Readonly<Record<string, string>>): string => fillWithCountries(s, locale, vars);
   const table = (kind: TableKind) => buildTable(kind, locale, def.preset, ui.table);
   const sections: IntentSection[] = copy.sections.map((s) => {
     const kind = s.table;

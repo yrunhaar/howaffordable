@@ -67,7 +67,7 @@ export const fr: Dictionary = {
   calculator: {
     heading: "Parlez-nous de vos finances",
     intro: "Chiffres annuels. Nous utilisons les taux d'intérêt et les apports minimums typiques du pays, sauf si vous les modifiez.",
-    incomeLabel: "Revenu annuel du foyer (après impôts)",
+    incomeLabel: "Revenu annuel du foyer après impôts",
     incomeHelp: "Salaire net cumulé de toutes les personnes du foyer.",
     savingsLabel: "Épargne disponible pour l'apport",
     savingsHelp: "Épargne liquide uniquement. Pas les fonds de retraite.",
@@ -189,7 +189,7 @@ export const fr: Dictionary = {
       title: "Générer votre rapport",
       subtitle: "Choisissez un pays, saisissez votre revenu et votre épargne, on s'occupe du reste.",
       countryLabel: "Pays",
-      incomeLabel: "Revenu annuel du foyer (après impôts)",
+      incomeLabel: "Revenu annuel du foyer après impôts",
       incomeHelp: "Salaire net cumulé de toutes les personnes du foyer.",
       savingsLabel: "Épargne disponible pour l'apport",
       savingsHelp: "Épargne liquide uniquement. Pas les fonds de retraite.",

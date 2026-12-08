@@ -67,7 +67,7 @@ export const ja: Dictionary = {
   calculator: {
     heading: "あなたの家計について教えてください",
     intro: "年間の数字です。変更しない限り、各国の典型的な金利と最低頭金比率を使います。",
-    incomeLabel: "世帯の年間所得（税引き後）",
+    incomeLabel: "世帯の年間税引き後所得",
     incomeHelp: "世帯全員の手取り収入の合計です。",
     savingsLabel: "頭金にあてられる貯蓄",
     savingsHelp: "流動性のある貯蓄のみ。年金資産は含めません。",
@@ -189,7 +189,7 @@ export const ja: Dictionary = {
       title: "レポートを生成する",
       subtitle: "国を選び、所得と貯蓄を入力するだけ。あとはこちらで処理します。",
       countryLabel: "国",
-      incomeLabel: "世帯の年間所得（税引き後）",
+      incomeLabel: "世帯の年間税引き後所得",
       incomeHelp: "世帯全員の手取り収入の合計です。",
       savingsLabel: "頭金にあてられる貯蓄",
       savingsHelp: "流動性のある貯蓄のみ。年金資産は含めません。",

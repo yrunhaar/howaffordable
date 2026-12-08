@@ -11,7 +11,7 @@ export const en: Dictionary = {
       "Real prices, real incomes, real interest rates. See your affordability score in your country and across {others} others. No login.",
   },
   nav: {
-    home: "How Affordable?",
+    home: "How affordable?",
     compare: "Compare countries",
     report: "Report",
     map: "Map",
@@ -67,7 +67,7 @@ export const en: Dictionary = {
   calculator: {
     heading: "Tell us about your finances",
     intro: "Annual numbers. We use country-typical interest rates and minimum down payments unless you change them.",
-    incomeLabel: "Annual household income (after tax)",
+    incomeLabel: "Annual household income after tax",
     incomeHelp: "Combined take-home pay for everyone in the household.",
     savingsLabel: "Savings available for a down payment",
     savingsHelp: "Liquid savings only; not retirement funds.",
@@ -189,7 +189,7 @@ export const en: Dictionary = {
       title: "Generate your report",
       subtitle: "Pick a country, enter your income and savings, and we'll do the rest.",
       countryLabel: "Country",
-      incomeLabel: "Annual household income (after tax)",
+      incomeLabel: "Annual household income after tax",
       incomeHelp: "Combined take-home pay for everyone in the household.",
       savingsLabel: "Savings available for a down payment",
       savingsHelp: "Liquid savings only; not retirement funds.",

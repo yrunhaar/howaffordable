@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Link from "@family/ui/Link";
 import { useDictionary, useLanguage } from "./LanguageProvider";
 import AffordabilityCalculator from "./AffordabilityCalculator";
 import ProvenanceBadge from "./ProvenanceBadge";

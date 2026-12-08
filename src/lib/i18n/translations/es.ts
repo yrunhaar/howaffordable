@@ -67,7 +67,7 @@ export const es: Dictionary = {
   calculator: {
     heading: "Cuéntanos sobre tus finanzas",
     intro: "Cifras anuales. Usamos los tipos de interés y las entradas mínimas típicos del país a menos que los cambies.",
-    incomeLabel: "Ingresos anuales del hogar (después de impuestos)",
+    incomeLabel: "Ingresos anuales del hogar después de impuestos",
     incomeHelp: "Salario neto combinado de todas las personas del hogar.",
     savingsLabel: "Ahorros disponibles para la entrada",
     savingsHelp: "Solo ahorros líquidos. No fondos de jubilación.",
@@ -189,7 +189,7 @@ export const es: Dictionary = {
       title: "Genera tu informe",
       subtitle: "Elige un país, introduce tus ingresos y ahorros, y nosotros nos encargamos del resto.",
       countryLabel: "País",
-      incomeLabel: "Ingresos anuales del hogar (después de impuestos)",
+      incomeLabel: "Ingresos anuales del hogar después de impuestos",
       incomeHelp: "Salario neto combinado de todas las personas del hogar.",
       savingsLabel: "Ahorros disponibles para la entrada",
       savingsHelp: "Solo ahorros líquidos. No fondos de jubilación.",

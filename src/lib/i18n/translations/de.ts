@@ -67,7 +67,7 @@ export const de: Dictionary = {
   calculator: {
     heading: "Erzählen Sie uns von Ihren Finanzen",
     intro: "Jahreszahlen. Wir nutzen länderübliche Zinsen und Mindestanzahlungen, sofern Sie sie nicht ändern.",
-    incomeLabel: "Jahreshaushaltseinkommen (nach Steuern)",
+    incomeLabel: "Jahreshaushaltseinkommen nach Steuern",
     incomeHelp: "Gesamtes Nettoeinkommen aller Personen im Haushalt.",
     savingsLabel: "Ersparnisse, die für die Anzahlung verfügbar sind",
     savingsHelp: "Nur liquide Ersparnisse. Keine Altersvorsorge.",
@@ -189,7 +189,7 @@ export const de: Dictionary = {
       title: "Bericht erstellen",
       subtitle: "Wählen Sie ein Land, geben Sie Ihr Einkommen und Ihre Ersparnisse ein, den Rest erledigen wir.",
       countryLabel: "Land",
-      incomeLabel: "Jahreshaushaltseinkommen (nach Steuern)",
+      incomeLabel: "Jahreshaushaltseinkommen nach Steuern",
       incomeHelp: "Gesamtes Nettoeinkommen aller Personen im Haushalt.",
       savingsLabel: "Ersparnisse, die für die Anzahlung verfügbar sind",
       savingsHelp: "Nur liquide Ersparnisse. Keine Altersvorsorge.",

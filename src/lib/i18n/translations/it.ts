@@ -67,7 +67,7 @@ export const it: Dictionary = {
   calculator: {
     heading: "Raccontaci delle tue finanze",
     intro: "Cifre annuali. Usiamo i tassi di interesse e gli anticipi minimi tipici del paese a meno che tu non li modifichi.",
-    incomeLabel: "Reddito annuale del nucleo (al netto delle tasse)",
+    incomeLabel: "Reddito annuale del nucleo al netto delle tasse",
     incomeHelp: "Reddito netto combinato di tutte le persone del nucleo.",
     savingsLabel: "Risparmi disponibili per l'anticipo",
     savingsHelp: "Solo risparmi liquidi. Non fondi pensione.",
@@ -189,7 +189,7 @@ export const it: Dictionary = {
       title: "Genera il tuo report",
       subtitle: "Scegli un paese, inserisci reddito e risparmi, al resto pensiamo noi.",
       countryLabel: "Paese",
-      incomeLabel: "Reddito annuale del nucleo (al netto delle tasse)",
+      incomeLabel: "Reddito annuale del nucleo al netto delle tasse",
       incomeHelp: "Reddito netto combinato di tutte le persone del nucleo.",
       savingsLabel: "Risparmi disponibili per l'anticipo",
       savingsHelp: "Solo risparmi liquidi. Non fondi pensione.",

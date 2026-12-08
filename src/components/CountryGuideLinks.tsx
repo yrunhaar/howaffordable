@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@family/ui/Link";
 import type { LocaleCode } from "@family/i18n/locales";
 import { localePath } from "@family/i18n/urls";
 import { GUIDE_LABELS } from "@family/guides/labels";

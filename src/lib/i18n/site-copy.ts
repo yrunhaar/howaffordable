@@ -1,4 +1,5 @@
 /** Short site-specific UI strings the shared UI_COPY does not cover, per locale. Page copy stays in the dictionaries. */
+import { tokenizeLocaleTable } from "@family/i18n/country-phrases";
 import type { LocaleCode } from "@family/i18n/locales";
 
 export interface SiteCopy {
@@ -235,4 +236,4 @@ const zhCn: SiteCopy = {
   years: "年",
 };
 
-export const SITE_COPY: Readonly<Record<LocaleCode, SiteCopy>> = { en, es, de, fr, pt, it, ja, "zh-cn": zhCn };
+export const SITE_COPY: Readonly<Record<LocaleCode, SiteCopy>> = tokenizeLocaleTable({ en, es, de, fr, pt, it, ja, "zh-cn": zhCn } satisfies Record<LocaleCode, SiteCopy>);

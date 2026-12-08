@@ -58,7 +58,7 @@ export function countryBlocks(locale: LocaleCode, country: Country, code: string
     ]),
     ...(entry
       ? [dataset(datasetInput(entry, {
-          name: `${form.name}: ${entry.title}`, description: countryDatasetDescription(locale, entry.metric, form.name, entry.latestYear),
+          name: `${form.name}: ${entry.title}`, description: countryDatasetDescription(locale, entry.metric, ["es", "de", "fr", "pt", "it"].includes(locale) ? form.in : form.name, entry.latestYear),
           url, spatialCoverage: form.name, inLanguage: LOCALES[locale].bcp47,
         }, locale))]
       : []),

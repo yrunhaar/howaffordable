@@ -67,7 +67,7 @@ export const pt: Dictionary = {
   calculator: {
     heading: "Conte-nos sobre as suas finanças",
     intro: "Valores anuais. Usamos as taxas de juro e as entradas mínimas típicas do país, a não ser que as altere.",
-    incomeLabel: "Rendimento anual do agregado (líquido de impostos)",
+    incomeLabel: "Rendimento anual do agregado líquido de impostos",
     incomeHelp: "Salário líquido somado de todas as pessoas do agregado.",
     savingsLabel: "Poupança disponível para a entrada",
     savingsHelp: "Apenas poupança líquida. Não fundos de reforma.",
@@ -189,7 +189,7 @@ export const pt: Dictionary = {
       title: "Gerar o seu relatório",
       subtitle: "Escolha um país, introduza o rendimento e a poupança, do resto tratamos nós.",
       countryLabel: "País",
-      incomeLabel: "Rendimento anual do agregado (líquido de impostos)",
+      incomeLabel: "Rendimento anual do agregado líquido de impostos",
       incomeHelp: "Salário líquido somado de todas as pessoas do agregado.",
       savingsLabel: "Poupança disponível para a entrada",
       savingsHelp: "Apenas poupança líquida. Não fundos de reforma.",

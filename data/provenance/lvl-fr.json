@@ -1,0 +1,17 @@
+{
+  "dataset": "lvl-fr",
+  "source_id": "lvl-fr",
+  "source_url": "https://www.data.gouv.fr/fr/datasets/statistiques-dvf/",
+  "licence": "Licence Ouverte 2.0 (DVF, Etalab / DGFiP)",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2025,
+  "vintage": "2021-2025",
+  "sha256": "eca12b1b1b45274e315859135d5f4ac15137f3e084712ea9b614b11c4a100722",
+  "snapshot_sha256": "62bf4e5c28d7f32fc2d41605d1704755490bac17e440da64d1058e6878f1101f",
+  "rows": 1,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

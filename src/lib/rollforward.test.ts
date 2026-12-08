@@ -42,3 +42,19 @@ describe("priceToIncomeHistory", () => {
     expect(priceToIncomeHistory(0, { 2025: 1 })).toEqual([]);
   });
 });
+
+describe("rollForward annual and multi-year anchors", () => {
+  const idx = { "2024-Q1": 100, "2024-Q2": 100, "2024-Q3": 100, "2024-Q4": 100, "2025-Q1": 110 };
+  it("anchors an annual figure on the mean of that year's quarters", () => {
+    const r = rollForward(1000, "2024", idx);
+    expect(r.rolled).toBe(true);
+    expect(r.value).toBe(1100);
+  });
+  it("does not roll an annual anchor when the year is incomplete", () => {
+    expect(rollForward(1000, "2025", idx).rolled).toBe(false);
+  });
+  it("never rolls a multi-year aggregate", () => {
+    const r = rollForward(3030, "2021-2025", idx);
+    expect(r).toMatchObject({ value: 3030, rolled: false });
+  });
+});

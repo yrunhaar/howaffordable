@@ -1,0 +1,17 @@
+{
+  "dataset": "lvl-no",
+  "source_id": "lvl-no",
+  "source_url": "https://www.ssb.no/en/statbank/table/06035",
+  "licence": "NLOD 2.0 (Statistics Norway)",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2024,
+  "vintage": "2024",
+  "sha256": "7ea3c5182c88746c7986d65b70651358420a85f0c3483cb85a43e0d240543293",
+  "snapshot_sha256": "90daf64287c54e225a0a54337bfacdfbcc3d00d88f532bfb35d4c02343272465",
+  "rows": 1,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

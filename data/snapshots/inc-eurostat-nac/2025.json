@@ -1,0 +1,1 @@
+{"dataset":"inc-eurostat-nac","vintage":"2025","rows":[{"geo":"DK","year":2025,"metric":"income_median_eq","value":269953,"unit":"DKK/year","tag":"2025"},{"geo":"NO","year":2025,"metric":"income_median_eq","value":487522,"unit":"NOK/year","tag":"2025"},{"geo":"SE","year":2025,"metric":"income_median_eq","value":326671,"unit":"SEK/year","tag":"2025"}]}

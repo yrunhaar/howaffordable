@@ -1,0 +1,17 @@
+{
+  "dataset": "rate-se",
+  "source_id": "rate-se",
+  "source_url": "https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__FM__FM5001__FM5001C/RantaT04N/",
+  "licence": "CC0 (SCB open data)",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2026,
+  "vintage": "2026-10",
+  "sha256": "c07f1e8eb4ba66d1c32835a5f0f2ed22e34fa816fccc81a95a8a803f7ca51cf9",
+  "snapshot_sha256": "29b2da8eb4d167a26b1001326aacab1ab78978e77a8cb92dcdbd3fb673c9c760",
+  "rows": 1,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

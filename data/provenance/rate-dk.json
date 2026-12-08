@@ -1,0 +1,17 @@
+{
+  "dataset": "rate-dk",
+  "source_id": "rate-dk",
+  "source_url": "https://www.statbank.dk/DNRNURI",
+  "licence": "Danmarks Nationalbank (source named)",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2026,
+  "vintage": "2026-10",
+  "sha256": "d965b7ddffa44e5ee23dc3e1618c9d07abf3c0b83d678dba85e96b96d1e75e33",
+  "snapshot_sha256": "e9ba94eb2d0b2ca11d44ee50564a8ba9700f6ae66a237a0583eeb17838bbd12b",
+  "rows": 1,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

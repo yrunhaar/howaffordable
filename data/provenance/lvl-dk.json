@@ -1,0 +1,17 @@
+{
+  "dataset": "lvl-dk",
+  "source_id": "lvl-dk",
+  "source_url": "https://www.statbank.dk/EJ131",
+  "licence": "CC BY 4.0 (Statistics Denmark)",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2025,
+  "vintage": "2025-09",
+  "sha256": "aa95e526b2a2c96952679e8be72331925b8341715cc9a3a344758b9dbda9bf39",
+  "snapshot_sha256": "e58093be86370a873f20341f2dc1dc03bfb8166be776ab8ab4744b5bc87b6f0c",
+  "rows": 1,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

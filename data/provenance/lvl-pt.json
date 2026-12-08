@@ -1,0 +1,17 @@
+{
+  "dataset": "lvl-pt",
+  "source_id": "lvl-pt",
+  "source_url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_indicadores&indOcorrCod=0012240",
+  "licence": "INE Portugal (source named)",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2026,
+  "vintage": "2026-Q2",
+  "sha256": "fdaca82b93ca559a69ea4bc8d28a6b7a61bcefeb3eca75a34e0f2dc5ab2738a4",
+  "snapshot_sha256": "cf3feea9525ed6896871798cf407562ae5678d2b63e3b422093be9f066f65246",
+  "rows": 1,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

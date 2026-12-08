@@ -2,7 +2,7 @@ import { defineFetcher, type Fetcher, type Row } from "@family/data";
 import { decodeJson, getRetry, lastFred, parseCsv, yearOf } from "./helpers";
 
 const ISO3: Readonly<Record<string, string>> = {
-  USA: "US", GBR: "GB", IRL: "IE", NLD: "NL", FIN: "FI", AUS: "AU", SWE: "SE", FRA: "FR", BEL: "BE", PRT: "PT", NOR: "NO", LUX: "LU",
+  USA: "US", GBR: "GB", IRL: "IE", NLD: "NL", FIN: "FI", DNK: "DK", AUS: "AU", SWE: "SE", FRA: "FR", BEL: "BE", PRT: "PT", NOR: "NO", LUX: "LU",
 };
 
 /** OECD analytical house prices: nominal HPI and price-to-income index (2015=100), annual + quarterly from 2015. */

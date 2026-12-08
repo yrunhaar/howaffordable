@@ -1,0 +1,17 @@
+{
+  "dataset": "rate-au",
+  "source_id": "rate-au",
+  "source_url": "https://www.rba.gov.au/statistics/tables/#interest-rates",
+  "licence": "RBA (copyright notice, source named)",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2026,
+  "vintage": "2026-10",
+  "sha256": "1b697e9a8fc303a46416db4c21a997dc1d07cc4bd63c3c9157ca4007435da019",
+  "snapshot_sha256": "f58b2c745113f89f61483e42af2e6e13210e8894e99c2b9495089fd181a91c64",
+  "rows": 1,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

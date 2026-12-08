@@ -1,0 +1,17 @@
+{
+  "dataset": "rate-no",
+  "source_id": "rate-no",
+  "source_url": "https://www.ssb.no/en/statbank/table/10738",
+  "licence": "NLOD 2.0 (Statistics Norway)",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2026,
+  "vintage": "2026-10",
+  "sha256": "f8572e2366d448169c874f22f4e91fa4e43dd8278fa6aca3917b4a1c0b8b793d",
+  "snapshot_sha256": "a726fbb795d50a1dd0d570491e25982dbcebc9d490179f6f8d4cb9e32166c59f",
+  "rows": 1,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

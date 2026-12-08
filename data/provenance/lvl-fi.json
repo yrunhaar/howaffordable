@@ -1,0 +1,17 @@
+{
+  "dataset": "lvl-fi",
+  "source_id": "lvl-fi",
+  "source_url": "https://pxdata.stat.fi/PxWeb/api/v1/en/StatFin/ashi/15iq.px",
+  "licence": "CC BY 4.0 (Statistics Finland)",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2026,
+  "vintage": "2026-10",
+  "sha256": "32f7b190f344c0f8a952d4cfc385a92c7b71b4925bc10d35a9cdd175851bc115",
+  "snapshot_sha256": "1859f52ffb648e10502d494dcbe516494ad0942af5ae436f4cdeda5163b3303e",
+  "rows": 1,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

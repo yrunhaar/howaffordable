@@ -25,16 +25,31 @@ export interface RollResult {
   readonly toQuarter: string;
 }
 
+/**
+ * Roll an anchored level forward by the OECD quarterly index.
+ * - "YYYY-Qn" / "YYYY-MM" / "YYYYMmm": anchor index is that quarter.
+ * - "YYYY" (annual figure): anchor index is the mean of that year's quarters.
+ * - "YYYY-YYYY" (multi-year aggregate): not rolled, shown as published.
+ */
 export function rollForward(anchor: number, anchorPeriod: string, index: QuarterIndex): RollResult {
-  const from = toQuarter(anchorPeriod);
+  if (/^\d{4}-\d{4}$/.test(anchorPeriod)) {
+    return { value: anchor, rolled: false, factor: 1, fromQuarter: anchorPeriod, toQuarter: anchorPeriod };
+  }
+  const annual = /^(\d{4})$/.exec(anchorPeriod)?.[1];
+  const from = annual ?? toQuarter(anchorPeriod);
   const quarters = Object.keys(index).sort();
   const latest = quarters.at(-1);
-  const idxAnchor = index[from];
-  if (!latest || latest <= from || !idxAnchor || idxAnchor <= 0) {
+  const idxAnchor = annual ? annualMean(index, annual) : index[from];
+  if (!latest || (!annual && latest <= from) || !idxAnchor || idxAnchor <= 0) {
     return { value: anchor, rolled: false, factor: 1, fromQuarter: from, toQuarter: from };
   }
   const factor = index[latest]! / idxAnchor;
   return { value: Math.round(anchor * factor), rolled: true, factor, fromQuarter: from, toQuarter: latest };
+}
+
+function annualMean(index: QuarterIndex, year: string): number | undefined {
+  const vals = [1, 2, 3, 4].map((q) => index[`${year}-Q${q}`]).filter((v): v is number => typeof v === "number");
+  return vals.length === 4 ? vals.reduce((a, b) => a + b, 0) / 4 : undefined;
 }
 
 export interface RatioPoint { readonly year: number; readonly priceToIncome: number }

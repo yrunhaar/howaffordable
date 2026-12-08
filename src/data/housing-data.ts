@@ -21,6 +21,9 @@ interface GeneratedCountry {
   readonly income: { readonly value: number; readonly year: number; readonly equivalised: boolean; readonly source: number; readonly dataset: string };
   readonly rate: { readonly pct: number; readonly period: string; readonly dataset: string };
   readonly history: readonly { readonly year: number; readonly priceToIncome: number }[];
+  readonly perM2: { readonly value: number; readonly anchor: number; readonly anchorPeriod: string; readonly areaM2: number } | null;
+  readonly m2PerYearIncome: number;
+  readonly m2Basis: string;
 }
 
 export interface CountryHousingData {
@@ -46,6 +49,11 @@ export interface CountryHousingData {
   readonly incomeDataset: string;
   readonly rateDataset: string;
   readonly ratePeriod: string;
+  /** Source price per m2 and the reference floor area, for countries whose source gives price per m2 only. */
+  readonly perM2: GeneratedCountry["perM2"];
+  /** Square metres one year of median household income buys. */
+  readonly m2PerYearIncome: number;
+  readonly m2Basis: string;
 }
 
 const flag = (cc: string): string => String.fromCodePoint(...[...cc].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
@@ -68,6 +76,9 @@ const build = (g: GeneratedCountry): CountryHousingData => ({
   incomeDataset: g.income.dataset,
   rateDataset: g.rate.dataset,
   ratePeriod: g.rate.period,
+  perM2: g.perM2,
+  m2PerYearIncome: g.m2PerYearIncome,
+  m2Basis: g.m2Basis,
 });
 
 const rows = Object.values(generated.countries as unknown as Record<string, GeneratedCountry>);

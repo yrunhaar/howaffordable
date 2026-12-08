@@ -15,6 +15,8 @@ export const SLO_DAYS: Readonly<Record<string, number>> = {
   "lvl-se": 100,
   "lvl-au": 150,
   "lvl-be": 150,
+  "lvl-fi": 100, "lvl-pt": 150, "lvl-no": 500, "lvl-fr": 500, "lvl-dk": 150,
+  "rate-se": 70, "rate-no": 70, "rate-au": 70, "rate-dk": 70, "inc-eurostat-nac": 400,
   "idx-oecd-hpi": 150,
   "inc-us-fred": 400,
   "inc-eurostat-ilc": 400,

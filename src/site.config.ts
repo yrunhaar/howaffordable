@@ -13,7 +13,7 @@ export const SITE_OG_IMAGE = "/opengraph-image";
 export const SECTIONS = ["compare", "report", "map", "about", "faq", "methodology"] as const;
 
 /** English-only pages: they live outside the router and are listed in the sitemap by hand. */
-export const ENGLISH_ONLY_PAGES = ["/decades", "/mortgage-types"] as const;
+export const ENGLISH_ONLY_PAGES = ["/decades", "/mortgage-types", "/rent-vs-buy"] as const;
 
 export const NESTED_COUNTRY_SECTIONS = [] as const;
 

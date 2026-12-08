@@ -9,7 +9,8 @@ import { getCountryBySlug } from "@family/i18n/countries";
 import type { LocaleCode } from "@family/i18n/locales";
 import { buildMetadata } from "@family/seo/metadata";
 import { COUNTRIES } from "@/data/housing-data";
-import { SITE_OG_IMAGE, SITE_URL } from "@/site.config";
+import { SITE_URL } from "@/site.config";
+import { fmtNumber } from "@family/lib/format";
 import { resolveCountryCode } from "@/lib/seo";
 import { DATA_PAGES } from "@family/i18n/data-pages";
 import { DECADES } from "@/lib/i18n/content/decades";
@@ -20,7 +21,7 @@ import { RENT_VS_BUY } from "@/lib/i18n/content/rent-vs-buy";
 export const BRAND = "howaffordable.org";
 
 function common(locale: LocaleCode, defaultPath: string) {
-  return { siteUrl: SITE_URL, brand: BRAND, locale, defaultPath, ogImage: SITE_OG_IMAGE };
+  return { siteUrl: SITE_URL, brand: BRAND, locale, defaultPath, ogImage: `/og/${locale}/home.png` };
 }
 
 export function homeMetadata(locale: LocaleCode): Metadata {
@@ -64,7 +65,7 @@ export function sectionMetadata(locale: LocaleCode, section: AnySection): Metada
   return buildMetadata({
     ...common(locale, `/${section}`),
     title, description,
-    ogImage: section === "data" ? "/og/en/data.png" : SITE_OG_IMAGE,
+    ogImage: `/og/${locale}/${section === "data" ? "data" : "home"}.png`,
   });
 }
 
@@ -75,12 +76,12 @@ export function countryMetadata(locale: LocaleCode, countrySlug: string): Metada
   const row = COUNTRIES[code];
   const vars = {
     inCountry: country.forms[locale].in,
-    ratio: (row.medianHomePrice / row.medianHouseholdIncome).toFixed(1),
+    ratio: fmtNumber(locale, row.medianHomePrice / row.medianHouseholdIncome, 1),
   };
   const strings = PAGE_STRINGS[locale];
   return buildMetadata({
     ...common(locale, `/${countrySlug}`),
-    ogImage: `/og/en/${countrySlug}.png`,
+    ogImage: `/og/${locale}/${countrySlug}.png`,
     title: interpolate(strings.countryTitle, vars),
     description: interpolate(strings.countryDescription, vars),
   });

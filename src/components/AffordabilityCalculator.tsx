@@ -14,6 +14,10 @@ import {
   type AffordabilityInputs,
   type AffordabilityResult,
 } from "@/lib/affordability";
+import { interpolate } from "@/lib/i18n";
+import { formatCurrency } from "@/lib/format";
+import { SITE_COPY } from "@/lib/i18n/site-copy";
+import { fmtPercent } from "@family/lib/format";
 import AffordabilityResultView from "./AffordabilityResultView";
 
 interface Props {
@@ -22,6 +26,8 @@ interface Props {
 
 export default function AffordabilityCalculator({ initialCountry }: Props) {
   const t = useDictionary();
+  const { locale } = useLanguage();
+  const copy = SITE_COPY[locale];
   const [countryCode, setCountryCode] = useState<CountryCode>(initialCountry);
   const country: CountryHousingData = COUNTRIES[countryCode];
   const [inputs, setInputs] = useState<AffordabilityInputs>(() => defaultInputs(country));
@@ -50,13 +56,13 @@ export default function AffordabilityCalculator({ initialCountry }: Props) {
 
   return (
     <section className="w-full">
-      <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6">
-        <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-2">{t.calculator.heading}</h2>
-        <p className="text-text-muted mb-6">{t.calculator.intro}</p>
+      <div>
+        <h2 className="font-display text-2xl font-semibold text-fg mb-2">{t.calculator.heading}</h2>
+        <p className="text-fg-muted mb-6">{t.calculator.intro}</p>
 
         <CountrySelectMini value={countryCode} onChange={onCountryChange} label={t.home.chooseCountryLabel} />
 
-        <div className="mt-6 grid md:grid-cols-2 gap-5">
+        <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <NumberField
             label={`${t.calculator.incomeLabel} (${country.currency})`}
             help={t.calculator.incomeHelp}
@@ -97,17 +103,20 @@ export default function AffordabilityCalculator({ initialCountry }: Props) {
           <button
             type="button"
             onClick={() => setShowResult(true)}
-            className="px-5 py-2 rounded-lg bg-accent-periwinkle text-white font-semibold"
+            className="inline-flex min-h-11 items-center rounded-sm bg-accent px-5 text-sm font-medium text-accent-fg transition-colors hover:bg-accent-hover"
           >
             {t.calculator.seeResults} →
           </button>
         </div>
       </div>
 
-      <div className="mt-6 text-center text-sm text-text-muted">
-        Anchor: {country.anchorCity} median {country.medianHomePrice.toLocaleString()} {country.currency} ·{" "}
-        mortgage rate {country.mortgageRatePct.toFixed(2)}% · min down {Math.round(country.minDownPaymentFraction * 100)}%
-      </div>
+      <p className="mt-6 text-sm text-fg-muted">
+        {interpolate(copy.anchorLine, {
+          price: formatCurrency(country.medianHomePrice, country.currency, locale),
+          rate: fmtPercent(locale, country.mortgageRatePct, 2),
+          down: fmtPercent(locale, country.minDownPaymentFraction * 100, 0),
+        })}
+      </p>
     </section>
   );
 }
@@ -123,11 +132,11 @@ function CountrySelectMini({
 }) {
   return (
     <label className="block">
-      <span className="block text-sm text-text-muted mb-1">{label}</span>
+      <span className="block text-sm text-fg-muted mb-1">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-3 py-2 rounded-lg border border-border-subtle bg-bg-card text-text-primary"
+        className="min-h-11 w-full rounded-sm border border-hairline-strong bg-surface px-3 text-fg"
       >
         {[...COUNTRY_CODES].sort((a, b) => COUNTRIES[a].name.localeCompare(COUNTRIES[b].name)).map((code) => (
           <option key={code} value={code}>
@@ -154,8 +163,8 @@ function NumberField({
 }) {
   return (
     <label className="block">
-      <span className="block text-sm font-medium text-text-primary">{label}</span>
-      {help && <span className="block text-xs text-text-muted mt-0.5">{help}</span>}
+      <span className="block text-sm font-medium text-fg">{label}</span>
+      {help && <span className="block text-xs text-fg-muted mt-0.5">{help}</span>}
       <input
         type="number"
         inputMode="numeric"
@@ -166,7 +175,7 @@ function NumberField({
           const n = Number(e.target.value);
           onChange(Number.isFinite(n) ? n : 0);
         }}
-        className="mt-1 w-full px-3 py-2 rounded-lg border border-border-subtle bg-bg-card text-text-primary"
+        className="num mt-1 min-h-11 w-full rounded-sm border border-hairline-strong bg-surface px-3 text-fg"
       />
     </label>
   );

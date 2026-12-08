@@ -10,6 +10,8 @@ import CountryGuideLinks from "@/components/CountryGuideLinks";
 import { router } from "@/site.config";
 import { COUNTRIES } from "@/data/housing-data";
 import HomeClient from "@/components/HomeClient";
+import HomeTopics from "@/components/HomeTopics";
+import { UI_COPY } from "@family/i18n/ui-copy";
 import CountryHome from "@/components/CountryHome";
 
 interface SlugPageProps {
@@ -45,7 +47,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
     return (
       <>
         <JsonLd blocks={homeBlocks(route.locale)} />
-        <HomeClient initialCountry="US" />
+        <HomeClient initialCountry="US" topics={<HomeTopics allLabel={UI_COPY[route.locale].viewCountry} />} />
       </>
     );
   }

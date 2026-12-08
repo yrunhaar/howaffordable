@@ -6,6 +6,16 @@ import { HISTORICAL_PRICE_TO_INCOME } from "@/data/historical-affordability";
 import { interpolate } from "@/lib/i18n";
 import { formatCurrency, formatNumber } from "@/lib/format";
 import type { AffordabilityInputs, AffordabilityResult } from "@/lib/affordability";
+import ProvenanceBadge from "./ProvenanceBadge";
+import { SITE_COPY } from "@/lib/i18n/site-copy";
+import { SITE_URL } from "@/site.config";
+import { UI_COPY } from "@family/i18n/ui-copy";
+import { localePath } from "@family/i18n/urls";
+import { localizedCountryName, getCountryByIso2 } from "@family/i18n/countries";
+import { fmtNumber } from "@family/lib/format";
+import { CompareBars } from "@family/ui/CompareBars";
+import { BigNumber } from "@family/ui/BigNumber";
+import { ShareSheet } from "@family/ui/ShareSheet";
 import HistoricalChart from "./HistoricalChart";
 import MortgageBurdenChart from "./MortgageBurdenChart";
 import CrossCountrySnapshot from "./CrossCountrySnapshot";
@@ -25,12 +35,17 @@ export default function AffordabilityResultView({
 }: Props) {
   const t = useDictionary();
   const { locale } = useLanguage();
+  const copy = SITE_COPY[locale];
+  const ui = UI_COPY[locale];
+  const localeName = localizedCountryName(country.code, locale, country.name);
+  const countrySlug = getCountryByIso2(country.code)?.slug ?? "";
+  const shareUrl = `${SITE_URL}${localePath(locale, `/${countrySlug}`)}`;
 
   const verdictColor: Record<AffordabilityResult["verdict"], string> = {
-    affordable: "var(--accent-sage)",
-    stretch: "var(--accent-periwinkle)",
-    unaffordable: "var(--accent-amber)",
-    out_of_reach: "var(--accent-rose)",
+    affordable: "var(--positive)",
+    stretch: "var(--accent)",
+    unaffordable: "var(--warning)",
+    out_of_reach: "var(--accent)",
   };
 
   const burdenLabel =
@@ -70,38 +85,58 @@ export default function AffordabilityResultView({
   return (
     <section className="w-full space-y-8">
       {/* HERO */}
-      <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6 text-center">
-        <p className="text-sm uppercase tracking-wider text-text-muted">
-          {t.result.heading}
-        </p>
-        <p className="text-4xl md:text-5xl font-bold my-3 text-text-primary">
-          {formatCurrency(result.maxAffordableHomePrice, country.currency, locale)}
-        </p>
-        <p className="text-text-muted">{t.result.maxPriceLabel}</p>
-        <div
-          className="mt-4 inline-block px-4 py-1.5 rounded-full text-white text-sm font-semibold"
-          style={{ background: verdictColor[result.verdict] }}
-        >
-          {t.result.verdict[result.verdict]}
-        </div>
+      <div className="chart-reveal rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8" aria-live="polite">
+        <BigNumber
+          size="hero"
+          eyebrow={t.result.heading}
+          value={formatCurrency(result.maxAffordableHomePrice, country.currency, locale)}
+          sentence={
+            <>
+              <span className="mr-2 inline-block rounded-full px-3 py-1 text-sm font-semibold text-white align-middle" style={{ background: verdictColor[result.verdict] }}>
+                {t.result.verdict[result.verdict]}
+              </span>
+              {t.result.maxPriceLabel}
+            </>
+          }
+          source={
+            <span className="flex flex-col gap-1">
+              <ProvenanceBadge dataset={country.priceDataset} label={t.country.statMedianHomeLabel} />
+              <ProvenanceBadge dataset={country.incomeDataset} label={t.country.statMedianIncomeLabel} />
+            </span>
+          }
+          actions={
+            <div className="flex flex-wrap gap-3">
+              <ShareSheet
+                url={shareUrl}
+                title={localeName}
+                text={interpolate(copy.shareHero, { country: localeName, value: formatCurrency(result.maxAffordableHomePrice, country.currency, locale) })}
+                imageUrl={`/og/${locale}/${countrySlug}.png`}
+                copy={ui}
+              />
+              <button type="button" onClick={onRecalculate} className="inline-flex min-h-11 items-center rounded-sm border border-hairline-strong px-4 text-sm font-medium text-fg hover:bg-surface-sunken">
+                {ui.recalculate}
+              </button>
+            </div>
+          }
+        />
       </div>
 
       {/* NARRATIVE */}
-      <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6">
-        <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold mb-3">
+      <div className="rounded-lg border border-hairline bg-surface-raised p-6">
+        <h3 className="font-display text-xl font-bold mb-3">
           {t.result.narrativeHeading}
         </h3>
-        <p className="text-text-secondary leading-relaxed">{t.result.narrativeBody}</p>
+        <p className="text-fg-muted leading-relaxed">{t.result.narrativeBody}</p>
       </div>
 
       {/* STATS GRID */}
-      <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6 grid sm:grid-cols-2 gap-5">
+      <div className="rounded-lg border border-hairline bg-surface-raised p-6 grid sm:grid-cols-2 gap-5">
         <Stat
           label={t.result.priceToIncomeLabel}
           value={interpolate(t.result.priceToIncomeYears, {
             ratio: formatNumber(result.priceToIncomeRatio, locale),
           })}
-          sub={`${formatCurrency(country.medianHomePrice, country.currency, locale)} median`}
+          sub={`${formatCurrency(country.medianHomePrice, country.currency, locale)} ${copy.median}`}
         />
         <Stat
           label={t.result.downPaymentLabel}
@@ -110,7 +145,7 @@ export default function AffordabilityResultView({
             country.currency,
             locale,
           )}
-          sub={`${Math.round(country.minDownPaymentFraction * 100)}% of median`}
+          sub={`${fmtNumber(locale, Math.round(country.minDownPaymentFraction * 100))}% ${copy.ofMedian}`}
         />
         <Stat
           label={t.result.yearsToDownPaymentLabel}
@@ -131,54 +166,47 @@ export default function AffordabilityResultView({
       </div>
 
       {/* MORTGAGE BURDEN */}
-      <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6">
-        <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold mb-2">
+      <div className="rounded-lg border border-hairline bg-surface-raised p-6">
+        <h3 className="font-display text-xl font-bold mb-2">
           {t.result.burdenHeading}
         </h3>
-        <p className="text-text-secondary text-sm leading-relaxed mb-5">
+        <p className="text-fg-muted text-sm leading-relaxed mb-5">
           {t.result.burdenIntro}
         </p>
         <MortgageBurdenChart
           burdenPct={result.mortgageBurdenPct}
           youLabel={t.result.burdenYouLabel}
         />
-        <p className="mt-4 text-sm text-text-secondary leading-relaxed">{burdenLabel}</p>
+        <p className="mt-4 text-sm text-fg-muted leading-relaxed">{burdenLabel}</p>
       </div>
 
       {/* COMPARE BARS */}
-      <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6">
-        <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold mb-4">
+      <div className="rounded-lg border border-hairline bg-surface-raised p-6">
+        <h3 className="font-display text-xl font-bold mb-4">
           {t.result.compareHeading}
         </h3>
-        <Comparison
-          label={interpolate(t.result.compareCountry, { country: country.name })}
-          value={result.priceToIncomeRatio}
-          color="var(--accent-periwinkle)"
-        />
-        <Comparison
-          label={t.result.compareOECD}
-          value={GLOBAL_ANCHORS.panelAveragePriceToIncome}
-          color="var(--text-muted)"
-        />
-        <Comparison
-          label={t.result.compareHistoric}
-          value={GLOBAL_ANCHORS.panelHistoricalPriceToIncome}
-          color="var(--accent-sage)"
+        <CompareBars
+          max={12}
+          rows={[
+            { label: interpolate(t.result.compareCountry, { country: localeName }), value: result.priceToIncomeRatio, display: `${fmtNumber(locale, result.priceToIncomeRatio, 1)}${copy.priceToIncomeUnit}`, role: "you" },
+            { label: t.result.compareOECD, value: GLOBAL_ANCHORS.panelAveragePriceToIncome, display: `${fmtNumber(locale, GLOBAL_ANCHORS.panelAveragePriceToIncome, 1)}${copy.priceToIncomeUnit}`, role: "ref" },
+            { label: t.result.compareHistoric, value: GLOBAL_ANCHORS.panelHistoricalPriceToIncome, display: `${fmtNumber(locale, GLOBAL_ANCHORS.panelHistoricalPriceToIncome, 1)}${copy.priceToIncomeUnit}`, role: "other" },
+          ]}
         />
       </div>
 
       {/* HISTORICAL CHART */}
       {histSeries.length > 0 && (
-        <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6">
-          <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold mb-2">
+        <div className="rounded-lg border border-hairline bg-surface-raised p-6">
+          <h3 className="font-display text-xl font-bold mb-2">
             {t.result.historyHeading}
           </h3>
-          <p className="text-text-secondary text-sm leading-relaxed mb-5">
+          <p className="text-fg-muted text-sm leading-relaxed mb-5">
             {interpolate(t.result.historyIntro, { country: country.name })}
           </p>
           <HistoricalChart countryCode={country.code} countryName={country.name} />
           {shiftPct !== null && historic1990 && (
-            <p className="mt-4 text-sm text-text-secondary leading-relaxed">
+            <p className="mt-4 text-sm text-fg-muted leading-relaxed">
               {interpolate(t.result.historyAffordabilityShiftTemplate, {
                 year: historic1990.year,
                 pct: `${shiftPct}%`,
@@ -189,11 +217,11 @@ export default function AffordabilityResultView({
       )}
 
       {/* CROSS COUNTRY */}
-      <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6">
-        <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold mb-2">
+      <div className="rounded-lg border border-hairline bg-surface-raised p-6">
+        <h3 className="font-display text-xl font-bold mb-2">
           {t.result.crossHeading}
         </h3>
-        <p className="text-text-secondary text-sm leading-relaxed mb-5">
+        <p className="text-fg-muted text-sm leading-relaxed mb-5">
           {t.result.crossIntro}
         </p>
         <CrossCountrySnapshot
@@ -210,11 +238,11 @@ export default function AffordabilityResultView({
 
       {/* RENT VS BUY: only where a verified national rent level exists */}
       {monthlyRent !== null && (
-      <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6">
-        <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold mb-2">
+      <div className="rounded-lg border border-hairline bg-surface-raised p-6">
+        <h3 className="font-display text-xl font-bold mb-2">
           {t.result.rentHeading}
         </h3>
-        <p className="text-text-secondary text-sm leading-relaxed mb-5">
+        <p className="text-fg-muted text-sm leading-relaxed mb-5">
           {t.result.rentIntro}
         </p>
         <div className="grid sm:grid-cols-2 gap-5">
@@ -229,7 +257,7 @@ export default function AffordabilityResultView({
             sub={`${result.mortgageBurdenPct}% ${t.result.burdenLabel}`}
           />
         </div>
-        <p className="mt-4 text-sm text-text-secondary leading-relaxed">
+        <p className="mt-4 text-sm text-fg-muted leading-relaxed">
           {rentBuyDiff > 0
             ? interpolate(t.result.rentBuyDiffMore, {
                 amount: formatCurrency(rentBuyDiff, country.currency, locale),
@@ -242,14 +270,14 @@ export default function AffordabilityResultView({
       )}
 
       {/* TAKEAWAYS */}
-      <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6">
-        <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold mb-2">
+      <div className="rounded-lg border border-hairline bg-surface-raised p-6">
+        <h3 className="font-display text-xl font-bold mb-2">
           {t.result.takeawaysHeading}
         </h3>
-        <p className="text-text-secondary text-sm leading-relaxed mb-4">
+        <p className="text-fg-muted text-sm leading-relaxed mb-4">
           {t.result.takeawaysIntro}
         </p>
-        <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
+        <ul className="list-disc list-inside text-fg-muted leading-relaxed space-y-2 ml-2">
           {takeaways.map((tk, i) => (
             <li key={i}>{tk}</li>
           ))}
@@ -260,7 +288,7 @@ export default function AffordabilityResultView({
         <button
           type="button"
           onClick={onRecalculate}
-          className="px-5 py-2 rounded-lg border border-border-subtle text-text-primary hover:border-accent-periwinkle"
+          className="px-5 py-2 rounded-lg border border-hairline text-fg hover:border-accent"
         >
           ↺ {t.calculator.recalculate}
         </button>
@@ -349,33 +377,9 @@ function buildTakeaways({
 function Stat({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
     <div>
-      <div className="text-xs uppercase tracking-wider text-text-muted">{label}</div>
-      <div className="text-2xl font-semibold text-text-primary mt-1">{value}</div>
-      {sub && <div className="text-sm text-text-muted mt-0.5">{sub}</div>}
-    </div>
-  );
-}
-
-function Comparison({
-  label,
-  value,
-  color,
-}: {
-  label: string;
-  value: number;
-  color: string;
-}) {
-  const max = 12;
-  const pct = Math.min(100, (value / max) * 100);
-  return (
-    <div className="mb-3">
-      <div className="flex justify-between text-sm mb-0.5">
-        <span className="text-text-primary">{label}</span>
-        <span className="text-text-muted">{value.toFixed(1)}× income</span>
-      </div>
-      <div className="h-3 rounded-full bg-border-subtle overflow-hidden">
-        <div className="h-full" style={{ width: `${pct}%`, background: color }} />
-      </div>
+      <div className="text-xs uppercase tracking-wider text-fg-muted">{label}</div>
+      <div className="text-2xl font-semibold text-fg mt-1">{value}</div>
+      {sub && <div className="text-sm text-fg-muted mt-0.5">{sub}</div>}
     </div>
   );
 }

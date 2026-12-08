@@ -12,8 +12,21 @@ import {
 import { formatCurrency } from "@/lib/format";
 import { useDictionary, useLanguage } from "./LanguageProvider";
 import { interpolate } from "@/lib/i18n";
-import { localizedCountryName } from "@family/i18n/countries";
+import { localizedCountryName, getCountryByIso2 } from "@family/i18n/countries";
 import AffordabilityCalculator from "./AffordabilityCalculator";
+import ProvenanceBadge from "./ProvenanceBadge";
+import { GLOBAL_ANCHORS } from "@/data/housing-data";
+import { computeAffordability, defaultInputs } from "@/lib/affordability";
+import { SITE_COPY } from "@/lib/i18n/site-copy";
+import { SITE_URL } from "@/site.config";
+import { UI_COPY } from "@family/i18n/ui-copy";
+import { localePath } from "@family/i18n/urls";
+import { fmtNumber, fmtPercent } from "@family/lib/format";
+import { BigNumber } from "@family/ui/BigNumber";
+import { CalculatorShell } from "@family/ui/CalculatorShell";
+import { CompareBars } from "@family/ui/CompareBars";
+import { RankStrip } from "@family/ui/RankStrip";
+import { ShareSheet } from "@family/ui/ShareSheet";
 
 interface Props {
   readonly country: CountryHousingData;
@@ -40,13 +53,14 @@ export default function CountryHome({ country }: Props) {
 
   const verdict =
     ratio < 4
-      ? { color: "var(--accent-sage)", label: t.country.verdictAffordable }
+      ? { color: "var(--positive)", label: t.country.verdictAffordable }
       : ratio < 6
-        ? { color: "var(--accent-periwinkle)", label: t.country.verdictStretch }
+        ? { color: "var(--accent)", label: t.country.verdictStretch }
         : ratio < 10
-          ? { color: "var(--accent-amber)", label: t.country.verdictUnaffordable }
-          : { color: "var(--accent-rose)", label: t.country.verdictOutOfReach };
+          ? { color: "var(--warning)", label: t.country.verdictUnaffordable }
+          : { color: "var(--accent)", label: t.country.verdictOutOfReach };
 
+  const result = computeAffordability(defaultInputs(country), country);
   const localeName = localizedCountryName(country.code, locale, country.name);
 
   const histSeries = HISTORICAL_PRICE_TO_INCOME[country.code] ?? [];
@@ -69,38 +83,92 @@ export default function CountryHome({ country }: Props) {
       })
     : "";
 
-  return (
-    <main className="min-h-screen pt-14">
-      <section className="px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20 pb-8">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-sm uppercase tracking-wider text-text-muted">
-            {country.flag} {localeName}
-          </p>
-          <h1 className="font-[family-name:var(--font-heading)] text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mt-2">
-            {interpolate(t.country.headlineTemplate, { country: localeName })}
-          </h1>
+  const copy = SITE_COPY[locale];
+  const ui = UI_COPY[locale];
+  const fmt1 = (n: number): string => fmtNumber(locale, n, 1);
+  const rankP = total > 1 ? ((total - rank) / (total - 1)) * 100 : 50;
+  const bodyText = interpolate(t.country.bodyTemplate, {
+    country: localeName,
+    price: formatCurrency(country.medianHomePrice, country.currency, locale),
+    income: formatCurrency(country.medianHouseholdIncome, country.currency, locale),
+    ratio: fmt1(ratio),
+    rank: fmtNumber(locale, rank),
+    total: fmtNumber(locale, total),
+  });
+  const pageUrl = `${SITE_URL}${localePath(locale, `/${getCountryByIso2(country.code)?.slug ?? ""}`)}`;
 
-          <div className="mt-6 inline-flex flex-col items-center gap-3">
-            <div
-              className="inline-block px-4 py-1.5 rounded-full text-white text-sm font-semibold"
-              style={{ background: verdict.color }}
-            >
-              {verdict.label}
-            </div>
-            <p className="text-text-secondary text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
-              {interpolate(t.country.bodyTemplate, {
-                country: localeName,
-                price: formatCurrency(country.medianHomePrice, country.currency, locale),
-                income: formatCurrency(country.medianHouseholdIncome, country.currency, locale),
-                ratio: ratio.toFixed(1),
-                rank,
-                total,
-              })}
+  return (
+    <main className="text-base sm:text-[1.0625rem]">
+      <section className="container-page pb-12 pt-8 sm:pb-16 sm:pt-12">
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+          <header className="lg:col-span-7">
+            <p className="text-label mb-5 flex items-center gap-3 text-fg-muted">
+              {/* eslint-disable-next-line @next/next/no-img-element -- static flag SVG */}
+              <img src={`/family/flags/${country.code.toLowerCase()}.svg`} alt="" width={28} height={28} className="size-7 rounded-full" />
+              {localeName}
             </p>
+            <h1
+              className="font-display font-semibold leading-[1.04] tracking-tight text-fg text-balance text-[clamp(2.25rem,4.5vw+1rem,4.75rem)]"
+              style={{ fontVariationSettings: '"SOFT" 60, "opsz" 144' }}
+            >
+              {interpolate(t.country.headlineTemplate, { country: localeName })}
+            </h1>
+            <div className="mt-8">
+              <BigNumber
+                eyebrow={copy.countryEyebrow}
+                value={`${fmt1(ratio)}\u00d7`}
+                sentence={
+                  <>
+                    <span className="mr-2 inline-block rounded-full px-3 py-1 text-sm font-semibold text-white align-middle" style={{ background: verdict.color }}>
+                      {verdict.label}
+                    </span>
+                    {bodyText}
+                  </>
+                }
+                source={
+                  <span className="flex flex-col gap-1">
+                    <ProvenanceBadge dataset={country.priceDataset} label={t.country.statMedianHomeLabel} />
+                    <ProvenanceBadge dataset={country.incomeDataset} label={t.country.statMedianIncomeLabel} />
+                  </span>
+                }
+              />
+            </div>
+          </header>
+          <div className="chart-reveal lg:col-span-5">
+            <div className="rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8">
+              <p className="text-label mb-4 text-fg-muted">{copy.rankEyebrow}</p>
+              <RankStrip
+                you={{ p: rankP, label: `${fmtNumber(locale, rank)}/${fmtNumber(locale, total)}` }}
+                label={interpolate(copy.rankSentence, { country: localeName, rank: fmtNumber(locale, rank), total: fmtNumber(locale, total) })}
+              />
+              <div className="mt-2 flex justify-between text-xs text-fg-muted">
+                <span>{copy.rankHigh}</span>
+                <span>{copy.rankLow}</span>
+              </div>
+              <div className="mt-6">
+                <CompareBars
+                  rows={[
+                    { label: localeName, value: ratio, display: `${fmt1(ratio)}\u00d7`, role: "you" },
+                    { label: copy.shownAverage, value: GLOBAL_ANCHORS.panelAveragePriceToIncome, display: `${fmt1(GLOBAL_ANCHORS.panelAveragePriceToIncome)}\u00d7`, role: "ref" },
+                    { label: copy.shownHistorical, value: GLOBAL_ANCHORS.panelHistoricalPriceToIncome, display: `${fmt1(GLOBAL_ANCHORS.panelHistoricalPriceToIncome)}\u00d7`, role: "other" },
+                  ]}
+                />
+              </div>
+              <div className="mt-6">
+                <ShareSheet
+                  url={pageUrl}
+                  title={localeName}
+                  text={interpolate(copy.shareHero, { country: localeName, value: formatCurrency(result.maxAffordableHomePrice, country.currency, locale) })}
+                  imageUrl={`/og/${locale}/${country.code.toLowerCase()}.png`}
+                  copy={ui}
+                  variant="ghost"
+                />
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="max-w-4xl mx-auto mt-10 grid sm:grid-cols-3 gap-4">
+        <div className="chart-reveal mt-12 grid gap-4 sm:grid-cols-3">
           <StatCard
             label={t.country.statMedianHomeLabel}
             value={formatCurrency(country.medianHomePrice, country.currency, locale)}
@@ -113,45 +181,47 @@ export default function CountryHome({ country }: Props) {
           />
           <StatCard
             label={t.country.statMortgageLabel}
-            value={`${country.mortgageRatePct.toFixed(2)}%`}
+            value={fmtPercent(locale, country.mortgageRatePct, 2)}
             sub={interpolate(t.country.statMortgageSub, { pct: Math.round(country.minDownPaymentFraction * 100) })}
           />
         </div>
 
         {histSeries.length > 0 && oldestPoint && peakPoint && (
-          <div className="max-w-4xl mx-auto mt-10 rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6">
-            <h2 className="font-[family-name:var(--font-heading)] text-xl font-bold mb-3">
+          <div className="chart-reveal mt-12 rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8">
+            <h2 className="font-display text-2xl font-semibold text-fg sm:text-3xl mb-3">
               {interpolate(t.country.historyHeading, { country: localeName })}
             </h2>
-            <p className="text-text-secondary leading-relaxed">
+            <p className="max-w-[68ch] text-fg-muted leading-relaxed">
               {interpolate(t.country.historyBodyTemplate, {
-                peakValue: peakPoint.priceToIncome.toFixed(1),
+                peakValue: fmt1(peakPoint.priceToIncome),
                 peakYear: peakPoint.year,
-                todayValue: ratio.toFixed(1),
+                todayValue: fmt1(ratio),
                 shift: shiftNarrative,
-                oecdStart: OECD_AVERAGE[0].priceToIncome.toFixed(1),
+                oecdStart: fmt1(OECD_AVERAGE[0].priceToIncome),
                 oecdYear: OECD_AVERAGE[0].year,
-                oecdToday: OECD_AVERAGE[OECD_AVERAGE.length - 1].priceToIncome.toFixed(1),
+                oecdToday: fmt1(OECD_AVERAGE[OECD_AVERAGE.length - 1].priceToIncome),
               })}
             </p>
             <HistoricalSparkline
               series={histSeries}
-              countryName={localeName}
+              ariaLabel={interpolate(copy.historyAria, { country: localeName })}
               currentRatio={ratio}
             />
           </div>
         )}
       </section>
 
-      <section className="px-4 sm:px-6 lg:px-8 pt-2 pb-16">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl font-bold mb-2 text-center">
+      <section className="container-page border-t border-hairline pb-24 pt-16">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="font-display text-3xl font-semibold text-fg sm:text-4xl mb-3">
             {interpolate(t.country.calculatorHeadingTemplate, { country: localeName })}
           </h2>
-          <p className="text-text-secondary text-center max-w-2xl mx-auto leading-relaxed mb-8">
+          <p className="text-lead mb-8 max-w-[60ch]">
             {interpolate(t.country.calculatorSubheadingTemplate, { country: localeName })}
           </p>
-          <AffordabilityCalculator initialCountry={country.code} />
+          <CalculatorShell eyebrow={`${ui.stepCountry} \u00b7 ${ui.stepAmount}`} privacy={ui.privacy}>
+            <AffordabilityCalculator initialCountry={country.code} />
+          </CalculatorShell>
         </div>
       </section>
     </main>
@@ -160,23 +230,23 @@ export default function CountryHome({ country }: Props) {
 
 function StatCard({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
-    <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-5">
-      <div className="text-xs uppercase tracking-wider text-text-muted">{label}</div>
-      <div className="font-[family-name:var(--font-heading)] text-2xl font-bold text-text-primary mt-1">
+    <div className="rounded-lg border border-hairline bg-surface-raised p-6">
+      <div className="text-label text-fg-muted">{label}</div>
+      <div className="num font-display text-3xl font-semibold text-fg mt-2">
         {value}
       </div>
-      <div className="text-sm text-text-muted mt-1">{sub}</div>
+      <div className="text-sm text-fg-muted mt-1">{sub}</div>
     </div>
   );
 }
 
 function HistoricalSparkline({
   series,
-  countryName,
+  ariaLabel,
   currentRatio,
 }: {
   series: ReadonlyArray<{ year: number; priceToIncome: number }>;
-  countryName: string;
+  ariaLabel: string;
   currentRatio: number;
 }) {
   if (series.length === 0) return null;
@@ -202,13 +272,13 @@ function HistoricalSparkline({
       viewBox={`0 0 ${W} ${H}`}
       className="w-full h-auto mt-4"
       role="img"
-      aria-label={`${countryName} price-to-income over time`}
+      aria-label={ariaLabel}
     >
-      <line x1={PAD.left} x2={W - PAD.right} y1={H - PAD.bottom} y2={H - PAD.bottom} stroke="var(--border-subtle)" strokeWidth={1} />
-      <text x={PAD.left} y={H - 4} fontSize="10" fill="var(--text-muted)">{minYear}</text>
-      <text x={W - PAD.right} y={H - 4} fontSize="10" textAnchor="end" fill="var(--text-muted)">{maxYear}</text>
-      <path d={path} fill="none" stroke="var(--accent-periwinkle)" strokeWidth={2} />
-      <circle cx={xScale(series[series.length - 1].year)} cy={yScale(series[series.length - 1].priceToIncome)} r={4} fill="var(--accent-periwinkle)" stroke="var(--bg-card)" strokeWidth={2} />
+      <line x1={PAD.left} x2={W - PAD.right} y1={H - PAD.bottom} y2={H - PAD.bottom} stroke="var(--hairline)" strokeWidth={1} />
+      <text x={PAD.left} y={H - 4} fontSize="10" fill="var(--fg-muted)">{minYear}</text>
+      <text x={W - PAD.right} y={H - 4} fontSize="10" textAnchor="end" fill="var(--fg-muted)">{maxYear}</text>
+      <path d={path} fill="none" stroke="var(--accent)" strokeWidth={2} />
+      <circle cx={xScale(series[series.length - 1].year)} cy={yScale(series[series.length - 1].priceToIncome)} r={4} fill="var(--accent)" stroke="var(--surface-raised)" strokeWidth={2} />
     </svg>
   );
 }

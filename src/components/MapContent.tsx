@@ -9,6 +9,8 @@ import {
 } from "@/data/housing-data";
 import WorldMap from "@family/ui/WorldMap";
 import { localePath } from "@family/i18n/urls";
+import type { LocaleCode } from "@family/i18n/locales";
+import { fmtNumber, fmtPercent, fmtCompactCurrency } from "@family/lib/format";
 
 type Metric = "priceToIncome" | "mortgageRate" | "medianPrice";
 
@@ -66,7 +68,7 @@ const METRIC_CONFIG: Record<
   {
     readonly accessor: (c: (typeof COUNTRIES)[CountryCode]) => number;
     readonly unit: string;
-    readonly format: (v: number) => string;
+    readonly format: (v: number, locale: LocaleCode) => string;
     readonly scaleMin: number;
     readonly scaleMax: number;
     readonly stops: readonly string[];
@@ -75,7 +77,7 @@ const METRIC_CONFIG: Record<
   priceToIncome: {
     accessor: (c) => c.medianHomePrice / Math.max(1, c.medianHouseholdIncome),
     unit: "× income",
-    format: (v) => `${v.toFixed(1)}×`,
+    format: (v, l) => `${fmtNumber(l, v, 1)}×`,
     scaleMin: 2,
     scaleMax: 14,
     stops: ["#deefe5", "#7fb89c", "#d4a64a", "#A5404E"],
@@ -83,7 +85,7 @@ const METRIC_CONFIG: Record<
   mortgageRate: {
     accessor: (c) => c.mortgageRatePct,
     unit: "%",
-    format: (v) => `${v.toFixed(1)}%`,
+    format: (v, l) => fmtPercent(l, v, 1),
     scaleMin: 1,
     scaleMax: 25,
     stops: ["#deefe5", "#7fb89c", "#d4a64a", "#A5404E"],
@@ -91,10 +93,7 @@ const METRIC_CONFIG: Record<
   medianPrice: {
     accessor: (c) => toUSD(c.medianHomePrice, c.currency),
     unit: "USD",
-    format: (v) =>
-      v >= 1_000_000 ? `$${(v / 1_000_000).toFixed(1)}M`
-      : v >= 1_000 ? `$${(v / 1_000).toFixed(0)}k`
-      : `$${v.toFixed(0)}`,
+    format: (v, l) => fmtCompactCurrency(l, v),
     scaleMin: 30_000,
     scaleMax: 1_000_000,
     stops: ["#deefe5", "#7fb89c", "#d4a64a", "#A5404E"],
@@ -123,12 +122,12 @@ export default function MapContent() {
   };
 
   return (
-    <main className="bg-bg-primary text-text-primary min-h-screen pt-20 pb-16 px-4">
+    <main className="container-page bg-surface text-fg pt-10 sm:pt-16 pb-24 text-base sm:text-[1.0625rem]">
       <article className="max-w-5xl mx-auto">
-        <h1 className="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl font-bold mb-3 text-center">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold mb-3 text-center">
           {t.map.title}
         </h1>
-        <p className="text-text-secondary text-lg leading-relaxed text-center mb-8 max-w-2xl mx-auto">
+        <p className="text-fg-muted text-lg leading-relaxed text-center mb-8 max-w-2xl mx-auto">
           {t.map.subtitle}
         </p>
 
@@ -143,8 +142,8 @@ export default function MapContent() {
                 aria-pressed={active}
                 className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
                   active
-                    ? "bg-accent-periwinkle text-white"
-                    : "border border-border-subtle text-text-secondary hover:text-text-primary"
+                    ? "bg-accent text-white"
+                    : "border border-hairline text-fg-muted hover:text-fg"
                 }`}
               >
                 {metricLabels[m]}
@@ -153,17 +152,17 @@ export default function MapContent() {
           })}
         </div>
 
-        <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-4 sm:p-6">
+        <div className="rounded-lg border border-hairline bg-surface-raised p-4 sm:p-6">
           <WorldMap
             dataByCountry={dataByCountry}
             scale={{
               min: cfg.scaleMin,
               max: cfg.scaleMax,
               stops: cfg.stops,
-              noData: "var(--bg-secondary)",
+              noData: "var(--surface-sunken)",
             }}
             unit={cfg.unit}
-            formatValue={cfg.format}
+            formatValue={(v: number) => cfg.format(v, locale)}
             hrefForCountry={(code) => localePath(locale, `/${code.toLowerCase()}`)}
             noDataLabel={t.map.noDataLabel}
             belowLabel={t.map.legendLow}
@@ -171,7 +170,7 @@ export default function MapContent() {
           />
         </div>
 
-        <p className="text-xs text-text-muted mt-4 text-center">{t.map.source}</p>
+        <p className="text-xs text-fg-muted mt-4 text-center">{t.map.source}</p>
       </article>
     </main>
   );

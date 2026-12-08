@@ -36,10 +36,10 @@ const LABEL: Readonly<Record<string, string>> = {
 export default function MethodologyData() {
   return (
     <section className="mt-12" aria-labelledby="method-data">
-      <h2 id="method-data" className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-3">
+      <h2 id="method-data" className="font-display text-2xl font-bold mb-3">
         Data, country by country ({COUNTRY_CODES.length} countries)
       </h2>
-      <p className="text-text-secondary leading-relaxed mb-4">
+      <p className="text-fg-muted leading-relaxed mb-4">
         The price level is anchored to a national statistics office at its latest period. It is then moved forward to
         the latest period of the OECD house price index: level now = anchor level x index now / index at the anchor
         period. When the anchor is as recent as the index, it is used unchanged. Income is the latest published
@@ -55,13 +55,13 @@ export default function MethodologyData() {
           const c = COUNTRIES[code]!;
           return (
             <li key={code}>
-              <p className="font-semibold">{c.flag} {c.name} <span className="font-normal text-text-secondary">({c.priceBasis}, {c.pricePeriod})</span></p>
+              <p className="font-semibold">{c.flag} {c.name} <span className="font-normal text-fg-muted">({c.priceBasis}, {c.pricePeriod})</span></p>
               {c.perM2 && (
-                <p className="text-sm text-text-secondary">
+                <p className="text-sm text-fg-muted">
                   Price per m² ({c.perM2.anchor.toLocaleString("en")} {c.currency}, {c.perM2.anchorPeriod}) x {c.perM2.areaM2} m² (reference assumption) = dwelling price.
                 </p>
               )}
-              <p className="text-sm text-text-secondary">
+              <p className="text-sm text-fg-muted">
                 One year of median household income buys {c.m2PerYearIncome} m² ({c.m2Basis}).
               </p>
               {[c.priceDataset, c.incomeDataset, c.rateDataset].map((id) =>
@@ -72,7 +72,7 @@ export default function MethodologyData() {
         })}
       </ul>
       {Object.keys(PENDING_COUNTRIES).length > 0 && (
-        <p className="mt-6 text-sm text-text-secondary">
+        <p className="mt-6 text-sm text-fg-muted">
           Not published yet (missing sourced data): {Object.entries(PENDING_COUNTRIES).map(([k, v]) => `${k} (${v.join(", ")})`).join("; ")}.
         </p>
       )}

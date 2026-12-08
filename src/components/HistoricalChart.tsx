@@ -13,6 +13,8 @@ import {
   type HistoricalPoint,
 } from "@/data/historical-affordability";
 import type { CountryCode } from "@/data/housing-data";
+import { fmtNumber } from "@family/lib/format";
+import { useLanguage } from "./LanguageProvider";
 
 interface Props {
   readonly countryCode: CountryCode;
@@ -24,6 +26,7 @@ const HEIGHT = 220;
 const PADDING = { top: 16, right: 16, bottom: 28, left: 36 };
 
 export default function HistoricalChart({ countryCode, countryName }: Props) {
+  const { locale } = useLanguage();
   const series = HISTORICAL_PRICE_TO_INCOME[countryCode] ?? [];
   const countrySeries: HistoricalPoint[] = [...series];
 
@@ -80,7 +83,7 @@ export default function HistoricalChart({ countryCode, countryName }: Props) {
               x2={WIDTH - PADDING.right}
               y1={yScale(v)}
               y2={yScale(v)}
-              stroke="var(--border-subtle)"
+              stroke="var(--hairline)"
               strokeWidth={1}
             />
             <text
@@ -89,7 +92,7 @@ export default function HistoricalChart({ countryCode, countryName }: Props) {
               dy="0.32em"
               textAnchor="end"
               fontSize="10"
-              fill="var(--text-muted)"
+              fill="var(--fg-muted)"
             >
               {v}×
             </text>
@@ -104,7 +107,7 @@ export default function HistoricalChart({ countryCode, countryName }: Props) {
             y={HEIGHT - PADDING.bottom + 16}
             textAnchor="middle"
             fontSize="10"
-            fill="var(--text-muted)"
+            fill="var(--fg-muted)"
           >
             {year}
           </text>
@@ -114,7 +117,7 @@ export default function HistoricalChart({ countryCode, countryName }: Props) {
         <path
           d={lineFor(oecdSeries)}
           fill="none"
-          stroke="var(--text-muted)"
+          stroke="var(--fg-muted)"
           strokeWidth={1.5}
           strokeDasharray="4 4"
           opacity={0.7}
@@ -125,7 +128,7 @@ export default function HistoricalChart({ countryCode, countryName }: Props) {
           <path
             d={lineFor(countrySeries)}
             fill="none"
-            stroke="var(--accent-periwinkle)"
+            stroke="var(--accent)"
             strokeWidth={2.25}
           />
         )}
@@ -137,8 +140,8 @@ export default function HistoricalChart({ countryCode, countryName }: Props) {
               cx={xScale(last.year)}
               cy={yScale(last.priceToIncome)}
               r={4}
-              fill="var(--accent-periwinkle)"
-              stroke="var(--bg-card)"
+              fill="var(--accent)"
+              stroke="var(--surface-raised)"
               strokeWidth={2}
             />
             <text
@@ -147,19 +150,19 @@ export default function HistoricalChart({ countryCode, countryName }: Props) {
               textAnchor="end"
               fontSize="11"
               fontWeight="600"
-              fill="var(--accent-periwinkle)"
+              fill="var(--accent)"
             >
-              {last.priceToIncome.toFixed(1)}× ({last.year})
+              {fmtNumber(locale, last.priceToIncome, 1)}× ({last.year})
             </text>
           </g>
         )}
       </svg>
-      <div className="flex justify-center gap-5 text-xs mt-2 text-text-muted">
+      <div className="flex justify-center gap-5 text-xs mt-2 text-fg-muted">
         <span className="inline-flex items-center gap-1.5">
           <span
             aria-hidden="true"
             className="inline-block w-3 h-0.5 rounded"
-            style={{ background: "var(--accent-periwinkle)" }}
+            style={{ background: "var(--accent)" }}
           />
           {countryName}
         </span>
@@ -169,7 +172,7 @@ export default function HistoricalChart({ countryCode, countryName }: Props) {
             className="inline-block w-3 h-0.5 rounded"
             style={{
               background: "transparent",
-              borderTop: "2px dashed var(--text-muted)",
+              borderTop: "2px dashed var(--fg-muted)",
             }}
           />
           OECD average

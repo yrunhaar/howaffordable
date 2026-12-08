@@ -11,11 +11,11 @@ export default function CountryGuideLinks({ locale }: { readonly locale: LocaleC
   if (picked.length === 0) return null;
   return (
     <section className="max-w-3xl mx-auto px-4 pb-10" aria-labelledby="country-guides">
-      <h2 id="country-guides" className="font-[family-name:var(--font-heading)] text-xl font-bold mb-3 text-text-primary">Guides</h2>
+      <h2 id="country-guides" className="font-display text-xl font-bold mb-3 text-fg">Guides</h2>
       <ul className="space-y-2">
         {picked.map((g) => (
           <li key={g.slug}>
-            <Link href={`/guides/${g.slug}`} className="text-accent-periwinkle hover:underline">{g.short}</Link>
+            <Link href={`/guides/${g.slug}`} className="text-accent-text hover:underline">{g.short}</Link>
           </li>
         ))}
       </ul>

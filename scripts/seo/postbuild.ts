@@ -17,6 +17,9 @@ import { buildRobots } from "@family/seo/robots";
 import { buildLlmsFull, buildLlmsTxt } from "@family/seo/llms";
 import { buildStatus } from "@family/seo/catalog";
 import { renderOgPng } from "@family/og/render";
+import { getDictionary, interpolate } from "@/lib/i18n";
+import { SITE_COPY } from "@/lib/i18n/site-copy";
+import { fmtCurrency, fmtNumber, fmtPercent } from "@family/lib/format";
 import type { ManifestEntry } from "@family/seo/manifest";
 
 const root = process.cwd();
@@ -61,23 +64,46 @@ const items = CHANGELOG.flatMap((mo) => mo.entries).map((e) => {
 }).join("");
 write("changelog/feed.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(DATA_PAGES.en.changelog.h1)}</title><link>${SITE_URL}/changelog</link><description>${esc(DATA_PAGES.en.changelog.description)}</description>${items}</channel></rss>\n`);
 
-// OG images: English only (the card font has no CJK glyphs); every locale points at /og/en/.
+// OG images: one per locale (/og/{locale}/{key}.png). ja and zh-cn use the CJK subset faces in src/family/og/fonts.
+const ACCENT = "#7CAAF2";
 async function renderOg(): Promise<number> {
   let n = 0;
   for (const e of entries.filter((x) => x.og === "own")) {
-    let title = e.title.replace(/\s*\|.*$/, "").replace(/\.\s*How affordable\?$/i, "");
-    let subtitle = e.description;
-    if (e.kind === "country") {
-      const c = getCountryBySlug(e.key);
-      const row = c ? COUNTRIES[c.iso2] : undefined;
-      title = c?.forms.en.name ?? title;
-      subtitle = row
-        ? `Home price ${(row.medianHomePrice / row.medianHouseholdIncome).toFixed(1)}x household income · mortgage rate ${row.mortgageRatePct.toFixed(1)}% · ${row.incomeYear}`
-        : subtitle;
+    for (const locale of e.locales) {
+      const dict = getDictionary(locale);
+      let title = e.title.replace(/\s*\|.*$/, "").replace(/\.\s*How affordable\?$/i, "");
+      let sentence = e.description;
+      let number: string | undefined;
+      let strip: number | undefined;
+      let source = `OECD \u00b7 BIS \u00b7 ${site.domain}`;
+      if (e.key === "home") {
+        title = dict.meta.homeOgTitle;
+        sentence = dict.meta.homeOgDescription;
+      } else if (e.kind === "data" || e.kind === "changelog") {
+        const c = DATA_PAGES[locale][e.kind];
+        title = c.h1;
+        sentence = c.description;
+      } else if (e.kind === "country") {
+        const c = getCountryBySlug(e.key);
+        const row = c ? COUNTRIES[c.iso2] : undefined;
+        if (c) title = c.forms[locale].name;
+        if (row) {
+          const ratio = row.medianHomePrice / row.medianHouseholdIncome;
+          number = `${fmtNumber(locale, ratio, 1)}\u00d7`;
+          sentence = interpolate(SITE_COPY[locale].anchorLine, {
+            price: fmtCurrency(locale, row.medianHomePrice, row.currency),
+            rate: fmtPercent(locale, row.mortgageRatePct, 2),
+            down: fmtPercent(locale, row.minDownPaymentFraction * 100, 0),
+          });
+          strip = Math.min(100, (ratio / 14) * 100);
+          source = `${SITE_COPY[locale].countryEyebrow} \u00b7 ${row.incomeYear}`;
+        }
+      }
+      const max = locale === "ja" || locale === "zh-cn" ? 60 : 120;
+      if ([...sentence].length > max) sentence = `${[...sentence].slice(0, max - 1).join("").trimEnd()}\u2026`;
+      write(`og/${locale}/${e.key}.png`, await renderOgPng({ locale, brand: site.brand, domain: site.domain, title, number, sentence, source, strip, accent: ACCENT }));
+      n++;
     }
-    if (subtitle.length > 120) subtitle = `${subtitle.slice(0, 117).trimEnd()}...`;
-    write(`og/en/${e.key}.png`, await renderOgPng({ brand: site.brand, domain: site.domain, title, subtitle, accent: "#7CAAF2" }));
-    n++;
   }
   return n;
 }

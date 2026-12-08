@@ -1,5 +1,6 @@
 "use client";
 
+import { fmtPercent } from "@family/lib/format";
 import { useMemo, useState } from "react";
 import { useDictionary, useLanguage } from "./LanguageProvider";
 import { COUNTRIES, COUNTRY_CODES, type CountryCode } from "@/data/housing-data";
@@ -27,28 +28,28 @@ export default function CompareContent() {
   };
 
   return (
-    <main className="bg-bg-primary text-text-primary min-h-screen pt-20 pb-16 px-4">
+    <main className="container-page bg-surface text-fg pt-10 sm:pt-16 pb-24 text-base sm:text-[1.0625rem]">
       <article className="max-w-3xl mx-auto">
-        <h1 className="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl font-bold mb-4">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4">
           Compare countries
         </h1>
-        <p className="text-text-secondary text-lg leading-relaxed mb-10">
+        <p className="text-fg-muted text-lg leading-relaxed mb-10">
           Pick countries side-by-side. Median home price, median household income,
           and the resulting price-to-income ratio.
         </p>
 
-      <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6 mb-6 flex flex-wrap items-center gap-2">
+      <div className="rounded-lg border border-hairline bg-surface-raised p-6 mb-6 flex flex-wrap items-center gap-2">
         {picks.map((code) => (
           <button
             key={code}
             type="button"
             onClick={() => removeCountry(code)}
             aria-label={`Remove ${COUNTRIES[code].name}`}
-            className="inline-flex items-center gap-1 rounded-full border border-border-subtle px-3 py-1 text-sm hover:border-accent-periwinkle"
+            className="inline-flex items-center gap-1 rounded-full border border-hairline px-3 py-1 text-sm hover:border-accent"
           >
             <span>{COUNTRIES[code].flag}</span>
             <span>{COUNTRIES[code].name}</span>
-            <span className="text-text-muted">×</span>
+            <span className="text-fg-muted">×</span>
           </button>
         ))}
         <select
@@ -57,7 +58,7 @@ export default function CompareContent() {
             if (e.target.value) addCountry(e.target.value);
             e.currentTarget.value = "";
           }}
-          className="px-3 py-1 rounded-full border border-border-subtle bg-bg-card text-sm text-text-muted"
+          className="px-3 py-1 rounded-full border border-hairline bg-surface-raised text-sm text-fg-muted"
         >
           <option value="">+ Add country</option>
           {sorted.filter((c) => !picks.includes(c)).map((code) => (
@@ -68,10 +69,10 @@ export default function CompareContent() {
         </select>
       </div>
 
-      <div className="rounded-2xl border border-border-subtle bg-bg-card shadow-card p-6 overflow-x-auto">
+      <div className="rounded-lg border border-hairline bg-surface-raised p-6 overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-text-muted text-xs uppercase tracking-wider text-left border-b border-border-subtle">
+            <tr className="text-fg-muted text-xs uppercase tracking-wider text-left border-b border-hairline">
               <th className="py-2 pr-3">Country</th>
               <th className="py-2 px-3 text-right">Median home</th>
               <th className="py-2 px-3 text-right">Median income</th>
@@ -90,22 +91,22 @@ export default function CompareContent() {
               .map((c) => {
                 const ratio = c.medianHomePrice / c.medianHouseholdIncome;
                 return (
-                  <tr key={c.code} className="border-b border-border-subtle/50">
+                  <tr key={c.code} className="border-b border-hairline/50">
                     <td className="py-3 pr-3">
                       <span className="mr-2">{c.flag}</span>
-                      <span className="text-text-primary">{c.name}</span>
+                      <span className="text-fg">{c.name}</span>
                     </td>
-                    <td className="py-3 px-3 text-right text-text-primary font-semibold">
+                    <td className="py-3 px-3 text-right text-fg font-semibold">
                       {formatCurrency(c.medianHomePrice, c.currency, locale)}
                     </td>
-                    <td className="py-3 px-3 text-right text-text-muted">
+                    <td className="py-3 px-3 text-right text-fg-muted">
                       {formatCurrency(c.medianHouseholdIncome, c.currency, locale)}
                     </td>
                     <td className="py-3 px-3 text-right">
-                      <span className="font-semibold text-accent-periwinkle">{formatNumber(ratio, locale)}×</span>
+                      <span className="font-semibold text-accent-text">{formatNumber(ratio, locale)}×</span>
                     </td>
-                    <td className="py-3 pl-3 text-right text-text-muted">
-                      {c.mortgageRatePct.toFixed(2)}%
+                    <td className="py-3 pl-3 text-right text-fg-muted">
+                      {fmtPercent(locale, c.mortgageRatePct, 2)}
                     </td>
                   </tr>
                 );
@@ -114,7 +115,7 @@ export default function CompareContent() {
         </table>
       </div>
 
-      <p className="mt-6 text-xs text-text-muted">
+      <p className="mt-6 text-xs text-fg-muted">
         Data: OECD Housing Database (Q4 2024), BIS Selected Property Price Series, national central banks.
         Country medians, not city. London / Paris / Tokyo / Sydney are 1.5-2.5× their national medians.
       </p>

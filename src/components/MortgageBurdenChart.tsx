@@ -17,10 +17,10 @@ const STRETCHED_MAX = 43;
 const SCALE_MAX = 60;
 
 const BANDS = [
-  { from: 0, to: COMFORTABLE_MAX, color: "var(--accent-sage)", label: "Comfortable", labelPct: "<28%" },
-  { from: COMFORTABLE_MAX, to: MANAGEABLE_MAX, color: "var(--accent-periwinkle)", label: "Manageable", labelPct: "28-36%" },
-  { from: MANAGEABLE_MAX, to: STRETCHED_MAX, color: "var(--accent-amber)", label: "Stretched", labelPct: "36-43%" },
-  { from: STRETCHED_MAX, to: SCALE_MAX, color: "var(--accent-rose)", label: "Over limit", labelPct: ">43%" },
+  { from: 0, to: COMFORTABLE_MAX, color: "var(--positive)", label: "Comfortable", labelPct: "<28%" },
+  { from: COMFORTABLE_MAX, to: MANAGEABLE_MAX, color: "var(--accent)", label: "Manageable", labelPct: "28-36%" },
+  { from: MANAGEABLE_MAX, to: STRETCHED_MAX, color: "var(--warning)", label: "Stretched", labelPct: "36-43%" },
+  { from: STRETCHED_MAX, to: SCALE_MAX, color: "var(--accent)", label: "Over limit", labelPct: ">43%" },
 ] as const;
 
 export default function MortgageBurdenChart({ burdenPct, youLabel }: Props) {
@@ -29,7 +29,7 @@ export default function MortgageBurdenChart({ burdenPct, youLabel }: Props) {
 
   return (
     <div className="w-full">
-      <div className="relative h-7 flex rounded-full overflow-hidden border border-border-subtle">
+      <div className="relative h-7 flex rounded-full overflow-hidden border border-hairline">
         {BANDS.map((b) => (
           <div
             key={b.label}
@@ -50,7 +50,7 @@ export default function MortgageBurdenChart({ burdenPct, youLabel }: Props) {
           style={{ left: `${youPct}%` }}
         >
           <div className="w-0 h-0 border-l-[6px] border-r-[6px] border-b-[8px] border-transparent border-b-text-primary" />
-          <span className="text-xs font-semibold text-text-primary mt-0.5 whitespace-nowrap">
+          <span className="text-xs font-semibold text-fg mt-0.5 whitespace-nowrap">
             {youLabel}: {burdenPct}%
           </span>
         </div>
@@ -65,10 +65,10 @@ export default function MortgageBurdenChart({ burdenPct, youLabel }: Props) {
               className="h-1 rounded-full mx-auto"
               style={{ width: "20px", background: b.color }}
             />
-            <div className="text-[10px] uppercase tracking-wider text-text-muted mt-1 leading-tight">
+            <div className="text-[10px] uppercase tracking-wider text-fg-muted mt-1 leading-tight">
               {b.label}
             </div>
-            <div className="text-[10px] text-text-muted">{b.labelPct}</div>
+            <div className="text-[10px] text-fg-muted">{b.labelPct}</div>
           </div>
         ))}
       </div>

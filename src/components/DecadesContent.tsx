@@ -35,26 +35,26 @@ export default function DecadesContent({ locale, copy }: { readonly locale: Loca
   });
 
   return (
-    <main className="bg-bg-primary text-text-primary min-h-screen pt-20 pb-16 px-4">
+    <main className="container-page bg-surface text-fg pt-10 sm:pt-16 pb-24 text-base sm:text-[1.0625rem]">
       <article className="max-w-3xl mx-auto">
-        <h1 className="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl font-bold mb-4">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold mb-4">
           {copy.h1}
         </h1>
-        <p className="text-text-secondary text-lg leading-relaxed mb-10">
+        <p className="text-fg-muted text-lg leading-relaxed mb-10">
           {copy.intro}
         </p>
 
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
+          <h2 className="font-display text-2xl font-bold mb-4">
             {copy.tableHeading}
           </h2>
-          <p className="text-text-secondary leading-relaxed mb-4">
+          <p className="text-fg-muted leading-relaxed mb-4">
             {copy.tableText}
           </p>
-          <div className="overflow-x-auto rounded-2xl border border-border-subtle bg-bg-card shadow-card">
+          <div className="overflow-x-auto rounded-lg border border-hairline bg-surface-raised">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-text-muted text-xs uppercase tracking-wider text-left border-b border-border-subtle">
+                <tr className="text-fg-muted text-xs uppercase tracking-wider text-left border-b border-hairline">
                   <th className="py-3 px-4">{copy.colCountry}</th>
                   {DECADES.map((d) => (
                     <th key={d} className="py-3 px-4 text-right">
@@ -67,11 +67,11 @@ export default function DecadesContent({ locale, copy }: { readonly locale: Loca
                 {rows.map(({ country, cells }) => (
                   <tr
                     key={country.code}
-                    className="border-b border-border-subtle/50 last:border-b-0"
+                    className="border-b border-hairline/50 last:border-b-0"
                   >
                     <td className="py-3 px-4">
                       <span className="mr-2">{country.flag}</span>
-                      <span className="text-text-primary">{getCountryByIso2(country.code)?.forms[locale].name ?? country.name}</span>
+                      <span className="text-fg">{getCountryByIso2(country.code)?.forms[locale].name ?? country.name}</span>
                     </td>
                     {cells.map((cell, i) => (
                       <td
@@ -83,14 +83,14 @@ export default function DecadesContent({ locale, copy }: { readonly locale: Loca
                     ))}
                   </tr>
                 ))}
-                <tr className="border-t-2 border-border-subtle bg-bg-card-hover/40">
-                  <td className="py-3 px-4 font-semibold text-text-muted">
+                <tr className="border-t-2 border-hairline bg-surface-sunken/40">
+                  <td className="py-3 px-4 font-semibold text-fg-muted">
                     {copy.oecdAverage}
                   </td>
                   {oecdCells.map((cell, i) => (
                     <td
                       key={i}
-                      className="py-3 px-4 text-right tabular-nums text-text-muted"
+                      className="py-3 px-4 text-right tabular-nums text-fg-muted"
                     >
                       {cell ? fmt(cell.ratio) : "—"}
                     </td>
@@ -102,35 +102,35 @@ export default function DecadesContent({ locale, copy }: { readonly locale: Loca
         </section>
 
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">{copy.whatHeading}</h2>
-          <p className="text-text-secondary leading-relaxed mb-3">{copy.whatIntro}</p>
-          <ol className="list-decimal list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
+          <h2 className="font-display text-2xl font-bold mb-4">{copy.whatHeading}</h2>
+          <p className="text-fg-muted leading-relaxed mb-3">{copy.whatIntro}</p>
+          <ol className="list-decimal list-inside text-fg-muted leading-relaxed space-y-2 ml-2">
             {copy.drivers.map(([h, t]) => (
               <li key={h}>
-                <strong className="text-text-primary">{h}</strong> {t}
+                <strong className="text-fg">{h}</strong> {t}
               </li>
             ))}
           </ol>
         </section>
 
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">{copy.readHeading}</h2>
-          <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
+          <h2 className="font-display text-2xl font-bold mb-4">{copy.readHeading}</h2>
+          <ul className="list-disc list-inside text-fg-muted leading-relaxed space-y-2 ml-2">
             {copy.readItems.map((t) => <li key={t}>{t}</li>)}
           </ul>
         </section>
 
         <section>
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
+          <h2 className="font-display text-2xl font-bold mb-4">
             {copy.sourcesHeading}
           </h2>
-          <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
+          <ul className="list-disc list-inside text-fg-muted leading-relaxed space-y-2 ml-2">
             <li>
               <a
                 href="https://data-explorer.oecd.org/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent-periwinkle hover:underline"
+                className="text-accent-text hover:underline"
               >
                 {copy.oecdSource}
               </a>
@@ -140,7 +140,7 @@ export default function DecadesContent({ locale, copy }: { readonly locale: Loca
                 href="https://www.bis.org/statistics/pp_selected.htm"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent-periwinkle hover:underline"
+                className="text-accent-text hover:underline"
               >
                 {copy.bisSource}
               </a>

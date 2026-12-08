@@ -79,17 +79,17 @@ export default function CrossCountrySnapshot({
   });
 
   const verdictColor: Record<AffordabilityResult["verdict"], string> = {
-    affordable: "var(--accent-sage)",
-    stretch: "var(--accent-periwinkle)",
-    unaffordable: "var(--accent-amber)",
-    out_of_reach: "var(--accent-rose)",
+    affordable: "var(--positive)",
+    stretch: "var(--accent)",
+    unaffordable: "var(--warning)",
+    out_of_reach: "var(--accent)",
   };
 
   return (
     <div className="overflow-x-auto -mx-2">
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-text-muted text-xs uppercase tracking-wider text-left border-b border-border-subtle">
+          <tr className="text-fg-muted text-xs uppercase tracking-wider text-left border-b border-hairline">
             <th className="py-2 pr-3">{columnCountry}</th>
             <th className="py-2 px-3 text-right">{columnAffordable}</th>
             <th className="py-2 px-3 text-right">{columnRatio}</th>
@@ -98,15 +98,15 @@ export default function CrossCountrySnapshot({
         </thead>
         <tbody>
           {rows.map(({ country: c, result }) => (
-            <tr key={c.code} className="border-b border-border-subtle/50 last:border-b-0">
+            <tr key={c.code} className="border-b border-hairline/50 last:border-b-0">
               <td className="py-3 pr-3">
                 <span className="mr-2">{c.flag}</span>
-                <span className="text-text-primary">{c.name}</span>
+                <span className="text-fg">{c.name}</span>
               </td>
-              <td className="py-3 px-3 text-right text-text-primary font-semibold">
+              <td className="py-3 px-3 text-right text-fg font-semibold">
                 {formatCurrency(result.maxAffordableHomePrice, c.currency, locale)}
               </td>
-              <td className="py-3 px-3 text-right text-text-muted">
+              <td className="py-3 px-3 text-right text-fg-muted">
                 {formatNumber(result.priceToIncomeRatio, locale)}×
               </td>
               <td className="py-3 pl-3 text-right">

@@ -12,6 +12,7 @@
 
 import {
   COUNTRIES,
+  COUNTRY_CODES,
   type CountryCode,
   type CountryHousingData,
 } from "@/data/housing-data";
@@ -39,7 +40,7 @@ interface Props {
   readonly columnVerdict: string;
 }
 
-const REFERENCE_SET: CountryCode[] = ["US", "GB", "DE", "FR", "JP", "CA", "AU", "IT", "ES", "NL"];
+const REFERENCE_SET: CountryCode[] = [...COUNTRY_CODES];
 
 export default function CrossCountrySnapshot({
   userCountry,

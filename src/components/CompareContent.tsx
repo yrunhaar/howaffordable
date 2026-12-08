@@ -5,7 +5,7 @@ import { useDictionary, useLanguage } from "./LanguageProvider";
 import { COUNTRIES, COUNTRY_CODES, type CountryCode } from "@/data/housing-data";
 import { formatCurrency, formatNumber } from "@/lib/format";
 
-const DEFAULT_PICKS: CountryCode[] = ["US", "GB", "DE", "FR", "JP", "CA"];
+const DEFAULT_PICKS: CountryCode[] = COUNTRY_CODES.slice(0, 5);
 
 export default function CompareContent() {
   const t = useDictionary();

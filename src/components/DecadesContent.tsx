@@ -4,9 +4,9 @@ import {
   HISTORICAL_PRICE_TO_INCOME,
   OECD_AVERAGE,
 } from "@/data/historical-affordability";
-import { COUNTRIES, type CountryCode } from "@/data/housing-data";
+import { COUNTRIES, COUNTRY_CODES, type CountryCode } from "@/data/housing-data";
 
-const COUNTRIES_TO_SHOW: CountryCode[] = ["US", "GB", "CA", "AU", "DE", "FR", "NL", "JP"];
+const COUNTRIES_TO_SHOW: CountryCode[] = [...COUNTRY_CODES];
 const DECADES = [1990, 2000, 2010, 2020, 2024] as const;
 
 export default function DecadesContent() {

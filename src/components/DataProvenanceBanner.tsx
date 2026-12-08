@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
-import { localePath } from "@/lib/i18n/urls";
+import { localePath } from "@family/i18n/urls";
 
 export default function DataProvenanceBanner() {
   const { locale } = useLanguage();

@@ -7,8 +7,8 @@ import {
   COUNTRY_CODES,
   type CountryCode,
 } from "@/data/housing-data";
-import WorldMap from "./WorldMap";
-import { localePath } from "@/lib/i18n/urls";
+import WorldMap from "@family/ui/WorldMap";
+import { localePath } from "@family/i18n/urls";
 
 type Metric = "priceToIncome" | "mortgageRate" | "medianPrice";
 

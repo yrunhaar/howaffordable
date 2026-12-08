@@ -1,69 +1,34 @@
 import type { MetadataRoute } from "next";
-import { LOCALE_CODES, NON_DEFAULT_LOCALES } from "@/lib/i18n";
-import { localePath } from "@/lib/i18n/urls";
-import { getAllCountrySeo, SITE_URL } from "@/lib/seo";
+import { router, SITE_URL, ENGLISH_ONLY_PAGES } from "@/site.config";
+import { LOCALE_CODES } from "@family/i18n/locales";
+import { buildHreflangAlternates } from "@family/i18n/urls";
 
 export const dynamic = "force-static";
 
+const PRIORITY: Readonly<Record<string, number>> = { home: 1.0, section: 0.8, country: 0.8 };
+
+/**
+ * One entry per route in the single route table, each with the full hreflang
+ * set. Removed countries are not in the router, so they are not listed.
+ * The English-only pages are listed with an English-only alternate.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const countries = getAllCountrySeo();
   const now = new Date().toISOString();
-  const conflictingCountrySlugs = new Set<string>(NON_DEFAULT_LOCALES);
-
-  const localizedDefaultPaths: ReadonlyArray<{
-    readonly path: string;
-    readonly priority: number;
-    readonly changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
-  }> = [
-    { path: "/", priority: 1.0, changeFrequency: "weekly" },
-    { path: "/compare", priority: 0.8, changeFrequency: "weekly" },
-    { path: "/decades", priority: 0.85, changeFrequency: "monthly" },
-    { path: "/map", priority: 0.9, changeFrequency: "weekly" },
-    { path: "/rent-vs-buy", priority: 0.85, changeFrequency: "monthly" },
-    { path: "/cities", priority: 0.85, changeFrequency: "monthly" },
-    { path: "/mortgage-types", priority: 0.85, changeFrequency: "monthly" },
-    { path: "/report", priority: 0.85, changeFrequency: "monthly" },
-    { path: "/about", priority: 0.6, changeFrequency: "monthly" },
-    { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
-    { path: "/methodology", priority: 0.6, changeFrequency: "monthly" },
-    ...countries.map((c) => ({
-      path: `/${c.slug}`,
-      priority: 0.8,
-      changeFrequency: "monthly" as const,
-    })),
-  ];
-
-  const isEnglishOnlyConflict = (path: string): boolean => {
-    const segments = path.split("/").filter(Boolean);
-    return segments.length === 1 && conflictingCountrySlugs.has(segments[0]);
-  };
-
-  return localizedDefaultPaths.flatMap(({ path, priority, changeFrequency }) => {
-    const englishCollides = isEnglishOnlyConflict(path);
-    return LOCALE_CODES.flatMap((locale) => {
-      if (locale === "en" && englishCollides) return [];
-      const localePriority =
-        locale === "en"
-          ? priority
-          : Math.max(0.1, +(priority - 0.05).toFixed(2));
-      return [
-        {
-          url: `${SITE_URL}${localePath(locale, path)}`,
-          lastModified: now,
-          changeFrequency,
-          priority: localePriority,
-          alternates: {
-            languages: Object.fromEntries(
-              LOCALE_CODES.filter((alt) => !(alt === "en" && englishCollides)).map(
-                (alt) => {
-                  const bcp47 = alt === "zh-cn" ? "zh-CN" : alt;
-                  return [bcp47, `${SITE_URL}${localePath(alt, path)}`];
-                },
-              ),
-            ),
-          },
-        },
-      ];
-    });
+  const routed = router.routes().map((route) => {
+    const base = PRIORITY[route.kind] ?? 0.5;
+    return {
+      url: `${SITE_URL}${route.url}`,
+      lastModified: now,
+      changeFrequency: route.kind === "home" ? ("weekly" as const) : ("monthly" as const),
+      priority: route.locale === "en" ? base : Math.max(0.1, +(base - 0.05).toFixed(2)),
+      alternates: { languages: buildHreflangAlternates(SITE_URL, route.path, LOCALE_CODES) },
+    };
   });
+  const englishOnly = ENGLISH_ONLY_PAGES.map((path) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+  return [...routed, ...englishOnly];
 }

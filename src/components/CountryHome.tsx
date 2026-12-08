@@ -12,7 +12,7 @@ import {
 import { formatCurrency } from "@/lib/format";
 import { useDictionary, useLanguage } from "./LanguageProvider";
 import { interpolate } from "@/lib/i18n";
-import { localizedCountryName } from "@/lib/i18n/country-names";
+import { localizedCountryName } from "@family/i18n/countries";
 import AffordabilityCalculator from "./AffordabilityCalculator";
 
 interface Props {

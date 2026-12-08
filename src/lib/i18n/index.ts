@@ -1,5 +1,5 @@
 import type { Dictionary } from "./dictionary";
-import { DEFAULT_LOCALE, isLocaleCode, type LocaleCode } from "./locales";
+import { DEFAULT_LOCALE, isLocaleCode, type LocaleCode } from "@family/i18n/locales";
 import { en } from "./translations/en";
 import { es } from "./translations/es";
 import { de } from "./translations/de";
@@ -22,5 +22,5 @@ export { interpolate } from "./dictionary";
 export type { Dictionary } from "./dictionary";
 export {
   DEFAULT_LOCALE, LOCALES, LOCALE_CODES, NON_DEFAULT_LOCALES, getLocale, isLocaleCode,
-} from "./locales";
-export type { LocaleCode, LocaleInfo } from "./locales";
+} from "@family/i18n/locales";
+export type { LocaleCode, LocaleInfo } from "@family/i18n/locales";

@@ -22,7 +22,7 @@ export default function GuideLandingLinks({ guide, locale }: { readonly guide: s
   if (slugs.length === 0) return null;
   return (
     <aside className="container-page mx-auto max-w-3xl pb-16" aria-labelledby="related-questions">
-      <h2 id="related-questions" className="font-display mb-4 text-2xl font-semibold">{HEADING[locale]}</h2>
+      <h2 id="related-questions" className="font-display mb-4 text-2xl font-medium">{HEADING[locale]}</h2>
       <ul className="space-y-2">
         {slugs.map((s) => (
           <li key={s}><Link href={localePath(locale, `/${s}`)} className="text-accent-text underline underline-offset-2">{titleOf(s, locale)}</Link></li>

@@ -11,7 +11,6 @@ import { router } from "@/site.config";
 import { COUNTRIES } from "@/data/housing-data";
 import HomeClient from "@/components/HomeClient";
 import HomeTopics from "@/components/HomeTopics";
-import HomeOtherWays from "@/components/HomeOtherWays";
 import { UI_COPY } from "@family/i18n/ui-copy";
 import CountryHome from "@/components/CountryHome";
 import LandingPage from "@/components/LandingPage";
@@ -53,7 +52,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
     return (
       <>
         <JsonLd blocks={homeBlocks(route.locale)} />
-        <HomeClient initialCountry="US" topics={<><HomeTopics locale={route.locale} /><HomeOtherWays locale={route.locale} /></>} />
+        <HomeClient initialCountry="US" topics={<HomeTopics locale={route.locale} />} />
       </>
     );
   }

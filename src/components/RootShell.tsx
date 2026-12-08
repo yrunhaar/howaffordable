@@ -1,7 +1,6 @@
 import "@/app/globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import SupportRail from "@/components/SupportRail";
 import { AfterMount } from "@family/ui/AfterMount";
 import { ThemeProvider } from "@family/ui/ThemeProvider";
 import { ThemeScript } from "@family/theme/ThemeScript";
@@ -53,7 +52,6 @@ export default function RootShell({
           <LanguageProvider>
             {chrome(<Navigation />)}
             {children}
-            {chrome(<SupportRail />)}
             {chrome(<Footer />)}
           </LanguageProvider>
         </ThemeProvider>

@@ -66,7 +66,7 @@ export default function MortgageBurdenChart({ burdenPct, youLabel, bandLabels }:
               className="h-1 rounded-full mx-auto"
               style={{ width: "20px", background: b.color }}
             />
-            <div className="text-[10px] uppercase tracking-wider text-fg-muted mt-1 leading-tight">
+            <div className="text-[10px] text-fg-muted mt-1 leading-tight">
               {bandLabels[i]}
             </div>
             <div className="text-[10px] text-fg-muted">{b.labelPct}</div>

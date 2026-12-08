@@ -13,9 +13,9 @@ export default function DataPage({ locale }: { readonly locale: LocaleCode }) {
       <div className="mx-auto max-w-5xl">
         <h1 className="font-display text-4xl sm:text-5xl">{c.h1}</h1>
         <p className="mt-4 max-w-3xl text-fg-muted leading-relaxed">{c.intro}</p>
-        <div className="mt-8 overflow-x-auto rounded-xl border border-hairline">
+        <div className="mt-8 overflow-x-auto border-y border-hairline">
           <table className="w-full text-sm text-left">
-            <thead className="bg-surface-raised text-fg-muted">
+            <thead className="border-b border-fg text-fg-muted">
               <tr>
                 {[c.cols.dataset, c.cols.source, c.cols.licence, c.cols.latest, c.cols.updated, c.cols.checked, c.cols.version].map((h) => (
                   <th key={h} scope="col" className="px-3 py-2 font-medium whitespace-nowrap">{h}</th>
@@ -31,10 +31,10 @@ export default function DataPage({ locale }: { readonly locale: LocaleCode }) {
                   </th>
                   <td className="px-3 py-2">{e.publisher}</td>
                   <td className="px-3 py-2">{e.licence}</td>
-                  <td className="px-3 py-2 font-mono">{e.latestYear}</td>
-                  <td className="px-3 py-2 font-mono whitespace-nowrap"><time dateTime={e.updatedAt}>{e.updatedAt}</time></td>
-                  <td className="px-3 py-2 font-mono whitespace-nowrap"><time dateTime={e.checkedAt}>{e.checkedAt}</time></td>
-                  <td className="px-3 py-2 font-mono text-xs">{e.vintage}<span className="block text-fg-muted">{e.sha}</span></td>
+                  <td className="px-3 py-2 num">{e.latestYear}</td>
+                  <td className="px-3 py-2 num whitespace-nowrap"><time dateTime={e.updatedAt}>{e.updatedAt}</time></td>
+                  <td className="px-3 py-2 num whitespace-nowrap"><time dateTime={e.checkedAt}>{e.checkedAt}</time></td>
+                  <td className="px-3 py-2 num text-xs">{e.vintage}<span className="block text-fg-muted">{e.sha}</span></td>
                 </tr>
               ))}
             </tbody>

@@ -89,7 +89,7 @@ export default function CrossCountrySnapshot({
     <div className="overflow-x-auto -mx-2">
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-fg-muted text-xs uppercase tracking-wider text-left border-b border-hairline">
+          <tr className="text-fg-muted text-xs text-left border-b border-hairline">
             <th className="py-2 pr-3">{columnCountry}</th>
             <th className="py-2 px-3 text-right">{columnAffordable}</th>
             <th className="py-2 px-3 text-right">{columnRatio}</th>

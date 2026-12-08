@@ -86,7 +86,7 @@ export default function AffordabilityResultView({
   return (
     <section className="w-full space-y-8">
       {/* HERO */}
-      <div className="chart-reveal rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8" aria-live="polite">
+      <div className="chart-reveal border-t border-fg pt-6" aria-live="polite">
         <BigNumber
           size="hero"
           eyebrow={t.result.heading}
@@ -123,7 +123,7 @@ export default function AffordabilityResultView({
       </div>
 
       {/* NARRATIVE */}
-      <div className="rounded-lg border border-hairline bg-surface-raised p-6">
+      <div className="border-t border-fg pt-6">
         <h3 className="font-display text-xl font-bold mb-3">
           {t.result.narrativeHeading}
         </h3>
@@ -131,7 +131,7 @@ export default function AffordabilityResultView({
       </div>
 
       {/* STATS GRID */}
-      <div className="rounded-lg border border-hairline bg-surface-raised p-6 grid sm:grid-cols-2 gap-5">
+      <div className="border-t border-fg pt-6 grid sm:grid-cols-2 gap-5">
         <Stat
           label={t.result.priceToIncomeLabel}
           value={interpolate(t.result.priceToIncomeYears, {
@@ -167,7 +167,7 @@ export default function AffordabilityResultView({
       </div>
 
       {/* MORTGAGE BURDEN */}
-      <div className="rounded-lg border border-hairline bg-surface-raised p-6">
+      <div className="border-t border-fg pt-6">
         <h3 className="font-display text-xl font-bold mb-2">
           {t.result.burdenHeading}
         </h3>
@@ -183,7 +183,7 @@ export default function AffordabilityResultView({
       </div>
 
       {/* COMPARE BARS */}
-      <div className="rounded-lg border border-hairline bg-surface-raised p-6">
+      <div className="border-t border-fg pt-6">
         <h3 className="font-display text-xl font-bold mb-4">
           {t.result.compareHeading}
         </h3>
@@ -199,7 +199,7 @@ export default function AffordabilityResultView({
 
       {/* HISTORICAL CHART */}
       {histSeries.length > 0 && (
-        <div className="rounded-lg border border-hairline bg-surface-raised p-6">
+        <div className="border-t border-fg pt-6">
           <h3 className="font-display text-xl font-bold mb-2">
             {t.result.historyHeading}
           </h3>
@@ -219,7 +219,7 @@ export default function AffordabilityResultView({
       )}
 
       {/* CROSS COUNTRY */}
-      <div className="rounded-lg border border-hairline bg-surface-raised p-6">
+      <div className="border-t border-fg pt-6">
         <h3 className="font-display text-xl font-bold mb-2">
           {t.result.crossHeading}
         </h3>
@@ -240,7 +240,7 @@ export default function AffordabilityResultView({
 
       {/* RENT VS BUY: only where a verified national rent level exists */}
       {monthlyRent !== null && (
-      <div className="rounded-lg border border-hairline bg-surface-raised p-6">
+      <div className="border-t border-fg pt-6">
         <h3 className="font-display text-xl font-bold mb-2">
           {t.result.rentHeading}
         </h3>
@@ -272,7 +272,7 @@ export default function AffordabilityResultView({
       )}
 
       {/* TAKEAWAYS */}
-      <div className="rounded-lg border border-hairline bg-surface-raised p-6">
+      <div className="border-t border-fg pt-6">
         <h3 className="font-display text-xl font-bold mb-2">
           {t.result.takeawaysHeading}
         </h3>
@@ -290,7 +290,7 @@ export default function AffordabilityResultView({
         <button
           type="button"
           onClick={onRecalculate}
-          className="px-5 py-2 rounded-lg border border-hairline text-fg hover:border-accent"
+          className="px-5 py-2 rounded-sm border border-hairline-strong text-fg hover:border-accent"
         >
           ↺ {t.calculator.recalculate}
         </button>
@@ -379,7 +379,7 @@ function buildTakeaways({
 function Stat({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
     <div>
-      <div className="text-xs uppercase tracking-wider text-fg-muted">{label}</div>
+      <div className="text-xs text-fg-muted">{label}</div>
       <div className="text-2xl font-semibold text-fg mt-1">{value}</div>
       {sub && <div className="text-sm text-fg-muted mt-0.5">{sub}</div>}
     </div>

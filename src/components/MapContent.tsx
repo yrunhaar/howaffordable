@@ -153,7 +153,7 @@ export default function MapContent() {
           })}
         </div>
 
-        <div className="rounded-lg border border-hairline bg-surface-raised p-4 sm:p-6">
+        <div className="border-t border-fg pt-4">
           <WorldMap
             dataByCountry={dataByCountry}
             scale={{

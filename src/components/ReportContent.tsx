@@ -66,7 +66,7 @@ export default function ReportContent() {
           <FeatureCard title={t.report.landingFeatureC.title} body={t.report.landingFeatureC.body} />
         </div>
 
-        <div className="rounded-lg border border-hairline bg-surface-raised p-6">
+        <div className="border-t border-fg pt-6">
           <h2 className="font-display text-xl font-bold mb-1">
             {t.report.landingPicker.title}
           </h2>
@@ -79,7 +79,7 @@ export default function ReportContent() {
             <select
               value={country}
               onChange={(e) => onCountryChange(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-hairline bg-surface-raised text-fg"
+              className="w-full px-3 py-2 rounded-sm border border-hairline-strong bg-surface text-fg"
             >
               {[...COUNTRY_CODES]
                 .sort((a, b) => COUNTRIES[a].name.localeCompare(COUNTRIES[b].name))
@@ -107,7 +107,7 @@ export default function ReportContent() {
                 const n = Number(e.target.value);
                 setIncome(Number.isFinite(n) ? n : 0);
               }}
-              className="mt-1 w-full px-3 py-2 rounded-lg border border-hairline bg-surface-raised text-fg"
+              className="mt-1 w-full px-3 py-2 rounded-sm border border-hairline-strong bg-surface text-fg"
             />
           </label>
 
@@ -127,7 +127,7 @@ export default function ReportContent() {
                 const n = Number(e.target.value);
                 setSavings(Number.isFinite(n) ? n : 0);
               }}
-              className="mt-1 w-full px-3 py-2 rounded-lg border border-hairline bg-surface-raised text-fg"
+              className="mt-1 w-full px-3 py-2 rounded-sm border border-hairline-strong bg-surface text-fg"
             />
           </label>
 
@@ -135,7 +135,7 @@ export default function ReportContent() {
             type="button"
             onClick={onGenerate}
             disabled={generating || income <= 0}
-            className="w-full mt-2 px-5 py-3 rounded-lg bg-accent text-white font-semibold hover:opacity-90 transition disabled:opacity-50"
+            className="w-full mt-2 px-5 py-3 rounded-sm bg-accent text-accent-fg font-medium hover:opacity-90 transition disabled:opacity-50"
           >
             {generating
               ? t.report.landingPicker.generatingButton
@@ -149,7 +149,7 @@ export default function ReportContent() {
 
 function FeatureCard({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-lg border border-hairline bg-surface-raised p-5">
+    <div className="border-t border-fg pt-5">
       <h3 className="font-display font-bold text-fg mb-2">
         {title}
       </h3>

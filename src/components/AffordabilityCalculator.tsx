@@ -60,7 +60,7 @@ export default function AffordabilityCalculator({ initialCountry, preset }: Prop
   return (
     <section className="w-full">
       <div>
-        <h2 className="font-display text-2xl font-semibold text-fg mb-2">{t.calculator.heading}</h2>
+        <h2 className="font-display text-2xl font-medium text-fg mb-2">{t.calculator.heading}</h2>
         <p className="text-fg-muted mb-6">{t.calculator.intro}</p>
 
         <CountrySelectMini value={countryCode} onChange={onCountryChange} label={t.home.chooseCountryLabel} />

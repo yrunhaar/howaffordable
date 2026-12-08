@@ -26,7 +26,7 @@ export default function DataCallout({ code, locale, kind, source, countryName }:
     y1: String(first.year), y2: String(last.year),
   });
   return (
-    <aside className="container-page mx-auto my-10 max-w-3xl rounded-lg border border-hairline bg-surface-raised p-6">
+    <aside className="container-page mx-auto my-10 max-w-3xl border-t border-fg pt-6">
       <p className="font-display text-2xl leading-snug text-fg">{text}</p>
       <p className="mt-2 text-sm text-fg-muted">{source}</p>
     </aside>

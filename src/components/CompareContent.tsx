@@ -42,7 +42,7 @@ export default function CompareContent() {
           {k.compareIntro}
         </p>
 
-      <div className="rounded-lg border border-hairline bg-surface-raised p-6 mb-6 flex flex-wrap items-center gap-2">
+      <div className="border-t border-fg pt-6 mb-6 flex flex-wrap items-center gap-2">
         {picks.map((code) => (
           <button
             key={code}
@@ -62,7 +62,7 @@ export default function CompareContent() {
             if (e.target.value) addCountry(e.target.value);
             e.currentTarget.value = "";
           }}
-          className="px-3 py-1 rounded-full border border-hairline bg-surface-raised text-sm text-fg-muted"
+          className="border-b border-hairline py-1 text-sm text-fg-muted"
         >
           <option value="">{k.addCountry}</option>
           {sorted.filter((c) => !picks.includes(c)).map((code) => (
@@ -73,10 +73,10 @@ export default function CompareContent() {
         </select>
       </div>
 
-      <div className="rounded-lg border border-hairline bg-surface-raised p-6 overflow-x-auto">
+      <div className="border-t border-fg pt-6 overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-fg-muted text-xs uppercase tracking-wider text-left border-b border-hairline">
+            <tr className="text-fg-muted text-xs text-left border-b border-hairline">
               <th className="py-2 pr-3">{k.country}</th>
               <th className="py-2 px-3 text-right">{k.homePrice}</th>
               <th className="py-2 px-3 text-right">{k.householdIncome}</th>

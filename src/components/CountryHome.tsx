@@ -116,8 +116,8 @@ export default function CountryHome({ country }: Props) {
               {localeName}
             </p>
             <h1
-              className="font-display font-semibold leading-[1.04] tracking-tight text-fg text-balance text-[clamp(2.25rem,4.5vw+1rem,4.75rem)]"
-              style={{ fontVariationSettings: '"SOFT" 60, "opsz" 144' }}
+              className="font-display font-medium leading-[1.02] text-fg text-balance text-[clamp(2.25rem,4.5vw+1rem,4.75rem)]"
+              style={{ fontVariationSettings: '"opsz" 72' }}
             >
               {interpolate(t.country.headlineTemplate, { country: localeName, inCountry: getCountryByIso2(country.code)?.forms[locale].in ?? localeName })}
             </h1>
@@ -127,7 +127,8 @@ export default function CountryHome({ country }: Props) {
                 value={`${fmt1(ratio)}\u00d7`}
                 sentence={
                   <>
-                    <span className="mr-2 inline-block rounded-full px-3 py-1 text-sm font-semibold text-white align-middle" style={{ background: verdict.color }}>
+                    <span className="mr-3 inline-flex items-center gap-2 align-middle text-sm font-semibold text-fg">
+                      <span aria-hidden="true" className="size-2.5 rounded-full" style={{ background: verdict.color }} />
                       {verdict.label}
                     </span>
                     {bodyText}
@@ -143,7 +144,7 @@ export default function CountryHome({ country }: Props) {
             </div>
           </header>
           <div className="chart-reveal lg:col-span-5">
-            <div className="rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8">
+            <div className="border-t border-fg pt-6">
               <p className="text-label mb-4 text-fg-muted">{copy.rankEyebrow}</p>
               <RankStrip
                 you={{ p: rankP, label: `${fmtNumber(locale, rank)}/${fmtNumber(locale, total)}` }}
@@ -201,8 +202,8 @@ export default function CountryHome({ country }: Props) {
         </p>
 
         {histSeries.length > 0 && oldestPoint && peakPoint && (
-          <div className="chart-reveal mt-12 rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8">
-            <h2 className="font-display text-2xl font-semibold text-fg sm:text-3xl mb-3">
+          <div className="chart-reveal mt-12 border-t border-fg pt-6">
+            <h2 className="font-display text-2xl font-medium text-fg sm:text-3xl mb-3">
               {interpolate(t.country.historyHeading, { country: localeName })}
             </h2>
             <p className="max-w-[68ch] text-fg-muted leading-relaxed">
@@ -230,7 +231,7 @@ export default function CountryHome({ country }: Props) {
 
       <section className="container-page border-t border-hairline pb-24 pt-16">
         <div className="mx-auto max-w-3xl">
-          <h2 className="font-display text-3xl font-semibold text-fg sm:text-4xl mb-3">
+          <h2 className="font-display text-3xl font-medium text-fg sm:text-4xl mb-3">
             {interpolate(t.country.calculatorHeadingTemplate, { country: localeName })}
           </h2>
           <p className="text-lead mb-8 max-w-[60ch]">
@@ -247,9 +248,9 @@ export default function CountryHome({ country }: Props) {
 
 function StatCard({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
-    <div className="rounded-lg border border-hairline bg-surface-raised p-6">
+    <div className="border-t border-fg pt-6">
       <div className="text-label text-fg-muted">{label}</div>
-      <div className="num font-display text-3xl font-semibold text-fg mt-2">
+      <div className="num font-display text-3xl font-medium text-fg mt-2">
         {value}
       </div>
       <div className="text-sm text-fg-muted mt-1">{sub}</div>

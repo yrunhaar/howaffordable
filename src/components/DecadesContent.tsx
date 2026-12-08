@@ -56,10 +56,10 @@ export default function DecadesContent({ locale, copy }: { readonly locale: Loca
           <p className="text-fg-muted leading-relaxed mb-4">
             {copy.tableText}
           </p>
-          <div className="overflow-x-auto rounded-lg border border-hairline bg-surface-raised">
+          <div className="overflow-x-auto border-y border-hairline">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-fg-muted text-xs uppercase tracking-wider text-left border-b border-hairline">
+                <tr className="text-fg-muted text-xs text-left border-b border-hairline">
                   <th className="py-3 px-4">{copy.colCountry}</th>
                   {DECADES.map((d) => (
                     <th key={d} className="py-3 px-4 text-right">

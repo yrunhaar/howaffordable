@@ -12,9 +12,9 @@ export default function MethodologyDataSection({ locale }: { readonly locale: Lo
       <div className="mx-auto max-w-4xl">
         <h2 id="sources-and-vintages" className="font-display text-2xl sm:text-3xl">{m.sourcesHeading}</h2>
         <p className="mt-3 text-sm text-fg-muted">{m.sourcesIntro}</p>
-        <div className="mt-4 overflow-x-auto rounded-xl border border-hairline">
+        <div className="mt-4 overflow-x-auto border-y border-hairline">
           <table className="w-full text-sm text-left">
-            <thead className="bg-surface-raised text-fg-muted">
+            <thead className="border-b border-fg text-fg-muted">
               <tr>{[cols.dataset, cols.source, cols.licence, cols.latest, cols.version].map((h) => <th key={h} scope="col" className="px-3 py-2 font-medium">{h}</th>)}</tr>
             </thead>
             <tbody>
@@ -23,8 +23,8 @@ export default function MethodologyDataSection({ locale }: { readonly locale: Lo
                   <th scope="row" className="px-3 py-2 font-medium">{e.title}</th>
                   <td className="px-3 py-2">{e.publisher}</td>
                   <td className="px-3 py-2">{e.licence}</td>
-                  <td className="px-3 py-2 font-mono">{e.latestYear}</td>
-                  <td className="px-3 py-2 font-mono text-xs">{e.vintage}</td>
+                  <td className="px-3 py-2 num">{e.latestYear}</td>
+                  <td className="px-3 py-2 num text-xs">{e.vintage}</td>
                 </tr>
               ))}
             </tbody>

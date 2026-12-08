@@ -23,8 +23,8 @@ export default function ChangelogPage({ locale }: { readonly locale: LocaleCode 
             <ul className="mt-3 divide-y divide-hairline border-y border-hairline">
               {m.entries.map((e) => (
                 <li key={`${e.date}-${e.dataset}`} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-3 text-sm">
-                  <time dateTime={e.date} className="font-mono text-fg-muted">{e.date}</time>
-                  <span className="rounded bg-surface-raised px-2 py-0.5 text-xs">{e.kind === "added" ? c.added : c.updated}</span>
+                  <time dateTime={e.date} className="num text-fg-muted">{e.date}</time>
+                  <span className="text-xs text-fg-muted">{e.kind === "added" ? c.added : c.updated}</span>
                   <a href={`${localePath(locale, "/data")}#${e.dataset}`} className="font-medium hover:underline">{title(e.dataset)}</a>
                   <span className="text-fg-muted">{e.vintage_to} · {e.rows.toLocaleString(LOCALES[locale].bcp47)} {c.rows}</span>
                 </li>

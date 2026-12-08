@@ -37,7 +37,7 @@ export default function RentVsBuyContent({ locale, copy }: { readonly locale: Lo
     });
   }, [c, rent, price, deposit, years]);
 
-  const field = "w-full rounded-lg border border-hairline bg-surface-raised px-3 py-2";
+  const field = "w-full rounded-sm border border-hairline-strong bg-surface px-3 py-2";
   return (
     <main className="container-page bg-surface text-fg pt-10 sm:pt-16 pb-24 text-base sm:text-[1.0625rem]">
       <article className="max-w-2xl mx-auto">
@@ -71,7 +71,7 @@ export default function RentVsBuyContent({ locale, copy }: { readonly locale: Lo
           </div>
         )}
         {c && result && (
-          <section aria-live="polite" className="rounded-xl border border-hairline bg-surface-raised p-5 space-y-2">
+          <section aria-live="polite" className="border-t border-fg pt-5 space-y-2">
             <p>{copy.loan}: <strong>{money(result.loan, c.currency)}</strong></p>
             <p>{copy.payment}: <strong>{money(result.monthlyPayment, c.currency)}</strong></p>
             <p>{copy.priceToRent}: <strong>{result.priceToAnnualRent.toLocaleString(LOCALES[locale].bcp47, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</strong></p>

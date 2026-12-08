@@ -41,7 +41,7 @@ export default function FaqContent() {
             {c.entries.map((item) => (
               <details
                 key={item.question}
-                className="group border border-fg-muted/20 rounded-lg"
+                className="group border-b border-hairline"
               >
                 <summary className="cursor-pointer select-none px-5 py-4 font-display text-lg font-bold list-none flex items-center justify-between gap-4">
                   <span>{item.question}</span>

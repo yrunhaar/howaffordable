@@ -15,7 +15,7 @@ const en: MethodologyContent = {
     {
       heading: "1. Maximum mortgage from your income",
       body: [
-        "Most lenders cap monthly mortgage + other debt obligations at 36% of gross monthly income (the front-end DTI ratio). We use that as our maximum.",
+        "Lenders typically cap monthly mortgage + other debt obligations at about 36% of gross monthly income. The calculator applies the 36% to the after-tax (take-home) household income you enter, which is stricter than a lender's gross-income test, so treat the result as a conservative estimate.",
         "From the maximum monthly mortgage, we work backwards through the standard amortization formula at the country's average mortgage rate over a 30-year term to find the principal you can borrow.",
       ],
     },
@@ -128,7 +128,7 @@ const es: MethodologyContent = {
     {
       heading: "1. Hipoteca máxima a partir de tus ingresos",
       body: [
-        "La mayoría de los bancos limita la cuota mensual de hipoteca más otras deudas al 36% de los ingresos brutos mensuales (la ratio DTI front-end). Lo usamos como techo.",
+        "La mayoría de los bancos limita la cuota mensual de hipoteca más otras deudas a aproximadamente el 36% de los ingresos brutos mensuales. La calculadora aplica el 36% a los ingresos netos (después de impuestos) del hogar que introduces, lo que es más estricto que la prueba bancaria sobre ingresos brutos; trata el resultado como una estimación prudente.",
         "A partir de esa cuota máxima, aplicamos la fórmula estándar de amortización al tipo medio del país sobre un plazo de 30 años para obtener el principal que puedes pedir prestado.",
       ],
     },
@@ -241,7 +241,7 @@ const de: MethodologyContent = {
     {
       heading: "1. Maximale Hypothek aus Ihrem Einkommen",
       body: [
-        "Die meisten Banken begrenzen die monatliche Hypothekenrate plus weitere Verbindlichkeiten auf 36% des Bruttomonatseinkommens (Front-end-DTI). Wir nutzen das als Obergrenze.",
+        "Die meisten Banken begrenzen die monatliche Hypothekenrate plus weitere Verbindlichkeiten auf etwa 36% des Bruttomonatseinkommens. Der Rechner wendet die 36% auf das eingegebene Nettoeinkommen (nach Steuern) des Haushalts an. Das ist strenger als die Bruttoprüfung einer Bank, das Ergebnis ist also eine vorsichtige Schätzung.",
         "Aus der maximalen Monatsrate rechnen wir mit der üblichen Annuitätenformel zum landesüblichen Hypothekenzins über 30 Jahre Laufzeit zurück und ermitteln so den möglichen Darlehensbetrag.",
       ],
     },
@@ -354,7 +354,7 @@ const fr: MethodologyContent = {
     {
       heading: "1. Emprunt maximal à partir de votre revenu",
       body: [
-        "La plupart des banques plafonnent la mensualité de crédit immobilier plus les autres dettes à 36% du revenu mensuel brut (taux d'endettement front-end). C'est notre plafond.",
+        "La plupart des banques plafonnent la mensualité de crédit immobilier plus les autres dettes à environ 36% du revenu mensuel brut. Le calculateur applique les 36% au revenu net (après impôt) du foyer que vous saisissez, ce qui est plus strict que le test d'une banque sur le revenu brut ; le résultat est donc une estimation prudente.",
         "À partir de cette mensualité maximale, nous remontons par la formule d'amortissement classique au taux d'emprunt moyen du pays sur une durée de 30 ans pour trouver le capital empruntable.",
       ],
     },
@@ -467,7 +467,7 @@ const it: MethodologyContent = {
     {
       heading: "1. Mutuo massimo dal tuo reddito",
       body: [
-        "La maggior parte delle banche limita la rata mensile del mutuo più gli altri debiti al 36% del reddito mensile lordo (rapporto rata-reddito front-end). Lo usiamo come tetto.",
+        "La maggior parte delle banche limita la rata mensile del mutuo più gli altri debiti a circa il 36% del reddito mensile lordo. Il calcolatore applica il 36% al reddito netto (dopo le imposte) della famiglia che inserisci, più severo del test sul lordo di una banca: il risultato è quindi una stima prudente.",
         "Partendo dalla rata massima, ricalcoliamo a ritroso con la formula classica di ammortamento al tasso medio nazionale su una durata di 30 anni per trovare il capitale che puoi prendere a prestito.",
       ],
     },
@@ -580,7 +580,7 @@ const pt: MethodologyContent = {
     {
       heading: "1. Empréstimo máximo a partir do seu rendimento",
       body: [
-        "A maior parte dos bancos limita a prestação mensal do crédito habitação mais outras dívidas a 36% do rendimento mensal bruto (rácio dívida-rendimento front-end). Usamos esse valor como tecto.",
+        "A maior parte dos bancos limita a prestação mensal do crédito habitação mais outras dívidas a cerca de 36% do rendimento mensal bruto. A calculadora aplica os 36% ao rendimento líquido (após impostos) do agregado que introduz, o que é mais exigente do que o teste de um banco sobre o rendimento bruto; o resultado é, por isso, uma estimativa prudente.",
         "A partir dessa prestação máxima, aplicamos a fórmula clássica de amortização à taxa média do país a 30 anos para obter o capital que pode pedir.",
       ],
     },
@@ -693,7 +693,7 @@ const ja: MethodologyContent = {
     {
       heading: "1. 収入から決まる住宅ローン上限",
       body: [
-        "多くの銀行は、月々のローン返済額とその他の債務を合わせて月収（額面）の 36%（フロントエンド DTI）に制限します。これを上限値として使います。",
+        "多くの銀行は、月々のローン返済額とその他の債務を合わせて月収（額面）の約 36% に制限します。この計算機は、入力された世帯の手取り（税引後）収入に 36% を適用します。これは銀行の額面ベースの審査より厳しいため、結果は保守的な見積もりとして見てください。",
         "上限となる月返済額から、各国の平均住宅ローン金利と 30 年の返済期間を用いて、標準的な元利均等返済の式を逆算し、借入可能な元本を求めます。",
       ],
     },
@@ -806,7 +806,7 @@ const zhCn: MethodologyContent = {
     {
       heading: "1. 由收入决定的最高贷款额",
       body: [
-        "大多数银行将每月房贷加上其他债务限制在月度税前收入的 36%（front-end DTI）。我们以此作为上限。",
+        "大多数银行将每月房贷加上其他债务限制在月度税前收入的约 36%。本计算器将 36% 应用于您输入的家庭税后（到手）收入，比银行按税前收入的测算更严格，因此结果是偏保守的估算。",
         "从这一最高月供出发，按各国的平均房贷利率和 30 年期限，套用标准的等额本息公式反推，得到你能借到的本金。",
       ],
     },

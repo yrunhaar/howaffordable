@@ -102,7 +102,7 @@ export const pt: Dictionary = {
     narrativeHeading: "O que isto significa",
     narrativeBody: "O seu preço máximo é o tecto que o banco aceitaria sobre o seu rendimento, à taxa média do crédito no país, com o teste padrão de 36 % de dívida sobre rendimento. A faixa de veredicto olha para o preço mediano da casa como múltiplo do seu rendimento, usando a classificação de acessibilidade da Demographia. Em conjunto indicam quanto o SENHOR/A SENHORA conseguiria pedir emprestado e como se posiciona o mercado do país face ao seu rendimento. Quando os dois números estão próximos, está no limite da mediana e tem pouca margem de segurança.",
     burdenHeading: "Peso da prestação face aos limites dos bancos",
-    burdenIntro: "A maioria dos bancos limita a prestação mensal a 36 % do rendimento bruto. Alguns vão até 43 %. Abaixo de 28 % é confortável; acima do limite, o crédito é recusado ou só é aprovado com condições.",
+    burdenIntro: "A maioria dos bancos limita a prestação mensal a cerca de 36 % do rendimento bruto; alguns vão até 43 %. Esta calculadora aplica os 36 % ao rendimento líquido do agregado, por isso é mais exigente do que o teste de um banco. Abaixo de 28 % é confortável; acima do limite, o crédito é recusado ou só é aprovado com condições.",
     burdenComfortable: "Confortável: bem abaixo do tecto DTI do banco, tem margem para reparações, poupança e subidas de taxa.",
     burdenManageable: "Sustentável: abaixo do tecto dos 36 %, mas com margem limitada para imprevistos.",
     burdenStretched: "Apertado: acima do tecto padrão de 36 %. Alguns bancos chegam aos 43 %, mas cada ponto percentual de subida de taxa aperta o orçamento.",

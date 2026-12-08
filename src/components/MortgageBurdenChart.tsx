@@ -6,7 +6,7 @@
  */
 
 interface Props {
-  /** User's mortgage as a percentage of gross monthly income (0-100). */
+  /** User's mortgage as a percentage of after-tax monthly household income (0-100). */
   readonly burdenPct: number;
   readonly youLabel: string;
   readonly bandLabels: readonly [string, string, string, string];

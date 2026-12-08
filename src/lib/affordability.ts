@@ -11,7 +11,7 @@
 import type { CountryHousingData } from "@/data/housing-data";
 
 export interface AffordabilityInputs {
-  /** Annual household disposable income, local currency. */
+  /** Annual after-tax (take-home) household income, local currency. The 36% DTI limit is applied to this figure. */
   readonly annualIncome: number;
   /** Liquid savings available for down payment. */
   readonly savings: number;
@@ -28,7 +28,7 @@ export interface AffordabilityResult {
   readonly maxAffordableHomePrice: number;
   /** Monthly mortgage payment for that price. */
   readonly monthlyMortgage: number;
-  /** % of net monthly income going to mortgage at that price. */
+  /** % of the entered (after-tax) monthly household income going to the mortgage at the median price. */
   readonly mortgageBurdenPct: number;
   /** Years required to save the minimum down payment for the country median home. */
   readonly yearsToDownPayment: number;
@@ -38,6 +38,7 @@ export interface AffordabilityResult {
   readonly verdict: "affordable" | "stretch" | "unaffordable" | "out_of_reach";
 }
 
+/** 36% of the after-tax household income entered (a stricter basis than a lender's gross-income test). */
 const LENDER_DTI_LIMIT = 0.36;
 
 export function defaultInputs(country: CountryHousingData): AffordabilityInputs {

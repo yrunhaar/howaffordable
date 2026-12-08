@@ -102,7 +102,7 @@ export const it: Dictionary = {
     narrativeHeading: "Cosa significa",
     narrativeBody: "Il tuo prezzo massimo è il tetto che la banca ti riconoscerebbe sul tuo reddito al tasso medio del paese, con il test standard del 36 % di rata sul reddito. La fascia di verdetto guarda al prezzo mediano della casa del paese come multiplo del tuo reddito, secondo la classificazione di Demographia. Insieme dicono quanto potresti ottenere TU come mutuo e come si colloca il mercato del paese rispetto al tuo reddito. Quando i due numeri sono vicini, sei al limite della mediana e hai poco margine di sicurezza.",
     burdenHeading: "Peso del mutuo rispetto alle soglie delle banche",
-    burdenIntro: "La maggior parte delle banche limita la rata al 36 % del reddito lordo. Alcune arrivano al 43 %. Sotto il 28 % è comodo; sopra la soglia il mutuo viene rifiutato o approvato solo con condizioni.",
+    burdenIntro: "La maggior parte delle banche limita la rata a circa il 36 % del reddito lordo; alcune arrivano al 43 %. Questo calcolatore applica il 36 % al reddito netto della famiglia, quindi è più severo del test di una banca. Sotto il 28 % è comodo; sopra la soglia il mutuo viene rifiutato o approvato solo con condizioni.",
     burdenComfortable: "Comodo: ben sotto il tetto DTI della banca, hai margine per riparazioni, risparmio e rialzi dei tassi.",
     burdenManageable: "Gestibile: sotto il tetto del 36 %, ma con margine limitato per gli imprevisti.",
     burdenStretched: "Tirato: oltre il tetto standard del 36 %. Alcuni istituti arrivano al 43 %, ma ogni punto di rialzo dei tassi stringe il budget.",

@@ -102,7 +102,7 @@ export const en: Dictionary = {
     narrativeHeading: "What this means",
     narrativeBody: "Your max-affordable price is the lender ceiling on your income at the country's average mortgage rate, with the standard 36% debt-to-income test. The verdict band looks at the country median home price as a multiple of your income, using Demographia's affordability classification. Together they tell you both how much YOU could borrow and how the country's market sits relative to your income. When the two numbers are close, you're at the edge of the median and have little safety margin.",
     burdenHeading: "Mortgage burden vs lender thresholds",
-    burdenIntro: "Most banks cap monthly mortgage at 36% of gross income. Some go to 43%. Below 28% is comfortable; above the threshold the loan gets denied or only approved with caveats.",
+    burdenIntro: "Most banks cap monthly mortgage at about 36% of gross income; some go to 43%. This calculator applies 36% to your after-tax household income, so it is stricter than a lender's test. Below 28% is comfortable; above the threshold the loan gets denied or only approved with caveats.",
     burdenComfortable: "Comfortable: well below the lender DTI cap, you have headroom for repairs, savings, and rate hikes.",
     burdenManageable: "Manageable: under the 36% cap, but limited margin for emergencies.",
     burdenStretched: "Stretched: past the standard 36% cap. Some lenders allow up to 43%, but every percentage point of rate increase squeezes the budget.",

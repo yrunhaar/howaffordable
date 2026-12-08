@@ -102,7 +102,7 @@ export const de: Dictionary = {
     narrativeHeading: "Was das bedeutet",
     narrativeBody: "Ihr maximal bezahlbarer Preis ist die Kreditobergrenze, die Ihnen die Bank zum durchschnittlichen Hypothekenzins des Landes mit dem Standardtest von 36 % Schulden zu Einkommen einräumt. Die Verdikt-Skala betrachtet den Median-Hauspreis des Landes als Vielfaches Ihres Einkommens, basierend auf der Demographia-Klassifikation. Zusammen zeigen beide, wie viel SIE leihen könnten und wie der Markt des Landes im Verhältnis zu Ihrem Einkommen steht. Wenn beide Zahlen nahe beieinander liegen, sitzen Sie am Rand des Medians und haben wenig Sicherheitsmarge.",
     burdenHeading: "Hypothekenbelastung gegenüber Kreditgeber-Schwellen",
-    burdenIntro: "Die meisten Banken begrenzen die monatliche Hypothek auf 36 % des Bruttoeinkommens. Manche gehen bis 43 %. Unter 28 % ist komfortabel; über der Schwelle wird der Kredit abgelehnt oder nur mit Auflagen genehmigt.",
+    burdenIntro: "Die meisten Banken begrenzen die monatliche Hypothek auf etwa 36 % des Bruttoeinkommens; manche gehen bis 43 %. Dieser Rechner wendet 36 % auf Ihr Haushaltsnettoeinkommen an und ist damit strenger als die Prüfung einer Bank. Unter 28 % ist komfortabel; über der Schwelle wird der Kredit abgelehnt oder nur mit Auflagen genehmigt.",
     burdenComfortable: "Komfortabel: deutlich unter der DTI-Grenze der Bank. Sie haben Spielraum für Reparaturen, Ersparnisse und Zinserhöhungen.",
     burdenManageable: "Tragbar: unter der 36-%-Grenze, aber wenig Spielraum für Notfälle.",
     burdenStretched: "Angespannt: über der Standardgrenze von 36 %. Einige Kreditgeber erlauben bis zu 43 %, aber jeder Prozentpunkt Zinserhöhung schnürt das Budget.",

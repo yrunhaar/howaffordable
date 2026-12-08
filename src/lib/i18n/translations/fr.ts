@@ -102,7 +102,7 @@ export const fr: Dictionary = {
     narrativeHeading: "Ce que cela signifie",
     narrativeBody: "Votre prix maximum est le plafond que la banque accepterait sur votre revenu, au taux moyen du pays, avec le test standard de 36 % d'endettement. La bande de verdict regarde le prix médian du logement comme un multiple de votre revenu, selon la classification de Demographia. Ensemble, ils indiquent à la fois ce que VOUS pourriez emprunter et où se situe le marché du pays par rapport à votre revenu. Quand les deux chiffres sont proches, vous êtes au ras de la médiane et la marge de sécurité est faible.",
     burdenHeading: "Charge du prêt face aux seuils des banques",
-    burdenIntro: "La plupart des banques plafonnent la mensualité à 36 % du revenu brut. Certaines vont jusqu'à 43 %. Sous 28 %, c'est confortable ; au-dessus du seuil, le prêt est refusé ou n'est accordé qu'avec conditions.",
+    burdenIntro: "La plupart des banques plafonnent la mensualité à environ 36 % du revenu brut ; certaines vont jusqu'à 43 %. Ce calculateur applique 36 % au revenu net du foyer, il est donc plus strict que le test d'une banque. Sous 28 %, c'est confortable ; au-dessus du seuil, le prêt est refusé ou n'est accordé qu'avec conditions.",
     burdenComfortable: "Confortable : nettement sous le plafond DTI de la banque, vous avez de la marge pour les réparations, l'épargne et les hausses de taux.",
     burdenManageable: "Tenable : sous le plafond des 36 %, mais peu de marge en cas d'imprévu.",
     burdenStretched: "Tendu : au-delà du plafond standard de 36 %. Certaines banques vont jusqu'à 43 %, mais chaque point de hausse des taux serre le budget.",

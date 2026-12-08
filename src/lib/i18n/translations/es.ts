@@ -102,7 +102,7 @@ export const es: Dictionary = {
     narrativeHeading: "Qué significa esto",
     narrativeBody: "Tu precio máximo asequible es el techo que te concedería el banco sobre tus ingresos al tipo hipotecario medio del país, con el test estándar del 36 % de deuda sobre ingresos. La franja de veredicto mira el precio mediano de la vivienda como múltiplo de tus ingresos, usando la clasificación de accesibilidad de Demographia. Juntos te dicen cuánto podrías pedir prestado TÚ y cómo se sitúa el mercado del país respecto a tus ingresos. Cuando las dos cifras son parecidas, estás justo en el límite de la mediana y tienes poco margen de seguridad.",
     burdenHeading: "Carga hipotecaria frente a los umbrales del banco",
-    burdenIntro: "La mayoría de bancos limitan la hipoteca mensual al 36 % del ingreso bruto. Algunos llegan al 43 %. Por debajo del 28 % es cómodo; por encima del umbral, el préstamo se deniega o solo se aprueba con condiciones.",
+    burdenIntro: "La mayoría de bancos limitan la hipoteca mensual a cerca del 36 % del ingreso bruto; algunos llegan al 43 %. Esta calculadora aplica el 36 % al ingreso neto del hogar, por lo que es más estricta que la prueba de un banco. Por debajo del 28 % es cómodo; por encima del umbral, el préstamo se deniega o solo se aprueba con condiciones.",
     burdenComfortable: "Cómodo: muy por debajo del límite DTI del banco, tienes margen para reparaciones, ahorro y subidas de tipos.",
     burdenManageable: "Manejable: por debajo del tope del 36 %, pero con margen limitado para imprevistos.",
     burdenStretched: "Tenso: por encima del tope estándar del 36 %. Algunos bancos permiten hasta el 43 %, pero cada punto porcentual de subida de tipos aprieta el presupuesto.",

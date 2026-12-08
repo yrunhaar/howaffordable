@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
-import { englishOnlyMetadata } from "@/lib/page-meta";
 import MortgageTypesContent from "@/components/MortgageTypesContent";
-import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { MORTGAGE_TYPES } from "@/lib/i18n/content/mortgage-types";
+import { sectionMetadata } from "@/lib/page-meta";
+import { JsonLd } from "@family/ui/JsonLd";
+import { sectionBlocks } from "@/lib/jsonld-site";
 
-export const metadata: Metadata = englishOnlyMetadata("/mortgage-types", "Mortgage types by country", "How long do mortgages fix in your country? US 30-year vs UK 2-year vs AU variable. Rate-risk lock-in regime by country.");
+export const metadata: Metadata = sectionMetadata("en", "mortgage-types");
 
-export default function MortgageTypesPage() {
+export default function Page() {
   return (
     <>
-      <BreadcrumbJsonLd
-        crumbs={[
-          { name: "Home", path: "/" },
-          { name: "Mortgage types", path: "/mortgage-types" },
-        ]}
-      />
-      <MortgageTypesContent />
+      <JsonLd blocks={sectionBlocks("en", "mortgage-types", MORTGAGE_TYPES.en.h1)} />
+      <MortgageTypesContent locale="en" copy={MORTGAGE_TYPES.en} />
     </>
   );
 }

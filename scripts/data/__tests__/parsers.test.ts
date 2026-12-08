@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  parseAuRate, parseDkLevel, parseDkRate, parseEurostatNac, parseFiPerM2, parseFrPerM2, parseNoPerM2, parseNoRate, parsePtPerM2, parseSeRate,
+  parseAuRate, parseAuWpi, parseDkLevel, parseDkRate, parseEurostatNac, parseFiPerM2, parseFrPerM2, parseNoPerM2, parseNoRate, parsePtPerM2, parseSeRate,
 } from "../fetch/parsers";
 
 const enc = (s: string) => new TextEncoder().encode(s);
@@ -58,5 +58,17 @@ describe("parseEurostatNac", () => {
     const j = JSON.stringify({ value: { "0": 269953, "1": 326671, "2": 5 }, dimension: { time: { category: { index: { "2025": 0 } } }, geo: { category: { index: { DK: 0, SE: 1, XX: 2 } } } } });
     const rows = parseEurostatNac(enc(j), { DK: "DKK", SE: "SEK" });
     expect(rows.map((r) => [r.geo, r.value, r.unit])).toEqual([["DK", 269953, "DKK/year"], ["SE", 326671, "SEK/year"]]);
+  });
+});
+
+describe("parseAuWpi", () => {
+  const csv = (rows: readonly (readonly [string, number])[]) =>
+    new TextEncoder().encode(["DATAFLOW,TIME_PERIOD,OBS_VALUE", ...rows.map(([t, v]) => `ABS:WPI(1.2.0),${t},${v}`)].join("\n"));
+  it("averages complete years only", () => {
+    const rows = parseAuWpi(csv([["2023-Q1", 100], ["2023-Q2", 102], ["2023-Q3", 104], ["2023-Q4", 106], ["2024-Q1", 108]]));
+    expect(rows).toEqual([{ geo: "AU", year: 2023, metric: "wage_index", value: 103, unit: "index", tag: "2023" }]);
+  });
+  it("rejects unexpected columns", () => {
+    expect(() => parseAuWpi(new TextEncoder().encode("A,B\n1,2"))).toThrow();
   });
 });

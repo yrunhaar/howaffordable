@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { englishOnlyMetadata } from "@/lib/page-meta";
 import DecadesContent from "@/components/DecadesContent";
-import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { DECADES } from "@/lib/i18n/content/decades";
+import { sectionMetadata } from "@/lib/page-meta";
+import { JsonLd } from "@family/ui/JsonLd";
+import { sectionBlocks } from "@/lib/jsonld-site";
 
-export const metadata: Metadata = englishOnlyMetadata("/decades", "Housing affordability since 1990", "Price-to-income ratios per decade for 8 major rich-country housing markets, plus the OECD average.");
+export const metadata: Metadata = sectionMetadata("en", "decades");
 
-export default function DecadesPage() {
+export default function Page() {
   return (
     <>
-      <BreadcrumbJsonLd crumbs={[{ name: "Home", path: "/" }, { name: "Decades", path: "/decades" }]} />
-      <DecadesContent />
+      <JsonLd blocks={sectionBlocks("en", "decades", DECADES.en.h1)} />
+      <DecadesContent locale="en" copy={DECADES.en} />
     </>
   );
 }

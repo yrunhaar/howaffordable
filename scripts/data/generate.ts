@@ -36,7 +36,14 @@ for (const iso2 of TARGET_ISO2) {
   const perM2 = m.priceUnit === "per_m2";
   const area = perM2 ? REFERENCE_FLOOR_AREA_M2 : null;
   const roll = perM2 ? { ...rolledSrc, value: rolledSrc.value * REFERENCE_FLOOR_AREA_M2 } : rolledSrc;
-  const income = Math.round(m.incomeIsHousehold ? inc.value : inc.value * HOUSEHOLD_EQUIVALENCE);
+  // Optional uprating of an older official income level with an official wage index (disclosed in the model).
+  const wage = m.incomeUprateDataset ? load(m.incomeUprateDataset).filter((r) => r.geo === iso2 && r.metric === "wage_index") : [];
+  const wageAt = (y: number) => wage.find((r) => r.year === y)?.value;
+  const latestWage = wage.reduce<Row | undefined>((a, r) => (!a || r.year > a.year ? r : a), undefined);
+  const upratable = latestWage && latestWage.year > inc.year && wageAt(inc.year) !== undefined;
+  const incomeYear = upratable ? latestWage.year : inc.year;
+  const baseIncome = upratable ? inc.value * (latestWage.value / wageAt(inc.year)!) : inc.value;
+  const income = Math.round(m.incomeIsHousehold ? baseIncome : baseIncome * HOUSEHOLD_EQUIVALENCE);
   const ratio = roll.value / income;
   // m2 one year of median household income buys: exact where the source is per m2, else via the reference area.
   const pricePerM2 = perM2 ? rolledSrc.value : roll.value / REFERENCE_FLOOR_AREA_M2;
@@ -49,7 +56,7 @@ for (const iso2 of TARGET_ISO2) {
     m2PerYearIncome: Math.round((income / pricePerM2) * 10) / 10,
     m2Basis: perM2 ? "sourced price per m2" : `dwelling price / ${REFERENCE_FLOOR_AREA_M2} m2 reference area`,
     price: { anchor: perM2 ? lvl.value * REFERENCE_FLOOR_AREA_M2 : lvl.value, anchorPeriod: lvl.tag, value: roll.value, rolled: roll.rolled, factor: roll.factor, fromQuarter: roll.fromQuarter, toQuarter: roll.toQuarter, dataset: m.levelDataset },
-    income: { value: income, year: inc.year, equivalised: !m.incomeIsHousehold, source: inc.value, dataset: m.incomeDataset },
+    income: { value: income, year: incomeYear, equivalised: !m.incomeIsHousehold, source: inc.value, dataset: m.incomeDataset, ...(upratable ? { uprated: { from: inc.year, to: incomeYear, dataset: m.incomeUprateDataset } } : {}) },
     rate: { pct: rate.value, period: rate.tag, dataset: m.rateDataset },
     history: priceToIncomeHistory(ratio, ydhAnnual(iso2)),
   };

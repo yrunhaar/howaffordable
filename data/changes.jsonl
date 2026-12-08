@@ -25,3 +25,4 @@
 {"date":"2026-12-08","dataset":"rate-dk","source_id":"rate-dk","vintage_from":null,"vintage_to":"2026-10","kind":"added","changes":0,"rows":1}
 {"date":"2026-12-08","dataset":"inc-eurostat-nac","source_id":"inc-eurostat-nac","vintage_from":null,"vintage_to":"2025","kind":"added","changes":0,"rows":3}
 {"date":"2026-12-08","dataset":"idx-oecd-hpi","source_id":"idx-oecd-hpi","vintage_from":"y2026","vintage_to":"y2026","kind":"revised","changes":0,"rows":2103}
+{"date":"2026-12-08","dataset":"inc-au-wpi","source_id":"inc-au-wpi","vintage_from":null,"vintage_to":"2015","kind":"added","changes":0,"rows":11}

@@ -115,3 +115,24 @@ export function parseEurostatNac(raw: Uint8Array, currencies: Readonly<Record<st
   }
   return rows;
 }
+
+/**
+ * ABS Wage Price Index (total hourly rates of pay excluding bonuses, all sectors and industries,
+ * original series, quarterly SDMX CSV) -> annual mean index per calendar year. Only years with all four quarters.
+ */
+export function parseAuWpi(raw: Uint8Array): Row[] {
+  const lines = text(raw).split(/\r?\n/).map((l) => l.split(","));
+  const head = lines[0] ?? [];
+  const t = head.indexOf("TIME_PERIOD");
+  const v = head.indexOf("OBS_VALUE");
+  if (t < 0 || v < 0) throw new Error("ABS WPI: unexpected columns");
+  const byYear = new Map<number, number[]>();
+  for (const c of lines.slice(1)) {
+    const m = /^(\d{4})-Q[1-4]$/.exec(c[t] ?? "");
+    const value = num(c[v]);
+    if (m && Number.isFinite(value)) byYear.set(Number(m[1]), [...(byYear.get(Number(m[1])) ?? []), value]);
+  }
+  return [...byYear].filter(([, q]) => q.length === 4).sort(([a], [b]) => a - b).map(([year, q]) => ({
+    geo: "AU", year, metric: "wage_index", value: Math.round((q.reduce((s, x) => s + x, 0) / 4) * 100) / 100, unit: "index", tag: String(year),
+  }));
+}

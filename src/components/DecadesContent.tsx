@@ -5,11 +5,15 @@ import {
   OECD_AVERAGE,
 } from "@/data/historical-affordability";
 import { COUNTRIES, COUNTRY_CODES, type CountryCode } from "@/data/housing-data";
+import { getCountryByIso2 } from "@family/i18n/countries";
+import { LOCALES, type LocaleCode } from "@family/i18n/locales";
+import type { DecadesCopy } from "@/lib/i18n/content/decades";
 
 const COUNTRIES_TO_SHOW: CountryCode[] = [...COUNTRY_CODES];
 const DECADES = [1990, 2000, 2010, 2020, 2024] as const;
 
-export default function DecadesContent() {
+export default function DecadesContent({ locale, copy }: { readonly locale: LocaleCode; readonly copy: DecadesCopy }) {
+  const fmt = (n: number) => `${n.toLocaleString(LOCALES[locale].bcp47, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}×`;
   const rows = COUNTRIES_TO_SHOW.map((code) => {
     const country = COUNTRIES[code];
     const series = HISTORICAL_PRICE_TO_INCOME[code] ?? [];
@@ -34,29 +38,24 @@ export default function DecadesContent() {
     <main className="bg-bg-primary text-text-primary min-h-screen pt-20 pb-16 px-4">
       <article className="max-w-3xl mx-auto">
         <h1 className="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl font-bold mb-4">
-          Housing affordability: 1990 to today
+          {copy.h1}
         </h1>
         <p className="text-text-secondary text-lg leading-relaxed mb-10">
-          For most of the rich world, the same income today buys a fraction of
-          the home it did 35 years ago. Here&apos;s what changed, country by
-          country.
+          {copy.intro}
         </p>
 
         <section className="mb-10">
           <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
-            Price-to-income, by decade
+            {copy.tableHeading}
           </h2>
           <p className="text-text-secondary leading-relaxed mb-4">
-            Country median home price divided by country median household
-            income. Higher = harder to afford. The OECD long-term average from
-            1990 to 2010 was around 4.3×; today most rich countries are well
-            above 6×, with some past 9×.
+            {copy.tableText}
           </p>
           <div className="overflow-x-auto rounded-2xl border border-border-subtle bg-bg-card shadow-card">
             <table className="w-full text-sm">
               <thead>
                 <tr className="text-text-muted text-xs uppercase tracking-wider text-left border-b border-border-subtle">
-                  <th className="py-3 px-4">Country</th>
+                  <th className="py-3 px-4">{copy.colCountry}</th>
                   {DECADES.map((d) => (
                     <th key={d} className="py-3 px-4 text-right">
                       {d}
@@ -72,28 +71,28 @@ export default function DecadesContent() {
                   >
                     <td className="py-3 px-4">
                       <span className="mr-2">{country.flag}</span>
-                      <span className="text-text-primary">{country.name}</span>
+                      <span className="text-text-primary">{getCountryByIso2(country.code)?.forms[locale].name ?? country.name}</span>
                     </td>
                     {cells.map((cell, i) => (
                       <td
                         key={i}
                         className="py-3 px-4 text-right tabular-nums font-semibold"
                       >
-                        {cell ? `${cell.ratio.toFixed(1)}×` : "—"}
+                        {cell ? fmt(cell.ratio) : "—"}
                       </td>
                     ))}
                   </tr>
                 ))}
                 <tr className="border-t-2 border-border-subtle bg-bg-card-hover/40">
                   <td className="py-3 px-4 font-semibold text-text-muted">
-                    OECD average
+                    {copy.oecdAverage}
                   </td>
                   {oecdCells.map((cell, i) => (
                     <td
                       key={i}
                       className="py-3 px-4 text-right tabular-nums text-text-muted"
                     >
-                      {cell ? `${cell.ratio.toFixed(1)}×` : "—"}
+                      {cell ? fmt(cell.ratio) : "—"}
                     </td>
                   ))}
                 </tr>
@@ -103,74 +102,32 @@ export default function DecadesContent() {
         </section>
 
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
-            What happened
-          </h2>
-          <p className="text-text-secondary leading-relaxed mb-3">
-            The housing market in most rich countries has detached from local
-            wages. Three big drivers:
-          </p>
+          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">{copy.whatHeading}</h2>
+          <p className="text-text-secondary leading-relaxed mb-3">{copy.whatIntro}</p>
           <ol className="list-decimal list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
-            <li>
-              <strong className="text-text-primary">Restrictive zoning</strong>{" "}
-              kept supply growth below household formation since the 1990s in
-              most rich-country cities. New homes per capita have collapsed.
-            </li>
-            <li>
-              <strong className="text-text-primary">Falling interest rates</strong>{" "}
-              from 1990 through 2021 made existing homes more valuable as a
-              financial asset. Same monthly payment, much higher principal.
-            </li>
-            <li>
-              <strong className="text-text-primary">Global capital flows</strong>{" "}
-              found supply-constrained cities. London, Sydney, Vancouver,
-              Amsterdam, Auckland all trade at premiums driven partly by
-              non-resident demand.
-            </li>
+            {copy.drivers.map(([h, t]) => (
+              <li key={h}>
+                <strong className="text-text-primary">{h}</strong> {t}
+              </li>
+            ))}
           </ol>
         </section>
 
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
-            Where it eased
-          </h2>
-          <p className="text-text-secondary leading-relaxed">
-            The US was the global outlier — a price drop after the 2008 crash
-            actually reset US affordability roughly to its 1990 level by 2012,
-            before climbing again. Japan&apos;s 1990 bubble peak (11.6×) was so
-            extreme that even today&apos;s 7.8× is below it. Most other rich
-            countries set new affordability lows in 2020–24.
-          </p>
+          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">{copy.easedHeading}</h2>
+          <p className="text-text-secondary leading-relaxed">{copy.eased}</p>
         </section>
 
         <section className="mb-10">
-          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
-            How to read this if you&apos;re trying to buy
-          </h2>
+          <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">{copy.readHeading}</h2>
           <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
-            <li>
-              If your country&apos;s ratio is above 6×, the median home is
-              effectively a stretch for the median household. Not your fault.
-            </li>
-            <li>
-              Family help, partner&apos;s income, and longer mortgage terms are
-              now structural, not edge cases.
-            </li>
-            <li>
-              The math today expects two earners. The 1990s math expected one.
-              That difference is most of the apparent affordability collapse.
-            </li>
-            <li>
-              Renting is not failure. In several markets — Germany, the
-              Netherlands, Switzerland, Japan — long-term renting is normal and
-              the price-to-rent ratio makes buying questionable.
-            </li>
+            {copy.readItems.map((t) => <li key={t}>{t}</li>)}
           </ul>
         </section>
 
         <section>
           <h2 className="font-[family-name:var(--font-heading)] text-2xl font-bold mb-4">
-            Sources
+            {copy.sourcesHeading}
           </h2>
           <ul className="list-disc list-inside text-text-secondary leading-relaxed space-y-2 ml-2">
             <li>
@@ -180,7 +137,7 @@ export default function DecadesContent() {
                 rel="noopener noreferrer"
                 className="text-accent-periwinkle hover:underline"
               >
-                OECD Affordable Housing Database
+                {copy.oecdSource}
               </a>
             </li>
             <li>
@@ -190,7 +147,7 @@ export default function DecadesContent() {
                 rel="noopener noreferrer"
                 className="text-accent-periwinkle hover:underline"
               >
-                BIS Selected Property Price Series
+                {copy.bisSource}
               </a>
             </li>
           </ul>

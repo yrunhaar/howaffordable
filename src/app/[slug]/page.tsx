@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getCountryBySlug } from "@family/i18n/countries";
 import { countryMetadata, homeMetadata } from "@/lib/page-meta";
-import { resolveCountryCode, SITE_URL } from "@/lib/seo";
+import { resolveCountryCode } from "@/lib/seo";
+import { JsonLd } from "@family/ui/JsonLd";
+import { countryBlocks, homeBlocks } from "@/lib/jsonld-site";
+import CountryCrossLinks from "@/components/CountryCrossLinks";
 import { router } from "@/site.config";
 import { COUNTRIES } from "@/data/housing-data";
 import HomeClient from "@/components/HomeClient";
@@ -37,25 +40,24 @@ export default async function SlugPage({ params }: SlugPageProps) {
   const route = router.resolve([slug]);
   if (!route) notFound();
 
-  if (route.kind === "home") return <HomeClient initialCountry="US" />;
+  if (route.kind === "home") {
+    return (
+      <>
+        <JsonLd blocks={homeBlocks(route.locale)} />
+        <HomeClient initialCountry="US" />
+      </>
+    );
+  }
 
   const code = route.countrySlug ? resolveCountryCode(route.countrySlug) : null;
   const country = route.countrySlug ? getCountryBySlug(route.countrySlug) : undefined;
   if (!code || !country) notFound();
 
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: country.forms.en.name, item: `${SITE_URL}/${slug}` },
-    ],
-  };
-
   return (
     <>
       <CountryHome country={COUNTRIES[code]} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <CountryCrossLinks slug={country.slug} locale={route.locale} />
+      <JsonLd blocks={countryBlocks(route.locale, country, code)} />
     </>
   );
 }

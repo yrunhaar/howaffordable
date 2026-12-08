@@ -1,7 +1,7 @@
 import { defineFetcher, type Fetcher, type FetchContext, type Row } from "@family/data";
 import { getRetry } from "./helpers";
 import {
-  parseAuRate, parseDkLevel, parseDkRate, parseEurostatNac, parseFiPerM2, parseFrPerM2, parseNoPerM2, parseNoRate, parsePtPerM2, parseSeRate,
+  parseAuRate, parseAuWpi, parseDkLevel, parseDkRate, parseEurostatNac, parseFiPerM2, parseFrPerM2, parseNoPerM2, parseNoRate, parsePtPerM2, parseSeRate,
 } from "./parsers";
 
 const json = { "Content-Type": "application/json" };
@@ -61,4 +61,8 @@ export const incEurostatNac = simple("inc-eurostat-nac", "https://ec.europa.eu/e
   "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di03?format=JSON&lastTimePeriod=1&age=TOTAL&sex=T&unit=NAC&statinfo=MED_EI&geo=SE&geo=NO&geo=DK",
   (r) => parseEurostatNac(r, NAC));
 
-export const PASS2_FETCHERS: readonly Fetcher[] = [lvlFi, lvlPt, lvlNo, lvlFr, lvlDk, rateSe, rateNo, rateAu, rateDk, incEurostatNac];
+export const incAuWpi = simple("inc-au-wpi", "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/wage-price-index-australia", "CC BY 4.0 (Australian Bureau of Statistics)",
+  "https://data.api.abs.gov.au/rest/data/WPI/1.THRPEB.7.TOT.20.AUS.Q?startPeriod=2015-Q1&format=csv",
+  (r) => parseAuWpi(r), { headers: { Accept: "application/vnd.sdmx.data+csv" } });
+
+export const PASS2_FETCHERS: readonly Fetcher[] = [incAuWpi, lvlFi, lvlPt, lvlNo, lvlFr, lvlDk, rateSe, rateNo, rateAu, rateDk, incEurostatNac];

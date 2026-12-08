@@ -1,0 +1,222 @@
+/** Localized copy for /mortgage-types. Regime order is fixed by REGIMES; each locale lists [fix, lock-in, note] in that order. */
+import type { LocaleCode } from "@family/i18n/locales";
+
+/** Country names come from the family country table; the group row has its own label per locale. */
+export const REGIMES = [
+  { flag: "🇺🇸", iso2: ["US"] }, { flag: "🇩🇰", iso2: ["DK"] }, { flag: "🇫🇷", iso2: ["FR"] }, { flag: "🇬🇧", iso2: ["GB"] },
+  { flag: "🇳🇱", iso2: ["NL"] }, { flag: "🇩🇪", iso2: ["DE"] }, { flag: "🇪🇺", iso2: ["ES", "IT", "PT"] }, { flag: "🇦🇺", iso2: ["AU"] },
+  { flag: "🇨🇦", iso2: ["CA"] }, { flag: "🇯🇵", iso2: ["JP"] },
+] as const;
+
+type Row = readonly [fix: string, lock: string, note: string];
+
+export interface MortgageTypesCopy {
+  readonly title: string; readonly description: string; readonly h1: string; readonly intro: string;
+  readonly tableHeading: string; readonly colCountry: string; readonly colFix: string; readonly colLock: string;
+  readonly southLabel: string; readonly rows: readonly Row[];
+  readonly meansHeading: string; readonly means: readonly (readonly [string, string])[]; readonly calcNote: string;
+  readonly sourcesHeading: string; readonly imf: string; readonly imfNote: string; readonly bis: string; readonly central: string;
+}
+
+export const MORTGAGE_TYPES: Readonly<Record<LocaleCode, MortgageTypesCopy>> = {
+  en: {
+    title: "Mortgage types by country", description: "How long mortgages fix in each major housing market, and how much rate risk that leaves with the borrower.",
+    h1: "Mortgage types around the world", intro: "The same monthly payment can hide very different rate risk. A 30-year fixed in the US protects you from rate hikes for life. A UK 2-year fixed exposes you every two years. Here is the regime in each major market.",
+    tableHeading: "Mortgage regime by country", colCountry: "Country", colFix: "Typical fix", colLock: "Rate-risk lock-in", southLabel: "Spain / Italy / Portugal",
+    rows: [
+      ["30 yr fixed", "Strong (no break fee)", "30-year fixed is the standard. Borrowers locked in pre-2022 at 3% have a structural advantage."],
+      ["30 yr fixed (covered bond)", "Symmetric (refinance both ways)", "Unique market: borrowers can refinance both up and down with the bond market."],
+      ["20-25 yr fixed", "Strong", "Conservative lending culture; debt-to-income capped at 35%."],
+      ["2-5 yr fixed", "Weak (resets every 2-5 yr)", "Borrowers face full rate risk every 2-5 years. The 2022-23 rate shock hit UK households fast."],
+      ["10-30 yr fixed", "Strong", "Mortgage interest deductibility (being phased down) historically distorted demand."],
+      ["10-15 yr fixed", "Strong, then resets", "Bausparvertrag savings-then-loan products are a parallel system."],
+      ["Variable (Euribor-linked)", "Weak", "Variable-rate borrowers carry the rate risk directly."],
+      ["1-3 yr fixed; mostly variable", "Weak", "Most household debt is variable-rate. The cash rate transmits to mortgage rates within months."],
+      ["5 yr fixed (renewable)", "Medium", "Borrowers re-qualify at renewal; rate shocks transmit on a roughly 5-year lag."],
+      ["Mostly variable", "Weak", "BoJ rate normalization in 2024-25 means variable holders face new rate risk."],
+    ],
+    meansHeading: "What the regime means for affordability",
+    means: [
+      ["Long-fixed markets", "(US, France, NL, Denmark): rate shocks transmit slowly. Affordability snapshots taken at one rate can persist for decades."],
+      ["Short-fixed markets", "(UK, Canada): borrowers re-qualify every few years. Today's affordability says little about what you will qualify for at renewal."],
+      ["Variable-dominant markets", "(AU, JP, southern EU): rate hikes hit monthly bills directly. Buyers face higher real risk than the snapshot suggests."],
+    ],
+    calcNote: "The howaffordable.org calculator uses a 30-year amortization at the country's current average rate. That is a reasonable headline but does not capture renewal or reset risk in short-fix markets.",
+    sourcesHeading: "Sources", imf: "IMF Global Financial Stability Report (April 2024)", imfNote: "chapter on housing markets across regimes.", bis: "BIS Working Paper No 864: house price expectations", central: "National central bank publications used for typical fixed durations.",
+  },
+  es: {
+    title: "Tipos de hipoteca por país", description: "Cuánto tiempo se fijan las hipotecas en cada gran mercado y cuánto riesgo de tipos queda en manos del prestatario.",
+    h1: "Tipos de hipoteca en el mundo", intro: "La misma cuota mensual puede esconder riesgos de tipos muy distintos. Una hipoteca fija a 30 años en EE. UU. te protege de las subidas de por vida. Una fija a 2 años en Reino Unido te expone cada dos años. Este es el régimen de cada gran mercado.",
+    tableHeading: "Régimen hipotecario por país", colCountry: "País", colFix: "Fijación habitual", colLock: "Protección frente al riesgo de tipos", southLabel: "España / Italia / Portugal",
+    rows: [
+      ["Fija a 30 años", "Fuerte (sin comisión de cancelación)", "La fija a 30 años es el estándar. Quien fijó antes de 2022 al 3 % tiene una ventaja estructural."],
+      ["Fija a 30 años (bono garantizado)", "Simétrica (se refinancia en ambos sentidos)", "Mercado único: los prestatarios pueden refinanciar al alza y a la baja con el mercado de bonos."],
+      ["Fija a 20-25 años", "Fuerte", "Cultura de crédito conservadora; la deuda sobre ingresos está limitada al 35 %."],
+      ["Fija a 2-5 años", "Débil (se revisa cada 2-5 años)", "Los prestatarios afrontan todo el riesgo de tipos cada 2-5 años. El golpe de tipos de 2022-23 afectó rápido a los hogares británicos."],
+      ["Fija a 10-30 años", "Fuerte", "La deducibilidad de los intereses hipotecarios (en retirada) distorsionó históricamente la demanda."],
+      ["Fija a 10-15 años", "Fuerte, luego se revisa", "Los productos Bausparvertrag (ahorro y luego préstamo) son un sistema paralelo."],
+      ["Variable (ligada al Euríbor)", "Débil", "Los prestatarios a tipo variable asumen directamente el riesgo de tipos."],
+      ["Fija a 1-3 años; mayoría variable", "Débil", "La mayor parte de la deuda de los hogares es a tipo variable. El tipo oficial se traslada a las hipotecas en pocos meses."],
+      ["Fija a 5 años (renovable)", "Media", "Los prestatarios se recalifican al renovar; los golpes de tipos se transmiten con un retraso de unos 5 años."],
+      ["Mayoritariamente variable", "Débil", "La normalización de tipos del Banco de Japón en 2024-25 supone un nuevo riesgo para quien tiene tipo variable."],
+    ],
+    meansHeading: "Qué significa el régimen para la asequibilidad",
+    means: [
+      ["Mercados de fijación larga", "(EE. UU., Francia, Países Bajos, Dinamarca): los golpes de tipos se transmiten despacio. Una foto de asequibilidad a un tipo dado puede durar décadas."],
+      ["Mercados de fijación corta", "(Reino Unido, Canadá): los prestatarios se recalifican cada pocos años. La asequibilidad de hoy dice poco de lo que te concederán en la renovación."],
+      ["Mercados mayoritariamente variables", "(Australia, Japón, sur de la UE): las subidas de tipos llegan directamente al recibo mensual. Los compradores afrontan un riesgo real mayor que el que sugiere la foto."],
+    ],
+    calcNote: "La calculadora de howaffordable.org usa una amortización a 30 años al tipo medio actual del país. Es un titular razonable, pero no recoge el riesgo de renovación o revisión en los mercados de fijación corta.",
+    sourcesHeading: "Fuentes", imf: "Informe sobre la estabilidad financiera mundial del FMI (abril de 2024)", imfNote: "capítulo sobre los mercados de vivienda según el régimen.", bis: "Documento de trabajo del BPI n.º 864: expectativas de precios de la vivienda", central: "Publicaciones de los bancos centrales nacionales usadas para las duraciones fijas habituales.",
+  },
+  de: {
+    title: "Hypothekentypen nach Land", description: "Wie lange Hypotheken in den großen Wohnungsmärkten festgeschrieben sind und wie viel Zinsrisiko beim Kreditnehmer bleibt.",
+    h1: "Hypothekentypen weltweit", intro: "Dieselbe Monatsrate kann sehr unterschiedliche Zinsrisiken verbergen. Ein 30-jähriges Festdarlehen in den USA schützt ein Leben lang vor Zinserhöhungen. Eine britische 2-Jahres-Festschreibung setzt Sie alle zwei Jahre aus. So sieht das Regime in jedem großen Markt aus.",
+    tableHeading: "Hypothekenregime nach Land", colCountry: "Land", colFix: "Übliche Zinsbindung", colLock: "Schutz vor Zinsrisiko", southLabel: "Spanien / Italien / Portugal",
+    rows: [
+      ["30 Jahre fest", "Stark (keine Vorfälligkeitsentschädigung)", "Das 30-jährige Festdarlehen ist der Standard. Wer vor 2022 zu 3 % festgeschrieben hat, hat einen strukturellen Vorteil."],
+      ["30 Jahre fest (Pfandbrief)", "Symmetrisch (Umschuldung in beide Richtungen)", "Einzigartiger Markt: Kreditnehmer können mit dem Anleihemarkt nach oben und unten umschulden."],
+      ["20-25 Jahre fest", "Stark", "Konservative Kreditkultur; die Schuldenquote ist auf 35 % begrenzt."],
+      ["2-5 Jahre fest", "Schwach (Anpassung alle 2-5 Jahre)", "Kreditnehmer tragen alle 2-5 Jahre das volle Zinsrisiko. Der Zinsschock 2022-23 traf britische Haushalte schnell."],
+      ["10-30 Jahre fest", "Stark", "Der Abzug von Hypothekenzinsen (wird abgebaut) hat die Nachfrage historisch verzerrt."],
+      ["10-15 Jahre fest", "Stark, dann Anpassung", "Bausparverträge (erst sparen, dann Darlehen) sind ein paralleles System."],
+      ["Variabel (Euribor-gebunden)", "Schwach", "Kreditnehmer mit variablem Zins tragen das Zinsrisiko direkt."],
+      ["1-3 Jahre fest; meist variabel", "Schwach", "Der Großteil der Haushaltsschulden ist variabel verzinst. Der Leitzins wirkt binnen Monaten auf die Hypothekenzinsen."],
+      ["5 Jahre fest (verlängerbar)", "Mittel", "Kreditnehmer werden bei der Verlängerung neu geprüft; Zinsschocks wirken mit etwa 5 Jahren Verzögerung."],
+      ["Überwiegend variabel", "Schwach", "Durch die Zinsnormalisierung der BoJ 2024-25 tragen Variabel-Kreditnehmer neues Zinsrisiko."],
+    ],
+    meansHeading: "Was das Regime für die Erschwinglichkeit bedeutet",
+    means: [
+      ["Märkte mit langer Zinsbindung", "(USA, Frankreich, Niederlande, Dänemark): Zinsschocks wirken langsam. Eine Erschwinglichkeits-Momentaufnahme bei einem Zins kann Jahrzehnte gelten."],
+      ["Märkte mit kurzer Zinsbindung", "(Großbritannien, Kanada): Kreditnehmer werden alle paar Jahre neu geprüft. Die heutige Erschwinglichkeit sagt wenig darüber, was Sie bei der Verlängerung bekommen."],
+      ["Überwiegend variable Märkte", "(Australien, Japan, Südeuropa): Zinserhöhungen treffen die Monatsrate direkt. Käufer tragen ein höheres reales Risiko, als die Momentaufnahme nahelegt."],
+    ],
+    calcNote: "Der Rechner von howaffordable.org verwendet eine 30-jährige Tilgung zum aktuellen Durchschnittszins des Landes. Das ist eine vernünftige Kennzahl, erfasst aber nicht das Verlängerungs- oder Anpassungsrisiko in Märkten mit kurzer Bindung.",
+    sourcesHeading: "Quellen", imf: "IWF Global Financial Stability Report (April 2024)", imfNote: "Kapitel zu Wohnungsmärkten nach Regime.", bis: "BIZ Working Paper Nr. 864: Erwartungen an Hauspreise", central: "Veröffentlichungen der nationalen Zentralbanken zu den üblichen Zinsbindungen.",
+  },
+  fr: {
+    title: "Types de prêts immobiliers par pays", description: "Durée de fixation des prêts dans chaque grand marché et part du risque de taux supportée par l'emprunteur.",
+    h1: "Les types de prêts immobiliers dans le monde", intro: "La même mensualité peut cacher des risques de taux très différents. Un prêt à taux fixe sur 30 ans aux États-Unis vous protège à vie des hausses. Un taux fixe britannique sur 2 ans vous expose tous les deux ans. Voici le régime de chaque grand marché.",
+    tableHeading: "Régime de prêt par pays", colCountry: "Pays", colFix: "Fixation habituelle", colLock: "Protection contre le risque de taux", southLabel: "Espagne / Italie / Portugal",
+    rows: [
+      ["Fixe sur 30 ans", "Forte (sans frais de rupture)", "Le taux fixe sur 30 ans est la norme. Ceux qui ont fixé avant 2022 à 3 % ont un avantage structurel."],
+      ["Fixe sur 30 ans (obligations sécurisées)", "Symétrique (refinancement dans les deux sens)", "Marché unique : l'emprunteur peut refinancer à la hausse comme à la baisse avec le marché obligataire."],
+      ["Fixe sur 20-25 ans", "Forte", "Culture du crédit prudente ; endettement plafonné à 35 %."],
+      ["Fixe sur 2-5 ans", "Faible (révision tous les 2-5 ans)", "Les emprunteurs supportent tout le risque de taux tous les 2-5 ans. Le choc de taux de 2022-23 a vite touché les ménages britanniques."],
+      ["Fixe sur 10-30 ans", "Forte", "La déductibilité des intérêts (en cours de réduction) a historiquement faussé la demande."],
+      ["Fixe sur 10-15 ans", "Forte, puis révision", "Les produits Bausparvertrag (épargne puis prêt) forment un système parallèle."],
+      ["Variable (indexé sur l'Euribor)", "Faible", "Les emprunteurs à taux variable portent directement le risque de taux."],
+      ["Fixe sur 1-3 ans ; surtout variable", "Faible", "L'essentiel de la dette des ménages est à taux variable. Le taux directeur se répercute sur les prêts en quelques mois."],
+      ["Fixe sur 5 ans (renouvelable)", "Moyenne", "Les emprunteurs sont réévalués au renouvellement ; les chocs de taux se transmettent avec un décalage d'environ 5 ans."],
+      ["Surtout variable", "Faible", "La normalisation des taux de la BoJ en 2024-25 expose les emprunteurs à taux variable à un nouveau risque."],
+    ],
+    meansHeading: "Ce que le régime signifie pour l'accessibilité",
+    means: [
+      ["Marchés à taux fixe long", "(États-Unis, France, Pays-Bas, Danemark) : les chocs de taux se transmettent lentement. Un cliché d'accessibilité à un taux donné peut durer des décennies."],
+      ["Marchés à taux fixe court", "(Royaume-Uni, Canada) : les emprunteurs sont réévalués tous les quelques années. L'accessibilité d'aujourd'hui dit peu de ce que vous obtiendrez au renouvellement."],
+      ["Marchés à dominante variable", "(Australie, Japon, sud de l'UE) : les hausses de taux frappent directement la mensualité. Les acheteurs courent un risque réel plus élevé que ne le suggère le cliché."],
+    ],
+    calcNote: "Le calculateur de howaffordable.org utilise un amortissement sur 30 ans au taux moyen actuel du pays. C'est un repère raisonnable, mais il ne capte pas le risque de renouvellement ou de révision sur les marchés à taux fixe court.",
+    sourcesHeading: "Sources", imf: "Rapport du FMI sur la stabilité financière mondiale (avril 2024)", imfNote: "chapitre sur les marchés du logement selon les régimes.", bis: "Document de travail de la BRI n° 864 : anticipations de prix immobiliers", central: "Publications des banques centrales nationales utilisées pour les durées de fixation habituelles.",
+  },
+  "zh-cn": {
+    title: "各国按揭类型", description: "主要住房市场的按揭固定期限，以及借款人承担的利率风险。",
+    h1: "世界各地的按揭类型", intro: "同样的月供背后，利率风险可能大不相同。美国的30年期固定利率按揭可让你一生免受加息影响，英国的2年期固定利率则每两年就要面对一次。以下是各主要市场的情况。",
+    tableHeading: "各国按揭制度", colCountry: "国家", colFix: "常见固定期", colLock: "利率风险锁定程度", southLabel: "西班牙 / 意大利 / 葡萄牙",
+    rows: [
+      ["30年固定", "强（无违约金）", "30年固定利率是标准产品。2022年前以3%锁定利率的借款人具有结构性优势。"],
+      ["30年固定（担保债券）", "对称（可双向再融资）", "独特的市场：借款人可借助债券市场向上或向下再融资。"],
+      ["20至25年固定", "强", "放贷文化保守，债务收入比上限为35%。"],
+      ["2至5年固定", "弱（每2至5年重置）", "借款人每2至5年就要承担全部利率风险。2022至2023年的利率冲击很快波及英国家庭。"],
+      ["10至30年固定", "强", "按揭利息抵扣（正在逐步取消）历来扭曲需求。"],
+      ["10至15年固定", "强，之后重置", "Bausparvertrag（先储蓄后贷款）产品是一套平行体系。"],
+      ["浮动（与欧元同业拆借利率挂钩）", "弱", "浮动利率借款人直接承担利率风险。"],
+      ["1至3年固定；以浮动为主", "弱", "家庭债务大多为浮动利率，政策利率在数月内传导到按揭利率。"],
+      ["5年固定（可续期）", "中", "借款人在续期时需重新审核；利率冲击约有5年的时滞。"],
+      ["以浮动为主", "弱", "日本央行在2024至2025年的利率正常化，意味着浮动利率借款人面临新的利率风险。"],
+    ],
+    meansHeading: "按揭制度对可负担性意味着什么",
+    means: [
+      ["长期固定利率市场", "（美国、法国、荷兰、丹麦）：利率冲击传导缓慢，按某一利率得出的可负担性快照可能持续数十年。"],
+      ["短期固定利率市场", "（英国、加拿大）：借款人每隔几年重新审核。今天的可负担性几乎不能说明你续期时能获批多少。"],
+      ["以浮动利率为主的市场", "（澳大利亚、日本、南欧）：加息直接推高月供，买家面临的实际风险高于快照所示。"],
+    ],
+    calcNote: "howaffordable.org的计算器按该国当前平均利率、30年期摊还计算。这是合理的概览，但无法反映短期固定利率市场的续期或重置风险。",
+    sourcesHeading: "来源", imf: "国际货币基金组织《全球金融稳定报告》（2024年4月）", imfNote: "关于不同制度下住房市场的章节。", bis: "国际清算银行工作论文第864号：房价预期", central: "各国央行发布的资料，用于确认常见固定期限。",
+  },
+  ja: {
+    title: "国別の住宅ローンの種類", description: "主要な住宅市場でローン金利が固定される期間と、借り手に残る金利リスク。",
+    h1: "世界の住宅ローンの種類", intro: "同じ月々の返済額でも、金利リスクは大きく異なります。米国の30年固定なら生涯、金利上昇から守られます。英国の2年固定は2年ごとにリスクにさらされます。主要市場ごとの仕組みを見ます。",
+    tableHeading: "国別の住宅ローン制度", colCountry: "国", colFix: "一般的な固定期間", colLock: "金利リスクの固定度", southLabel: "スペイン / イタリア / ポルトガル",
+    rows: [
+      ["30年固定", "強い（違約金なし）", "30年固定が標準です。2022年前に3%で固定した借り手は構造的に有利です。"],
+      ["30年固定（カバードボンド）", "対称（双方向に借り換え可能）", "独特の市場で、借り手は債券市場を使って金利の上げ下げどちらにも借り換えできます。"],
+      ["20〜25年固定", "強い", "融資姿勢は保守的で、返済負担率は35%が上限です。"],
+      ["2〜5年固定", "弱い（2〜5年ごとに再設定）", "借り手は2〜5年ごとに金利リスクを全面的に負います。2022〜23年の利上げは英国の家計を速やかに直撃しました。"],
+      ["10〜30年固定", "強い", "住宅ローン利息の控除（縮小中）が、歴史的に需要をゆがめてきました。"],
+      ["10〜15年固定", "強い、その後再設定", "Bausparvertrag（積立後に融資）という並行する仕組みがあります。"],
+      ["変動（ユーリボー連動）", "弱い", "変動金利の借り手は金利リスクを直接負います。"],
+      ["1〜3年固定、大半は変動", "弱い", "家計債務の大半は変動金利で、政策金利は数か月でローン金利に波及します。"],
+      ["5年固定（更新可）", "中程度", "借り手は更新時に再審査され、金利ショックは約5年遅れで波及します。"],
+      ["大半が変動", "弱い", "日銀の2024〜25年の金利正常化で、変動金利の借り手は新たな金利リスクに直面します。"],
+    ],
+    meansHeading: "制度が取得しやすさに意味すること",
+    means: [
+      ["長期固定の市場", "（米国、フランス、オランダ、デンマーク）：金利ショックはゆっくり波及します。ある金利での取得しやすさは、数十年続くことがあります。"],
+      ["短期固定の市場", "（英国、カナダ）：借り手は数年ごとに再審査されます。今日の取得しやすさは、更新時に借りられる額をほとんど示しません。"],
+      ["変動中心の市場", "（豪州、日本、南欧）：利上げは月々の支払いに直接響きます。買い手は、スナップショットが示すより大きな実質リスクを負います。"],
+    ],
+    calcNote: "howaffordable.orgの計算機は、各国の現在の平均金利で30年返済を前提にしています。目安としては妥当ですが、短期固定の市場での更新や再設定のリスクは反映されません。",
+    sourcesHeading: "出典", imf: "IMF 国際金融安定性報告書（2024年4月）", imfNote: "制度別の住宅市場に関する章。", bis: "BISワーキングペーパー第864号：住宅価格の期待", central: "一般的な固定期間の確認に用いた各国中央銀行の資料。",
+  },
+  pt: {
+    title: "Tipos de crédito à habitação por país", description: "Durante quanto tempo se fixam os créditos em cada grande mercado e que risco de taxa fica com o mutuário.",
+    h1: "Tipos de crédito à habitação pelo mundo", intro: "A mesma prestação pode esconder riscos de taxa muito diferentes. Uma taxa fixa a 30 anos nos EUA protege-o de subidas para a vida. Uma taxa fixa a 2 anos no Reino Unido expõe-no de dois em dois anos. Eis o regime de cada grande mercado.",
+    tableHeading: "Regime de crédito por país", colCountry: "País", colFix: "Fixação habitual", colLock: "Proteção contra o risco de taxa", southLabel: "Espanha / Itália / Portugal",
+    rows: [
+      ["Fixa a 30 anos", "Forte (sem comissão de rutura)", "A taxa fixa a 30 anos é o padrão. Quem fixou antes de 2022 a 3 % tem uma vantagem estrutural."],
+      ["Fixa a 30 anos (obrigações cobertas)", "Simétrica (refinanciamento nos dois sentidos)", "Mercado único: os mutuários podem refinanciar para cima e para baixo com o mercado obrigacionista."],
+      ["Fixa a 20-25 anos", "Forte", "Cultura de crédito conservadora; endividamento limitado a 35 % do rendimento."],
+      ["Fixa a 2-5 anos", "Fraca (revisão a cada 2-5 anos)", "Os mutuários enfrentam todo o risco de taxa a cada 2-5 anos. O choque de taxas de 2022-23 atingiu depressa as famílias britânicas."],
+      ["Fixa a 10-30 anos", "Forte", "A dedutibilidade dos juros (em redução) distorceu historicamente a procura."],
+      ["Fixa a 10-15 anos", "Forte, depois revisão", "Os produtos Bausparvertrag (poupança e depois empréstimo) são um sistema paralelo."],
+      ["Variável (indexada à Euribor)", "Fraca", "Os mutuários de taxa variável suportam diretamente o risco de taxa."],
+      ["Fixa a 1-3 anos; sobretudo variável", "Fraca", "A maior parte da dívida das famílias é de taxa variável. A taxa diretora chega ao crédito em poucos meses."],
+      ["Fixa a 5 anos (renovável)", "Média", "Os mutuários são reavaliados na renovação; os choques de taxa transmitem-se com um desfasamento de cerca de 5 anos."],
+      ["Sobretudo variável", "Fraca", "A normalização de taxas do BoJ em 2024-25 significa um novo risco para quem tem taxa variável."],
+    ],
+    meansHeading: "O que o regime significa para a acessibilidade",
+    means: [
+      ["Mercados de taxa fixa longa", "(EUA, França, Países Baixos, Dinamarca): os choques de taxa transmitem-se devagar. Um retrato de acessibilidade a uma taxa pode durar décadas."],
+      ["Mercados de taxa fixa curta", "(Reino Unido, Canadá): os mutuários são reavaliados a cada poucos anos. A acessibilidade de hoje diz pouco sobre o que obterá na renovação."],
+      ["Mercados predominantemente variáveis", "(Austrália, Japão, sul da UE): as subidas de taxa chegam diretamente à prestação. Os compradores enfrentam um risco real superior ao que o retrato sugere."],
+    ],
+    calcNote: "A calculadora do howaffordable.org usa uma amortização a 30 anos à taxa média atual do país. É uma referência razoável, mas não capta o risco de renovação ou revisão nos mercados de taxa fixa curta.",
+    sourcesHeading: "Fontes", imf: "Relatório de Estabilidade Financeira Global do FMI (abril de 2024)", imfNote: "capítulo sobre os mercados de habitação segundo os regimes.", bis: "Documento de trabalho do BIS n.º 864: expectativas de preços da habitação", central: "Publicações dos bancos centrais nacionais usadas para as durações de fixação habituais.",
+  },
+  it: {
+    title: "Tipi di mutuo per paese", description: "Per quanto tempo si fissano i mutui nei principali mercati e quanto rischio di tasso resta al mutuatario.",
+    h1: "I tipi di mutuo nel mondo", intro: "La stessa rata può nascondere rischi di tasso molto diversi. Un tasso fisso a 30 anni negli Stati Uniti ti protegge dai rialzi per tutta la vita. Un fisso britannico a 2 anni ti espone ogni due anni. Ecco il regime di ogni grande mercato.",
+    tableHeading: "Regime dei mutui per paese", colCountry: "Paese", colFix: "Fissazione tipica", colLock: "Protezione dal rischio di tasso", southLabel: "Spagna / Italia / Portogallo",
+    rows: [
+      ["Fisso a 30 anni", "Forte (senza penale)", "Il fisso a 30 anni è lo standard. Chi ha fissato prima del 2022 al 3% ha un vantaggio strutturale."],
+      ["Fisso a 30 anni (covered bond)", "Simmetrica (rifinanziamento in entrambe le direzioni)", "Mercato unico: i mutuatari possono rifinanziare al rialzo e al ribasso con il mercato obbligazionario."],
+      ["Fisso a 20-25 anni", "Forte", "Cultura del credito prudente; rapporto debito/reddito limitato al 35%."],
+      ["Fisso a 2-5 anni", "Debole (revisione ogni 2-5 anni)", "I mutuatari affrontano l'intero rischio di tasso ogni 2-5 anni. Lo shock dei tassi del 2022-23 ha colpito rapidamente le famiglie britanniche."],
+      ["Fisso a 10-30 anni", "Forte", "La deducibilità degli interessi (in riduzione) ha storicamente distorto la domanda."],
+      ["Fisso a 10-15 anni", "Forte, poi revisione", "I prodotti Bausparvertrag (prima risparmio, poi prestito) sono un sistema parallelo."],
+      ["Variabile (legato all'Euribor)", "Debole", "I mutuatari a tasso variabile sopportano direttamente il rischio di tasso."],
+      ["Fisso a 1-3 anni; per lo più variabile", "Debole", "Gran parte del debito delle famiglie è a tasso variabile. Il tasso ufficiale si trasmette ai mutui in pochi mesi."],
+      ["Fisso a 5 anni (rinnovabile)", "Media", "I mutuatari vengono rivalutati al rinnovo; gli shock dei tassi si trasmettono con un ritardo di circa 5 anni."],
+      ["Per lo più variabile", "Debole", "La normalizzazione dei tassi della BoJ nel 2024-25 espone i titolari di tasso variabile a un nuovo rischio."],
+    ],
+    meansHeading: "Cosa significa il regime per l'accessibilità",
+    means: [
+      ["Mercati a fisso lungo", "(Stati Uniti, Francia, Paesi Bassi, Danimarca): gli shock dei tassi si trasmettono lentamente. Un'istantanea di accessibilità a un dato tasso può durare decenni."],
+      ["Mercati a fisso breve", "(Regno Unito, Canada): i mutuatari vengono rivalutati ogni pochi anni. L'accessibilità di oggi dice poco su ciò che otterrai al rinnovo."],
+      ["Mercati a prevalenza variabile", "(Australia, Giappone, Europa meridionale): i rialzi dei tassi colpiscono direttamente la rata. Chi compra affronta un rischio reale maggiore di quanto suggerisca l'istantanea."],
+    ],
+    calcNote: "Il calcolatore di howaffordable.org usa un ammortamento a 30 anni al tasso medio attuale del paese. È un riferimento ragionevole, ma non coglie il rischio di rinnovo o di revisione nei mercati a fisso breve.",
+    sourcesHeading: "Fonti", imf: "Rapporto del FMI sulla stabilità finanziaria globale (aprile 2024)", imfNote: "capitolo sui mercati immobiliari nei diversi regimi.", bis: "Working paper BRI n. 864: aspettative sui prezzi delle case", central: "Pubblicazioni delle banche centrali nazionali usate per le durate di fissazione tipiche.",
+  },
+};

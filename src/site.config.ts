@@ -7,13 +7,12 @@ import { COUNTRIES, type Country } from "@family/i18n/countries";
 import { createRouter } from "@family/i18n/routes";
 
 export const SITE_URL = "https://howaffordable.org";
-export const SITE_OG_IMAGE = "/opengraph-image";
+export const SITE_OG_IMAGE = "/og/en/home.png";
 
 /** Sections that exist in every locale (English at `/x`, others at `/{locale}/x`). */
-export const SECTIONS = ["compare", "report", "map", "about", "faq", "methodology"] as const;
-
-/** English-only pages: they live outside the router and are listed in the sitemap by hand. */
-export const ENGLISH_ONLY_PAGES = ["/decades", "/mortgage-types", "/rent-vs-buy"] as const;
+export const SECTIONS = [
+  "compare", "report", "map", "about", "faq", "methodology", "decades", "mortgage-types", "rent-vs-buy", "data", "changelog",
+] as const;
 
 export const NESTED_COUNTRY_SECTIONS = [] as const;
 

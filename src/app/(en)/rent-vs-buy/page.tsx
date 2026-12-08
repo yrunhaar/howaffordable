@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { englishOnlyMetadata } from "@/lib/page-meta";
 import RentVsBuyContent from "@/components/RentVsBuyContent";
-import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { RENT_VS_BUY } from "@/lib/i18n/content/rent-vs-buy";
+import { sectionMetadata } from "@/lib/page-meta";
+import { JsonLd } from "@family/ui/JsonLd";
+import { sectionBlocks } from "@/lib/jsonld-site";
 
-export const metadata: Metadata = englishOnlyMetadata("/rent-vs-buy", "Rent vs buy calculator", "Compare your own rent with the mortgage payment on a home at the official median price and mortgage rate.");
+export const metadata: Metadata = sectionMetadata("en", "rent-vs-buy");
 
-export default function RentVsBuyPage() {
+export default function Page() {
   return (
     <>
-      <BreadcrumbJsonLd crumbs={[{ name: "Home", path: "/" }, { name: "Rent vs buy", path: "/rent-vs-buy" }]} />
-      <RentVsBuyContent />
+      <JsonLd blocks={sectionBlocks("en", "rent-vs-buy", RENT_VS_BUY.en.h1)} />
+      <RentVsBuyContent locale="en" copy={RENT_VS_BUY.en} />
     </>
   );
 }

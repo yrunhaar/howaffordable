@@ -19,7 +19,10 @@
 /en/about /about 301
 /en/au /australia 301
 /en/be /belgium 301
+/en/changelog /changelog 301
 /en/compare /compare 301
+/en/data /data 301
+/en/decades /decades 301
 /en/dk /denmark 301
 /en/faq /faq 301
 /en/fi /finland 301
@@ -28,9 +31,11 @@
 /en/ie /ireland 301
 /en/map /map 301
 /en/methodology /methodology 301
+/en/mortgage-types /mortgage-types 301
 /en/nl /netherlands 301
 /en/no /norway 301
 /en/pt /portugal 301
+/en/rent-vs-buy /rent-vs-buy 301
 /en/report /report 301
 /en/se /sweden 301
 /en/us /united-states 301

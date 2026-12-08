@@ -26,6 +26,7 @@ export const SPECS: Readonly<Record<string, DatasetSpec>> = {
   "rate-no": one("mortgage_rate", { min: 0, max: 20 }),
   "rate-au": one("mortgage_rate", { min: 0, max: 20 }),
   "rate-dk": one("mortgage_rate", { min: 0, max: 20 }),
+  "inc-au-wpi": { minRows: 5, minCountries: 1, bounds: { wage_index: { min: 50, max: 400 } } },
   "inc-eurostat-nac": { minRows: 3, minCountries: 3, bounds: { income_median_eq: { min: 10_000, max: 2_000_000 } } },
   "idx-oecd-hpi": {
     minRows: 500,

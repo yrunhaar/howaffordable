@@ -1,0 +1,17 @@
+{
+  "dataset": "inc-au-wpi",
+  "source_id": "inc-au-wpi",
+  "source_url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/wage-price-index-australia",
+  "licence": "CC BY 4.0 (Australian Bureau of Statistics)",
+  "retrieved_at": "2026-12-08",
+  "checked_at": "2026-12-08",
+  "latest_year": 2025,
+  "vintage": "2015",
+  "sha256": "e766041b8b0444bd6059866c9004a378ad62c90e0fb10fbcc19e9296e09acc2d",
+  "snapshot_sha256": "a73544b08f7ebb9d3ad0e218c3f0d1b3e927b2f5c08006715435e409ebca5eab",
+  "rows": 11,
+  "countries": 1,
+  "schema_v": 1,
+  "fetcher_v": 1,
+  "updated_at": "2026-12-08"
+}

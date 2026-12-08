@@ -11,6 +11,10 @@ import { buildMetadata } from "@family/seo/metadata";
 import { COUNTRIES } from "@/data/housing-data";
 import { SITE_OG_IMAGE, SITE_URL } from "@/site.config";
 import { resolveCountryCode } from "@/lib/seo";
+import { DATA_PAGES } from "@family/i18n/data-pages";
+import { DECADES } from "@/lib/i18n/content/decades";
+import { MORTGAGE_TYPES } from "@/lib/i18n/content/mortgage-types";
+import { RENT_VS_BUY } from "@/lib/i18n/content/rent-vs-buy";
 
 /** The brand is the domain name; it is never translated. */
 export const BRAND = "howaffordable.org";
@@ -42,11 +46,25 @@ function sectionTitle(locale: LocaleCode, section: SectionKey): string {
   }
 }
 
-export function sectionMetadata(locale: LocaleCode, section: SectionKey): Metadata {
+export type AnySection = SectionKey | "decades" | "mortgage-types" | "rent-vs-buy" | "data" | "changelog";
+
+/** Title and description of a section page in a locale (also read by scripts/seo/routes.ts). */
+export function sectionCopy(locale: LocaleCode, section: AnySection): { title: string; description: string } {
+  switch (section) {
+    case "data": case "changelog": return DATA_PAGES[locale][section];
+    case "decades": return DECADES[locale];
+    case "mortgage-types": return MORTGAGE_TYPES[locale];
+    case "rent-vs-buy": return RENT_VS_BUY[locale];
+    default: return { title: sectionTitle(locale, section), description: PAGE_STRINGS[locale].sections[section] };
+  }
+}
+
+export function sectionMetadata(locale: LocaleCode, section: AnySection): Metadata {
+  const { title, description } = sectionCopy(locale, section);
   return buildMetadata({
     ...common(locale, `/${section}`),
-    title: sectionTitle(locale, section),
-    description: PAGE_STRINGS[locale].sections[section],
+    title, description,
+    ogImage: section === "data" ? "/og/en/data.png" : SITE_OG_IMAGE,
   });
 }
 
@@ -62,12 +80,8 @@ export function countryMetadata(locale: LocaleCode, countrySlug: string): Metada
   const strings = PAGE_STRINGS[locale];
   return buildMetadata({
     ...common(locale, `/${countrySlug}`),
+    ogImage: `/og/en/${countrySlug}.png`,
     title: interpolate(strings.countryTitle, vars),
     description: interpolate(strings.countryDescription, vars),
   });
-}
-
-/** Metadata for the English-only pages (cities, decades, ...): one brand suffix, hreflang limited to English. */
-export function englishOnlyMetadata(path: string, title: string, description: string): Metadata {
-  return buildMetadata({ ...common("en", path), title, description, locales: ["en"] });
 }

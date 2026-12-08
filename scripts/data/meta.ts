@@ -8,6 +8,8 @@ export interface CountryMeta {
   readonly incomeDataset: string;
   /** Eurostat/OECD give equivalised per-person income; the US series is already per household. */
   readonly incomeIsHousehold: boolean;
+  /** Official wage index used to carry an older income level to the latest index year; disclosed on the page. */
+  readonly incomeUprateDataset?: string;
   /** Minimum deposit used by the calculator: a model assumption, stated on the methodology page. */
   readonly minDownPaymentFraction: number;
   /** "per_m2": the source gives price per square metre; the dwelling price is that x REFERENCE_FLOOR_AREA_M2. */
@@ -32,7 +34,7 @@ export const META: Readonly<Record<string, CountryMeta>> = {
   NL: { currency: "EUR", priceBasis: "average price of existing owner-occupied dwellings", levelDataset: "lvl-nl", rateDataset: "rate-ecb", incomeDataset: "inc-eurostat-ilc", incomeIsHousehold: false, minDownPaymentFraction: 0, priceUnit: "dwelling" },
   BE: { currency: "EUR", priceBasis: "median price of houses with 2 or 3 fronts", levelDataset: "lvl-be", rateDataset: "rate-ecb", incomeDataset: "inc-eurostat-ilc", incomeIsHousehold: false, minDownPaymentFraction: 0.1, priceUnit: "dwelling" },
   SE: { currency: "SEK", priceBasis: "average price of single-family houses", levelDataset: "lvl-se", rateDataset: "rate-se", incomeDataset: "inc-eurostat-nac", incomeIsHousehold: false, minDownPaymentFraction: 0.15, priceUnit: "dwelling" },
-  AU: { currency: "AUD", priceBasis: "mean price of residential dwellings (stock)", levelDataset: "lvl-au", rateDataset: "rate-au", incomeDataset: "inc-oecd-idd", incomeIsHousehold: false, minDownPaymentFraction: 0.1, priceUnit: "dwelling" },
+  AU: { currency: "AUD", priceBasis: "mean price of residential dwellings (stock)", levelDataset: "lvl-au", rateDataset: "rate-au", incomeDataset: "inc-oecd-idd", incomeUprateDataset: "inc-au-wpi", incomeIsHousehold: false, minDownPaymentFraction: 0.1, priceUnit: "dwelling" },
   FI: { currency: "EUR", priceBasis: "average price per m² of old dwellings in housing companies", levelDataset: "lvl-fi", rateDataset: "rate-ecb", incomeDataset: "inc-eurostat-ilc", incomeIsHousehold: false, minDownPaymentFraction: 0.1, priceUnit: "per_m2" },
   FR: { currency: "EUR", priceBasis: "sales-weighted mean of département median prices per m² (DVF, Etalab; apartments and houses, 2021-2025)", levelDataset: "lvl-fr", rateDataset: "rate-ecb", incomeDataset: "inc-eurostat-ilc", incomeIsHousehold: false, minDownPaymentFraction: 0.1, priceUnit: "per_m2" },
   PT: { currency: "EUR", priceBasis: "median price per m² of family housing sales to households", levelDataset: "lvl-pt", rateDataset: "rate-ecb", incomeDataset: "inc-eurostat-ilc", incomeIsHousehold: false, minDownPaymentFraction: 0.2, priceUnit: "per_m2" },

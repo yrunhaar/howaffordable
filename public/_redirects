@@ -4,6 +4,7 @@
 /be /belgium 301
 /de/au /de/australia 301
 /de/be /de/belgium 301
+/de/dk /de/denmark 301
 /de/fi /de/finland 301
 /de/fr /de/france 301
 /de/gb /de/united-kingdom 301
@@ -13,11 +14,13 @@
 /de/pt /de/portugal 301
 /de/se /de/sweden 301
 /de/us /de/united-states 301
+/dk /denmark 301
 /en / 301
 /en/about /about 301
 /en/au /australia 301
 /en/be /belgium 301
 /en/compare /compare 301
+/en/dk /denmark 301
 /en/faq /faq 301
 /en/fi /finland 301
 /en/fr /france 301
@@ -33,6 +36,7 @@
 /en/us /united-states 301
 /es/au /es/australia 301
 /es/be /es/belgium 301
+/es/dk /es/denmark 301
 /es/fi /es/finland 301
 /es/fr /es/france 301
 /es/gb /es/united-kingdom 301
@@ -45,6 +49,7 @@
 /fi /finland 301
 /fr/au /fr/australia 301
 /fr/be /fr/belgium 301
+/fr/dk /fr/denmark 301
 /fr/fi /fr/finland 301
 /fr/fr /fr/france 301
 /fr/gb /fr/united-kingdom 301
@@ -58,6 +63,7 @@
 /ie /ireland 301
 /it/au /it/australia 301
 /it/be /it/belgium 301
+/it/dk /it/denmark 301
 /it/fi /it/finland 301
 /it/fr /it/france 301
 /it/gb /it/united-kingdom 301
@@ -69,6 +75,7 @@
 /it/us /it/united-states 301
 /ja/au /ja/australia 301
 /ja/be /ja/belgium 301
+/ja/dk /ja/denmark 301
 /ja/fi /ja/finland 301
 /ja/fr /ja/france 301
 /ja/gb /ja/united-kingdom 301
@@ -82,6 +89,7 @@
 /no /norway 301
 /pt/au /pt/australia 301
 /pt/be /pt/belgium 301
+/pt/dk /pt/denmark 301
 /pt/fi /pt/finland 301
 /pt/fr /pt/france 301
 /pt/gb /pt/united-kingdom 301
@@ -95,6 +103,7 @@
 /us /united-states 301
 /zh-cn/au /zh-cn/australia 301
 /zh-cn/be /zh-cn/belgium 301
+/zh-cn/dk /zh-cn/denmark 301
 /zh-cn/fi /zh-cn/finland 301
 /zh-cn/fr /zh-cn/france 301
 /zh-cn/gb /zh-cn/united-kingdom 301

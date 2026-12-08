@@ -22,7 +22,7 @@ export const NESTED_COUNTRY_SECTIONS = [] as const;
  * removed: it returns 404 and is not redirected. DK and SG are pending and stay out.
  */
 export const TARGET_COUNTRY_ISO2 = [
-  "US", "GB", "IE", "NL", "FI", "AU", "SE", "FR", "BE", "PT", "NO", "LU",
+  "US", "GB", "IE", "NL", "FI", "AU", "SE", "FR", "BE", "PT", "NO", "LU", "DK",
 ] as const;
 
 /**

@@ -8,7 +8,7 @@ export const zhCn: Dictionary = {
       "一个免费、开源的工具。输入你的收入和储蓄，告诉你在你所在的国家能买什么样的房子，自1990年以来购房负担如何变化，以及世界上哪里你的钱最经花。",
     homeOgTitle: "我买得起房吗？",
     homeOgDescription:
-      "真实的房价、真实的收入、真实的利率。查看你在自己国家以及另外47个国家的购房负担分数。无需登录。",
+      "真实的房价、真实的收入、真实的利率。查看你在自己国家以及另外{others}个国家的购房负担分数。无需登录。",
   },
   nav: {
     home: "可负担吗？",
@@ -42,16 +42,16 @@ export const zhCn: Dictionary = {
     previewCta: "Open the full map",
   },
   country: {
-    headlineTemplate: "你在{country}能买得起房吗？",
+    headlineTemplate: "你{inCountry}能买得起房吗？",
     verdictAffordable: "按历史标准来看可负担",
     verdictStretch: "勉强，高于历史常态",
     verdictUnaffordable: "按Demographia分类难以负担",
     verdictOutOfReach: "对中位数家庭遥不可及",
     bodyTemplate:
-      "{country}的中位数房价为{price}，中位数家庭收入为{income}，房价收入比为{ratio}倍。在按住房成本与收入相对水平排名的{total}国中位列第{rank}。",
-    statMedianHomeLabel: "中位数房价",
+      "{country}的典型房价为{price}，典型家庭收入为{income}，房价收入比为{ratio}倍。在按住房成本与收入相对水平排名的{total}国中位列第{rank}。",
+    statMedianHomeLabel: "房价",
     statMedianHomeSub: "{anchor}",
-    statMedianIncomeLabel: "中位数家庭收入",
+    statMedianIncomeLabel: "家庭收入",
     statMedianIncomeSub: "税后",
     statMortgageLabel: "平均房贷利率",
     statMortgageSub: "最低首付{pct}%",

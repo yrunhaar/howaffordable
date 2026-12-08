@@ -65,6 +65,7 @@ jobs:
             git push origin HEAD:main
             echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           else
+            gh label create data-hold --color FBCA04 --description "Large data refresh awaiting review" 2>/dev/null || true
             BR="data-hold/$(date -u +%F)"
             git checkout -b "$BR"
             git add data
@@ -75,13 +76,17 @@ jobs:
               || gh pr create --base main --head "$BR" --title "$TITLE" --label data-hold --body "Provenance diff exceeded the auto-commit threshold. See data/changes.jsonl."
           fi
       - name: Open an issue on fetch or validation failure (deduped by title)
-        if: steps.refresh.outputs.code != '0'
+        if: ${{ always() && (failure() || steps.refresh.outputs.code != '0') }}
         env:
           GH_TOKEN: ${{ github.token }}
           RESULT: ${{ runner.temp }}/refresh-result.json
         run: |
+          gh label create data-fail --color B60205 --description "Data refresh failed" 2>/dev/null || true
           TITLE="data-fail: refresh $(date -u +%F)"
-          BODY=$(jq -r '.reports[] | select(.outcome=="fail" or .outcome=="hold") | "- \(.dataset): \(.outcome) \(.reasons|join("; "))"' "$RESULT")
+          BODY="Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          if [ -f "$RESULT" ]; then
+            BODY="$BODY"$'\n'"$(jq -r '.reports[] | select(.outcome=="fail" or .outcome=="hold") | "- \(.dataset): \(.outcome) \(.reasons|join("; "))"' "$RESULT")"
+          fi
           N=$(gh issue list --state open --search "in:title data-fail" --json number --jq '.[0].number')
           if [ -n "$N" ]; then gh issue comment "$N" --body "$BODY"; else gh issue create --title "$TITLE" --label data-fail --body "$BODY"; fi
 
@@ -107,6 +112,7 @@ jobs:
           done
           LIVE=$(curl -fsS --max-time 30 https://howaffordable.org/data/status.json | jq -r .commit || echo none)
           if [ "$S" != "success" ] || [ "$LIVE" != "$SHA" ]; then
+            gh label create deploy-fail --color B60205 --description "Deploy verification failed" 2>/dev/null || true
             gh issue create --title "deploy-fail: $SHA" --label deploy-fail --body "check=$S live=$LIVE expected=$SHA"
             exit 1
           fi

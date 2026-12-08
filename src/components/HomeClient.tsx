@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useDictionary, useLanguage } from "./LanguageProvider";
 import AffordabilityCalculator from "./AffordabilityCalculator";
 import ProvenanceBadge from "./ProvenanceBadge";
+import { BASIS_COPY } from "@/lib/i18n/basis-copy";
 import { COUNTRIES, COUNTRY_CODES, GLOBAL_ANCHORS, type CountryCode } from "@/data/housing-data";
 import { SITE_COPY } from "@/lib/i18n/site-copy";
 import { interpolate } from "@/lib/i18n";
@@ -65,7 +66,11 @@ export default function HomeClient({ initialCountry, topics }: Props) {
               </dd>
             </dl>
             <div className="mt-4">
-              <ProvenanceBadge dataset={first.priceDataset} label={copy.teaserEyebrow} />
+              <ProvenanceBadge dataset="idx-oecd-hpi" label={BASIS_COPY[locale].teaserBadge(COUNTRY_CODES.length)} />
+              <p className="mt-2 max-w-[44ch] text-xs text-fg-muted">
+                {BASIS_COPY[locale].teaserCaveat}{" "}
+                <Link href={localePath(locale, "/methodology")} className="underline-offset-2 hover:underline">{copy.seeMethodology}</Link>
+              </p>
             </div>
           </header>
           <div className="lg:col-span-6">

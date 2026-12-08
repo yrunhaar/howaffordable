@@ -6,12 +6,13 @@ import { LOCALE_CODES } from "@family/i18n/locales";
 import { buildRedirects, legacyToNew, renderRedirectsFile, toPathname } from "@family/seo/redirects";
 import { countrySlug, resolveCountryCode } from "@/lib/seo";
 import { countryMetadata, homeMetadata, sectionMetadata } from "@/lib/page-meta";
+import { legacyIso2ToSlug, REMOVED_SECTIONS } from "@/lib/legacy-countries";
 import { createSiteRouter, router, SECTIONS, TARGET_COUNTRY_ISO2 } from "@/site.config";
 
 const root = resolve(__dirname, "../..");
 const legacy = readFileSync(resolve(root, "data/legacy-urls.txt"), "utf8").split("\n").filter(Boolean);
 const iso2ToSlug = Object.fromEntries(COUNTRIES.map((c) => [c.iso2.toLowerCase(), c.slug]));
-const ctx = { router, iso2ToSlug };
+const ctx = { router, iso2ToSlug: legacyIso2ToSlug(legacy), removedSections: REMOVED_SECTIONS };
 const existing = new Set(router.routes().map((r) => r.url));
 
 describe("slug <-> ISO mapping", () => {
@@ -60,8 +61,7 @@ describe("legacy redirect map", () => {
         const segs = path.split("/").filter(Boolean);
         const last = segs[segs.length - 1];
         const removedCountry = /^[a-z]{2}$/.test(last) && !router.config.countrySlugs.includes(iso2ToSlug[last] ?? "");
-        const removedPage = last === "cities"; // unsourced data, removed (404)
-        expect(removedCountry || removedPage, u).toBeTruthy();
+        expect(removedCountry, u).toBe(true); // only removed countries may 404; removed sections 301
       }
     }
   });
@@ -124,5 +124,15 @@ describe("page metadata", () => {
     expect(Object.keys(langs)).toHaveLength(9);
     expect(langs["x-default"]).toBe("https://howaffordable.org/united-states");
     expect(m.alternates?.canonical).toBe("https://howaffordable.org/es/united-states");
+  });
+});
+
+describe("removed sections and basis copy", () => {
+  it("301s the removed /cities section (all locales) to an existing page", () => {
+    for (const prefix of ["", "/de", "/es", "/zh-cn"]) {
+      const out = legacyToNew(`${prefix}/cities`, ctx);
+      expect(out.kind).toBe("redirect");
+      if (out.kind === "redirect") expect(existing.has(out.to), out.to).toBe(true);
+    }
   });
 });

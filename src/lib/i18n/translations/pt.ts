@@ -8,7 +8,7 @@ export const pt: Dictionary = {
       "Uma ferramenta gratuita e aberta que parte do seu rendimento e poupança e diz que tipo de casa isso compra no seu país, como a acessibilidade mudou desde 1990 e onde no mundo o seu dinheiro rende mais.",
     homeOgTitle: "Consigo comprar casa?",
     homeOgDescription:
-      "Preços reais, rendimentos reais, taxas de juro reais. Veja a sua pontuação de acessibilidade no seu país e em outros 47. Sem registo.",
+      "Preços reais, rendimentos reais, taxas de juro reais. Veja a sua pontuação de acessibilidade no seu país e em outros {others}. Sem registo.",
   },
   nav: {
     home: "Quão acessível?",
@@ -42,16 +42,16 @@ export const pt: Dictionary = {
     previewCta: "Open the full map",
   },
   country: {
-    headlineTemplate: "Consegue comprar uma casa em {country}?",
+    headlineTemplate: "Consegue comprar uma casa {inCountry}?",
     verdictAffordable: "Acessível pelos padrões históricos",
     verdictStretch: "No limite, acima da norma histórica",
     verdictUnaffordable: "Inacessível pela classificação da Demographia",
     verdictOutOfReach: "Fora de alcance para o agregado mediano",
     bodyTemplate:
-      "A casa mediana em {country} custa {price} e o agregado mediano ganha {income}, um rácio preço/rendimento de {ratio}×. Posição {rank} em {total} no custo da casa face ao rendimento.",
-    statMedianHomeLabel: "Preço mediano da casa",
+      "Uma casa típica em {country} custa {price} e um agregado típico ganha {income}, um rácio preço/rendimento de {ratio}×. Posição {rank} em {total} no custo da casa face ao rendimento.",
+    statMedianHomeLabel: "Preço da casa",
     statMedianHomeSub: "{anchor}",
-    statMedianIncomeLabel: "Rendimento mediano do agregado",
+    statMedianIncomeLabel: "Rendimento do agregado",
     statMedianIncomeSub: "líquido de impostos",
     statMortgageLabel: "Taxa média do crédito",
     statMortgageSub: "entrada mín. {pct} %",

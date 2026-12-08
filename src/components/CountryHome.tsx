@@ -16,6 +16,8 @@ import { localizedCountryName, getCountryByIso2 } from "@family/i18n/countries";
 import AffordabilityCalculator from "./AffordabilityCalculator";
 import ProvenanceBadge from "./ProvenanceBadge";
 import { GLOBAL_ANCHORS } from "@/data/housing-data";
+import { BASIS_COPY, basisLines } from "@/lib/i18n/basis-copy";
+import { DATA_COPY } from "@/lib/i18n/data-copy";
 import { computeAffordability, defaultInputs } from "@/lib/affordability";
 import { SITE_COPY } from "@/lib/i18n/site-copy";
 import { SITE_URL } from "@/site.config";
@@ -87,6 +89,8 @@ export default function CountryHome({ country }: Props) {
   const ui = UI_COPY[locale];
   const fmt1 = (n: number): string => fmtNumber(locale, n, 1);
   const rankP = total > 1 ? ((total - rank) / (total - 1)) * 100 : 50;
+  const basisCopy = BASIS_COPY[locale];
+  const basis = basisLines(locale, country, (v) => formatCurrency(v, country.currency, locale), DATA_COPY[locale].rolledTo);
   const bodyText = interpolate(t.country.bodyTemplate, {
     country: localeName,
     price: formatCurrency(country.medianHomePrice, country.currency, locale),
@@ -111,7 +115,7 @@ export default function CountryHome({ country }: Props) {
               className="font-display font-semibold leading-[1.04] tracking-tight text-fg text-balance text-[clamp(2.25rem,4.5vw+1rem,4.75rem)]"
               style={{ fontVariationSettings: '"SOFT" 60, "opsz" 144' }}
             >
-              {interpolate(t.country.headlineTemplate, { country: localeName })}
+              {interpolate(t.country.headlineTemplate, { country: localeName, inCountry: getCountryByIso2(country.code)?.forms[locale].in ?? localeName })}
             </h1>
             <div className="mt-8">
               <BigNumber
@@ -172,12 +176,12 @@ export default function CountryHome({ country }: Props) {
           <StatCard
             label={t.country.statMedianHomeLabel}
             value={formatCurrency(country.medianHomePrice, country.currency, locale)}
-            sub={interpolate(t.country.statMedianHomeSub, { anchor: country.anchorCity })}
+            sub={basis.price}
           />
           <StatCard
             label={t.country.statMedianIncomeLabel}
             value={formatCurrency(country.medianHouseholdIncome, country.currency, locale)}
-            sub={t.country.statMedianIncomeSub}
+            sub={basis.income}
           />
           <StatCard
             label={t.country.statMortgageLabel}
@@ -185,6 +189,12 @@ export default function CountryHome({ country }: Props) {
             sub={interpolate(t.country.statMortgageSub, { pct: Math.round(country.minDownPaymentFraction * 100) })}
           />
         </div>
+
+        <p className="mt-4 max-w-[78ch] text-sm leading-relaxed text-fg-muted" data-basis-note>
+          <span className="font-semibold text-fg">{basisCopy.basisHeading}:</span>{" "}
+          {basisCopy.priceLabel}: {basis.price}. {basisCopy.incomeLabel}: {basis.income}.{" "}
+          {basisCopy.notLikeForLike}
+        </p>
 
         {histSeries.length > 0 && oldestPoint && peakPoint && (
           <div className="chart-reveal mt-12 rounded-lg border border-hairline bg-surface-raised p-6 sm:p-8">

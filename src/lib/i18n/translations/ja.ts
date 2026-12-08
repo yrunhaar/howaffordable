@@ -8,7 +8,7 @@ export const ja: Dictionary = {
       "収入と貯蓄から、あなたの国でどんな家が買えるのか、1990年以降に住宅取得のしやすさがどう変わったのか、そして世界のどこであなたのお金が一番遠くまで届くのかを教える、無料でオープンなツールです。",
     homeOgTitle: "家を買えますか？",
     homeOgDescription:
-      "本当の価格、本当の収入、本当の金利。あなたの国と他47カ国での住宅取得スコアを確認できます。ログイン不要。",
+      "本当の価格、本当の収入、本当の金利。あなたの国と他{others}カ国での住宅取得スコアを確認できます。ログイン不要。",
   },
   nav: {
     home: "どれくらい手頃？",
@@ -42,16 +42,16 @@ export const ja: Dictionary = {
     previewCta: "Open the full map",
   },
   country: {
-    headlineTemplate: "{country}で家を買えますか？",
+    headlineTemplate: "{inCountry}家を買えますか？",
     verdictAffordable: "歴史的水準では手が届く",
     verdictStretch: "ぎりぎり、歴史的な標準を上回る",
     verdictUnaffordable: "Demographiaの分類では手が届かない",
     verdictOutOfReach: "中央値世帯にとっては遠く及ばない",
     bodyTemplate:
-      "{country}の住宅価格の中央値は{price}、中央値世帯の所得は{income}で、価格対所得比は{ratio}倍です。所得に対する住宅費用で{total}カ国中{rank}位。",
-    statMedianHomeLabel: "住宅価格の中央値",
+      "{country}の典型的な住宅価格は{price}、典型的な世帯の所得は{income}で、価格対所得比は{ratio}倍です。所得に対する住宅費用で{total}カ国中{rank}位。",
+    statMedianHomeLabel: "住宅価格",
     statMedianHomeSub: "{anchor}",
-    statMedianIncomeLabel: "世帯所得の中央値",
+    statMedianIncomeLabel: "世帯所得",
     statMedianIncomeSub: "税引き後",
     statMortgageLabel: "平均住宅ローン金利",
     statMortgageSub: "最低頭金{pct}％",

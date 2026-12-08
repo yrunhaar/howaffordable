@@ -18,7 +18,7 @@ interface GeneratedCountry {
   readonly priceBasis: string;
   readonly minDownPaymentFraction: number;
   readonly price: { readonly anchor: number; readonly anchorPeriod: string; readonly value: number; readonly rolled: boolean; readonly fromQuarter: string; readonly toQuarter: string; readonly dataset: string };
-  readonly income: { readonly value: number; readonly year: number; readonly equivalised: boolean; readonly source: number; readonly dataset: string };
+  readonly income: { readonly value: number; readonly year: number; readonly equivalised: boolean; readonly source: number; readonly dataset: string; readonly uprated?: { readonly from: number; readonly to: number; readonly dataset: string } };
   readonly rate: { readonly pct: number; readonly period: string; readonly dataset: string };
   readonly history: readonly { readonly year: number; readonly priceToIncome: number }[];
   readonly perM2: { readonly value: number; readonly anchor: number; readonly anchorPeriod: string; readonly areaM2: number } | null;
@@ -47,6 +47,10 @@ export interface CountryHousingData {
   readonly priceDataset: string;
   readonly incomeYear: number;
   readonly incomeDataset: string;
+  /** False when the source is household money income (US): not adjusted for household size. */
+  readonly incomeEquivalised: boolean;
+  /** Set when an older official income level is moved forward with an official wage index. */
+  readonly incomeUprated: { readonly from: number; readonly to: number; readonly dataset: string } | null;
   readonly rateDataset: string;
   readonly ratePeriod: string;
   /** Source price per m2 and the reference floor area, for countries whose source gives price per m2 only. */
@@ -74,6 +78,8 @@ const build = (g: GeneratedCountry): CountryHousingData => ({
   priceDataset: g.price.dataset,
   incomeYear: g.income.year,
   incomeDataset: g.income.dataset,
+  incomeEquivalised: g.income.equivalised,
+  incomeUprated: g.income.uprated ?? null,
   rateDataset: g.rate.dataset,
   ratePeriod: g.rate.period,
   perM2: g.perM2,

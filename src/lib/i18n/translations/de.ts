@@ -8,7 +8,7 @@ export const de: Dictionary = {
       "Ein kostenloses, offenes Tool, das aus Ihrem Einkommen und Ihren Ersparnissen ableitet, was für ein Zuhause das in Ihrem Land bedeutet, wie sich die Erschwinglichkeit seit 1990 verändert hat und wo Ihr Geld weltweit am weitesten reicht.",
     homeOgTitle: "Kann ich mir ein Haus leisten?",
     homeOgDescription:
-      "Echte Preise, echte Einkommen, echte Zinsen. Sehen Sie Ihren Erschwinglichkeitswert in Ihrem Land und in 47 weiteren. Kein Login.",
+      "Echte Preise, echte Einkommen, echte Zinsen. Sehen Sie Ihren Erschwinglichkeitswert in Ihrem Land und in {others} weiteren. Kein Login.",
   },
   nav: {
     home: "Wie bezahlbar?",
@@ -42,16 +42,16 @@ export const de: Dictionary = {
     previewCta: "Open the full map",
   },
   country: {
-    headlineTemplate: "Können Sie sich ein Haus in {country} leisten?",
+    headlineTemplate: "Können Sie sich ein Haus {inCountry} leisten?",
     verdictAffordable: "Bezahlbar nach historischen Maßstäben",
     verdictStretch: "Knapp, über der historischen Norm",
     verdictUnaffordable: "Unbezahlbar nach Demographia-Klassifikation",
     verdictOutOfReach: "Für den Median-Haushalt unerreichbar",
     bodyTemplate:
-      "Das Median-Haus in {country} kostet {price} und der Median-Haushalt verdient {income}, ein Preis-Einkommens-Verhältnis von {ratio}×. Platz {rank} von {total} bei den Wohnkosten im Verhältnis zum Einkommen.",
-    statMedianHomeLabel: "Median-Hauspreis",
+      "Ein typisches Haus in {country} kostet {price} und ein typischer Haushalt verdient {income}, ein Preis-Einkommens-Verhältnis von {ratio}×. Platz {rank} von {total} bei den Wohnkosten im Verhältnis zum Einkommen.",
+    statMedianHomeLabel: "Hauspreis",
     statMedianHomeSub: "{anchor}",
-    statMedianIncomeLabel: "Median-Haushaltseinkommen",
+    statMedianIncomeLabel: "Haushaltseinkommen",
     statMedianIncomeSub: "nach Steuern",
     statMortgageLabel: "Durchschnittlicher Hypothekenzins",
     statMortgageSub: "Mindest-Eigenkapital {pct} %",

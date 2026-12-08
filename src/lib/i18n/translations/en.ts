@@ -8,7 +8,7 @@ export const en: Dictionary = {
       "A free, open tool that takes your income and savings and tells you what kind of home that buys in your country, how affordability changed since 1990, and where in the world your money goes furthest.",
     homeOgTitle: "Can I afford a house?",
     homeOgDescription:
-      "Real prices, real incomes, real interest rates. See your affordability score in your country and across 47 others. No login.",
+      "Real prices, real incomes, real interest rates. See your affordability score in your country and across {others} others. No login.",
   },
   nav: {
     home: "How Affordable?",
@@ -42,16 +42,16 @@ export const en: Dictionary = {
     previewCta: "Open the full map",
   },
   country: {
-    headlineTemplate: "Can you afford a house in {country}?",
+    headlineTemplate: "Can you afford a house {inCountry}?",
     verdictAffordable: "Affordable by historical standards",
     verdictStretch: "A stretch, above the historical norm",
     verdictUnaffordable: "Unaffordable by Demographia's classification",
     verdictOutOfReach: "Out of reach for the median household",
     bodyTemplate:
-      "The country median home in {country} costs {price} and the median household earns {income}, a price-to-income ratio of {ratio}×. Ranked {rank} of {total} for housing cost relative to income.",
-    statMedianHomeLabel: "Median home price",
+      "A typical home in {country} costs {price} and a typical household earns {income}, a price-to-income ratio of {ratio}×. Ranked {rank} of {total} for housing cost relative to income.",
+    statMedianHomeLabel: "Home price",
     statMedianHomeSub: "{anchor}",
-    statMedianIncomeLabel: "Median household income",
+    statMedianIncomeLabel: "Household income",
     statMedianIncomeSub: "after tax",
     statMortgageLabel: "Avg mortgage rate",
     statMortgageSub: "min down {pct}%",

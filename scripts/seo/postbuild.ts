@@ -18,6 +18,7 @@ import { buildLlmsFull, buildLlmsTxt } from "@family/seo/llms";
 import { buildStatus } from "@family/seo/catalog";
 import { renderOgPng } from "@family/og/render";
 import { getDictionary, interpolate } from "@/lib/i18n";
+import { homeOgDescription } from "@/lib/i18n/home-copy";
 import { SITE_COPY } from "@/lib/i18n/site-copy";
 import { fmtCurrency, fmtNumber, fmtPercent } from "@family/lib/format";
 import type { ManifestEntry } from "@family/seo/manifest";
@@ -80,7 +81,7 @@ async function renderOg(): Promise<number> {
       let source = `OECD \u00b7 BIS \u00b7 ${site.domain}`;
       if (e.key === "home") {
         title = dict.meta.homeOgTitle;
-        sentence = dict.meta.homeOgDescription;
+        sentence = homeOgDescription(locale);
       } else if (e.kind === "data" || e.kind === "changelog") {
         const c = DATA_PAGES[locale][e.kind];
         title = c.h1;

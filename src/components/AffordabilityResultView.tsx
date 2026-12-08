@@ -17,7 +17,7 @@ import { CompareBars } from "@family/ui/CompareBars";
 import { BigNumber } from "@family/ui/BigNumber";
 import { ShareSheet } from "@family/ui/ShareSheet";
 import HistoricalChart from "./HistoricalChart";
-import { DATA_COPY } from "@/lib/i18n/data-copy";
+import { basisLabel, DATA_COPY } from "@/lib/i18n/data-copy";
 import MortgageBurdenChart from "./MortgageBurdenChart";
 import CrossCountrySnapshot from "./CrossCountrySnapshot";
 
@@ -137,7 +137,7 @@ export default function AffordabilityResultView({
           value={interpolate(t.result.priceToIncomeYears, {
             ratio: formatNumber(result.priceToIncomeRatio, locale),
           })}
-          sub={`${formatCurrency(country.medianHomePrice, country.currency, locale)} ${copy.median}`}
+          sub={`${formatCurrency(country.medianHomePrice, country.currency, locale)} · ${basisLabel(locale, country.priceBasis)}`}
         />
         <Stat
           label={t.result.downPaymentLabel}

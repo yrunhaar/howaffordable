@@ -6,7 +6,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { legacyIso2ToSlug } from "@/lib/legacy-countries";
+import { legacyIso2ToSlug, REMOVED_SECTIONS } from "@/lib/legacy-countries";
 import { buildRedirects, renderRedirectsFile } from "@family/seo/redirects";
 import { router } from "@/site.config";
 
@@ -14,7 +14,7 @@ const root = resolve(import.meta.dirname, "../..");
 const legacy = readFileSync(resolve(root, "data/legacy-urls.txt"), "utf8").split("\n").filter(Boolean);
 
 const iso2ToSlug = legacyIso2ToSlug(legacy);
-const build = buildRedirects(legacy, { router, iso2ToSlug });
+const build = buildRedirects(legacy, { router, iso2ToSlug, removedSections: REMOVED_SECTIONS });
 const content = renderRedirectsFile(build);
 const target = resolve(root, "public/_redirects");
 

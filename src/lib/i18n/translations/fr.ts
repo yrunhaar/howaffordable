@@ -8,7 +8,7 @@ export const fr: Dictionary = {
       "Un outil libre et gratuit qui prend vos revenus et votre épargne et vous dit quel type de logement cela permet d'acheter dans votre pays, comment l'accessibilité a évolué depuis 1990 et où votre argent va le plus loin dans le monde.",
     homeOgTitle: "Puis-je m'offrir une maison ?",
     homeOgDescription:
-      "Prix réels, revenus réels, taux d'intérêt réels. Voyez votre score d'accessibilité dans votre pays et dans 47 autres. Sans inscription.",
+      "Prix réels, revenus réels, taux d'intérêt réels. Voyez votre score d'accessibilité dans votre pays et dans {others} autres. Sans inscription.",
   },
   nav: {
     home: "À quel point abordable ?",
@@ -42,16 +42,16 @@ export const fr: Dictionary = {
     previewCta: "Open the full map",
   },
   country: {
-    headlineTemplate: "Pouvez-vous vous offrir un logement en {country} ?",
+    headlineTemplate: "Pouvez-vous vous offrir un logement {inCountry} ?",
     verdictAffordable: "Abordable selon les standards historiques",
     verdictStretch: "Tendu, au-dessus de la norme historique",
     verdictUnaffordable: "Inaccessible selon la classification de Demographia",
     verdictOutOfReach: "Hors de portée pour le foyer médian",
     bodyTemplate:
-      "Le logement médian en {country} coûte {price} et le foyer médian gagne {income}, soit un ratio prix/revenu de {ratio}×. Classé {rank} sur {total} pour le coût du logement par rapport au revenu.",
-    statMedianHomeLabel: "Prix médian du logement",
+      "Un logement typique en {country} coûte {price} et un foyer typique gagne {income}, soit un ratio prix/revenu de {ratio}×. Classé {rank} sur {total} pour le coût du logement par rapport au revenu.",
+    statMedianHomeLabel: "Prix du logement",
     statMedianHomeSub: "{anchor}",
-    statMedianIncomeLabel: "Revenu médian du foyer",
+    statMedianIncomeLabel: "Revenu du foyer",
     statMedianIncomeSub: "après impôts",
     statMortgageLabel: "Taux moyen du prêt immobilier",
     statMortgageSub: "apport min. {pct} %",

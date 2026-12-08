@@ -14,3 +14,6 @@ export function legacyIso2ToSlug(legacyUrls: readonly string[]): Readonly<Record
   }
   return Object.fromEntries(COUNTRIES.filter((c) => seen.has(c.iso2.toLowerCase())).map((c) => [c.iso2.toLowerCase(), c.slug]));
 }
+
+/** Removed sections (no source for their data) -> closest relevant page. */
+export const REMOVED_SECTIONS: Readonly<Record<string, string>> = { cities: "/compare" };

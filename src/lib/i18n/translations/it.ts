@@ -8,7 +8,7 @@ export const it: Dictionary = {
       "Uno strumento gratuito e aperto che parte dal tuo reddito e dai tuoi risparmi e ti dice che tipo di casa puoi permetterti nel tuo paese, come è cambiata l'accessibilità dal 1990 e dove al mondo i tuoi soldi rendono di più.",
     homeOgTitle: "Posso permettermi una casa?",
     homeOgDescription:
-      "Prezzi reali, redditi reali, tassi di interesse reali. Vedi il tuo punteggio di accessibilità nel tuo paese e in altri 47. Senza login.",
+      "Prezzi reali, redditi reali, tassi di interesse reali. Vedi il tuo punteggio di accessibilità nel tuo paese e in altri {others}. Senza login.",
   },
   nav: {
     home: "Quanto è accessibile?",
@@ -42,16 +42,16 @@ export const it: Dictionary = {
     previewCta: "Open the full map",
   },
   country: {
-    headlineTemplate: "Puoi permetterti una casa in {country}?",
+    headlineTemplate: "Puoi permetterti una casa {inCountry}?",
     verdictAffordable: "Accessibile rispetto agli standard storici",
     verdictStretch: "Al limite, sopra la norma storica",
     verdictUnaffordable: "Inaccessibile secondo la classificazione di Demographia",
     verdictOutOfReach: "Fuori portata per la famiglia mediana",
     bodyTemplate:
-      "La casa mediana in {country} costa {price} e la famiglia mediana guadagna {income}, un rapporto prezzo/reddito di {ratio}×. Posizione {rank} su {total} per costo della casa rispetto al reddito.",
-    statMedianHomeLabel: "Prezzo mediano della casa",
+      "Una casa tipica in {country} costa {price} e una famiglia tipica guadagna {income}, un rapporto prezzo/reddito di {ratio}×. Posizione {rank} su {total} per costo della casa rispetto al reddito.",
+    statMedianHomeLabel: "Prezzo della casa",
     statMedianHomeSub: "{anchor}",
-    statMedianIncomeLabel: "Reddito mediano del nucleo",
+    statMedianIncomeLabel: "Reddito del nucleo",
     statMedianIncomeSub: "al netto delle tasse",
     statMortgageLabel: "Tasso medio del mutuo",
     statMortgageSub: "anticipo min. {pct} %",

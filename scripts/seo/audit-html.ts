@@ -10,6 +10,7 @@ import { LOCALE_CODES } from "@family/i18n/locales";
 import { localePath } from "@family/i18n/urls";
 import { validateBlock } from "@family/seo/jsonld";
 import type { ManifestEntry } from "@family/seo/manifest";
+import { QUALITY_BAR } from "@family/seo/quality";
 
 const root = process.cwd();
 const entries = JSON.parse(readFileSync(join(root, "src/generated/routes.json"), "utf8")) as ManifestEntry[];
@@ -30,6 +31,15 @@ for (const e of entries) {
     pages++;
     const html = readFileSync(file, "utf8");
     const body = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "");
+    if (e.kind === "country") {
+      // Thin-page gate on the rendered page, not on the declared model.
+      // Intl.Segmenter counts CJK words too (whitespace splitting undercounts ja / zh-cn).
+      const text = body.replace(/<[^>]+>/g, " ");
+      const words = [...new Intl.Segmenter(locale, { granularity: "word" }).segment(text)].filter((x) => x.isWordLike).length;
+      const links = (body.match(/<a [^>]*href="\//g) ?? []).length;
+      if (words < QUALITY_BAR.words) fail(url, `rendered words ${words} < ${QUALITY_BAR.words}`);
+      if (links < QUALITY_BAR.links) fail(url, `rendered internal links ${links} < ${QUALITY_BAR.links}`);
+    }
     const h1 = (body.match(/<h1[\s>]/g) ?? []).length;
     if (h1 !== 1) fail(url, `${h1} <h1>`);
     const title = /<title>([^<]*)<\/title>/.exec(html)?.[1];

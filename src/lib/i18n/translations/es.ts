@@ -8,7 +8,7 @@ export const es: Dictionary = {
       "Una herramienta gratuita y abierta que toma tus ingresos y ahorros y te dice qué tipo de vivienda puedes comprar en tu país, cómo ha cambiado la accesibilidad desde 1990 y dónde rinde más tu dinero en el mundo.",
     homeOgTitle: "¿Puedo permitirme una casa?",
     homeOgDescription:
-      "Precios reales, ingresos reales, tipos de interés reales. Mira tu puntuación de accesibilidad en tu país y en otros 47. Sin registro.",
+      "Precios reales, ingresos reales, tipos de interés reales. Mira tu puntuación de accesibilidad en tu país y en otros {others}. Sin registro.",
   },
   nav: {
     home: "¿Cuán asequible?",
@@ -42,16 +42,16 @@ export const es: Dictionary = {
     previewCta: "Open the full map",
   },
   country: {
-    headlineTemplate: "¿Puedes permitirte una casa en {country}?",
+    headlineTemplate: "¿Puedes permitirte una casa {inCountry}?",
     verdictAffordable: "Asequible según los estándares históricos",
     verdictStretch: "Justo, por encima de la norma histórica",
     verdictUnaffordable: "Inasequible según la clasificación de Demographia",
     verdictOutOfReach: "Fuera de alcance para el hogar mediano",
     bodyTemplate:
-      "La vivienda mediana en {country} cuesta {price} y el hogar mediano gana {income}, una relación precio-ingresos de {ratio}×. Posición {rank} de {total} en coste de vivienda respecto a los ingresos.",
-    statMedianHomeLabel: "Precio mediano de la vivienda",
+      "Una vivienda típica en {country} cuesta {price} y un hogar típico gana {income}, una relación precio-ingresos de {ratio}×. Posición {rank} de {total} en coste de vivienda respecto a los ingresos.",
+    statMedianHomeLabel: "Precio de la vivienda",
     statMedianHomeSub: "{anchor}",
-    statMedianIncomeLabel: "Ingresos medianos del hogar",
+    statMedianIncomeLabel: "Ingresos del hogar",
     statMedianIncomeSub: "después de impuestos",
     statMortgageLabel: "Tipo hipotecario medio",
     statMortgageSub: "entrada mínima {pct} %",

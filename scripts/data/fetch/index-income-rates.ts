@@ -51,7 +51,7 @@ export const incUsFred = defineFetcher({
   async fetch(ctx) {
     const raw = await ctx.get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=MEHOINUSA672N");
     const o = lastFred(raw);
-    return { raw, rows: [{ geo: "US", year: yearOf(o.date), metric: "income_median_household", value: o.value, unit: "USD/year (real 2024 $)", tag: String(yearOf(o.date)) }], vintage: `y${yearOf(o.date)}` };
+    return { raw, rows: [{ geo: "US", year: yearOf(o.date), metric: "income_median_household", value: o.value, unit: "USD/year (CPI-U-RS-adjusted dollars, as published by FRED)", tag: String(yearOf(o.date)) }], vintage: `y${yearOf(o.date)}` };
   },
 });
 

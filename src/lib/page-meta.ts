@@ -4,6 +4,7 @@
  */
 import type { Metadata } from "next";
 import { getDictionary, interpolate } from "@/lib/i18n";
+import { homeOgDescription } from "@/lib/i18n/home-copy";
 import { MAP_TITLE, PAGE_STRINGS, type SectionKey } from "@/lib/i18n/page-strings";
 import { getCountryBySlug } from "@family/i18n/countries";
 import type { LocaleCode } from "@family/i18n/locales";
@@ -31,18 +32,31 @@ export function homeMetadata(locale: LocaleCode): Metadata {
     title: meta.siteTitle,
     description: meta.homeDescription,
     ogTitle: meta.homeOgTitle,
-    ogDescription: meta.homeOgDescription,
+    ogDescription: homeOgDescription(locale),
   });
 }
 
+/** Titles that would otherwise collide across locales (identical nav labels): every page title stays unique. */
+const FAQ_TITLE: Readonly<Record<LocaleCode, string>> = {
+  en: "FAQ: how affordability is calculated", es: "Preguntas frecuentes sobre la asequibilidad", de: "FAQ: Wie Erschwinglichkeit berechnet wird",
+  fr: "FAQ : comment l'accessibilité est calculée", pt: "Perguntas frequentes sobre acessibilidade", it: "Domande frequenti sull'accessibilità",
+  ja: "よくある質問：計算方法とデータ", "zh-cn": "常见问题：负担能力如何计算",
+};
+const TITLE_OVERRIDE: Readonly<Partial<Record<LocaleCode, Partial<Record<SectionKey, string>>>>> = {
+  pt: { compare: "Comparar países lado a lado", methodology: "Metodologia e fontes dos dados" },
+  it: { methodology: "Metodologia e fonti dei dati" },
+};
+
 function sectionTitle(locale: LocaleCode, section: SectionKey): string {
   const t = getDictionary(locale);
+  const override = TITLE_OVERRIDE[locale]?.[section];
+  if (override) return override;
   switch (section) {
     case "compare": return t.nav.compare;
     case "report": return t.report.title;
     case "map": return MAP_TITLE[locale];
     case "about": return t.nav.about;
-    case "faq": return t.nav.faq;
+    case "faq": return FAQ_TITLE[locale];
     case "methodology": return t.nav.methodology;
   }
 }

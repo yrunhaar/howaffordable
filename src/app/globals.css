@@ -79,3 +79,9 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .chart-reveal { animation: none; }
 }
+
+/* Long unbroken strings (URLs in prose) must wrap instead of widening the page on phones. */
+main p,
+main li {
+  overflow-wrap: break-word;
+}

@@ -50,7 +50,7 @@ export function HomeHero({ locale, h1, copy, initialCountry, viewCountry }: Home
     [locale, bcp47],
   );
   const money = useMemo(
-    () => new Intl.NumberFormat(bcp47, { style: "currency", currency: country.currency, notation: "compact", maximumFractionDigits: 1 }),
+    () => new Intl.NumberFormat(bcp47, { style: "currency", currency: country.currency, maximumFractionDigits: 0 }),
     [bcp47, country.currency],
   );
   const grouped = useMemo(() => new Intl.NumberFormat(bcp47, { maximumFractionDigits: 0 }), [bcp47]);
@@ -89,7 +89,7 @@ export function HomeHero({ locale, h1, copy, initialCountry, viewCountry }: Home
         inputMode="numeric"
         autoComplete="off"
         value={grouped.format(value)}
-        size={Math.max(4, grouped.format(value).length)}
+        style={{ width: `${Math.max(3, grouped.format(value).length) + 0.6}ch` }}
         onChange={(e) => {
           set(numeric(e.target.value));
           setEdited(true);
@@ -152,8 +152,8 @@ export function HomeHero({ locale, h1, copy, initialCountry, viewCountry }: Home
             gapLabel={short === 0 ? copy.within : interpolate(copy.shortBy, { pct: String(short) })}
             depositLabel={interpolate(copy.deposit, { have: fmt(dep.have), need: fmt(dep.need) })}
           />
-          <Link href={localePath(locale, `/${countrySlug(code)}`)} className="link-draw mt-6 inline-block text-sm font-semibold text-accent-text">
-            {viewCountry}: {name} →
+          <Link href={localePath(locale, `/${countrySlug(code)}`)} aria-label={`${viewCountry}: ${name}`} className="link-draw mt-6 inline-block text-sm font-semibold text-accent-text">
+            {name} →
           </Link>
         </div>
       </section>

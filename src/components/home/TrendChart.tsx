@@ -24,6 +24,7 @@ export function TrendChart({ series, panel, name, panelLabel, youLabel, you, fmt
   const [hostRef, width] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   if (series.length < 2) return null;
+  const last = series[series.length - 1];
   const y0 = series[0].year;
   const y1 = series[series.length - 1].year;
   const yMax = Math.ceil(Math.max(...series.map((p) => p.priceToIncome), ...panel.map((p) => p.priceToIncome), you) * 1.08);
@@ -35,8 +36,7 @@ export function TrendChart({ series, panel, name, panelLabel, youLabel, you, fmt
   const line = path(series);
   const area = `${line} L${x(y1)},${y(0)} L${x(y0)},${y(0)} Z`;
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * yMax);
-  const last = series[series.length - 1];
-  const panelLast = panel[panel.length - 1];
+    const panelLast = panel[panel.length - 1];
   const h = hover === null ? null : series[hover];
   const hp = h ? panel.find((p) => p.year === h.year) : undefined;
   const years = [y0, Math.round((y0 + y1) / 2), y1];
@@ -66,7 +66,7 @@ export function TrendChart({ series, panel, name, panelLabel, youLabel, you, fmt
         <path d={area} className="draw-area fill-accent opacity-10" />
         {panel.length > 1 ? <path d={path(panel)} pathLength={1} className="draw-line fill-none stroke-fg-subtle [stroke-dasharray:1] [stroke-linecap:round] [stroke-width:2]" /> : null}
         <path d={line} pathLength={1} className="draw-line fill-none stroke-accent [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:3]" />
-        {you > 0 && you < yMax ? (
+        {you > 0 && you < yMax && Math.abs(you - last.priceToIncome) > yMax * 0.07 ? (
           <g className="end-label" style={{ ["--i" as string]: 1 }}>
             <line x1={PAD.l} x2={PAD.l + iw} y1={y(you)} y2={y(you)} className="stroke-fg-muted [stroke-dasharray:2_4]" />
             <text x={PAD.l + iw + 8} y={y(you) + 4} className="fill-fg text-[13px] font-semibold">{youLabel}</text>

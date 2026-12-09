@@ -8,7 +8,7 @@ export default function HomeTopics({ heading, locale = "en" }: { readonly headin
   const all = guides(locale);
   if (all.length === 0) return null;
   return (
-    <ul className="grid border-t border-hairline sm:grid-cols-2 lg:grid-cols-3" data-topics aria-label={heading}>
+    <ul className="grid gap-x-10 border-t border-hairline sm:grid-cols-2 lg:grid-cols-3" data-topics aria-label={heading}>
       {all.map((g) => (
         <li key={g.slug} className="border-b border-hairline">
           <Link href={localePath(locale, `/guides/${g.slug}`)} className="group flex min-h-11 items-baseline justify-between gap-4 py-4 no-underline">

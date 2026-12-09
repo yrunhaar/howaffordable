@@ -56,7 +56,7 @@ export default function HomeClient({ initialCountry, topics }: Props) {
       </Chapter>
 
       <Chapter no="03" title={ui.exploreCountries}>
-        <ul className="grid border-t border-hairline sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-x-10 border-t border-hairline sm:grid-cols-2 lg:grid-cols-3">
           {countries.map((c) => (
             <li key={c.code} className="border-b border-hairline">
               <Link href={localePath(locale, `/${c.slug}`)} className="group flex items-baseline justify-between gap-4 py-4 no-underline">

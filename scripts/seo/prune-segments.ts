@@ -20,7 +20,7 @@ import { LOCALE_CODES } from "@family/i18n/locales";
 import { keptSegmentDirs, shouldPrune } from "./prune-segments-lib";
 
 /** Header nav targets (src/components/Navigation.tsx): prefetched from every page, so keep their segments. */
-const NAV_PATHS = ["/", "/compare", "/map", "/report"] as const;
+const NAV_PATHS = ["/", "/compare", "/map", "/report", "/methodology"] as const;
 const KEEP = keptSegmentDirs(LOCALE_CODES, NAV_PATHS);
 
 function prune(dir: string, rel = ""): { removed: number; left: number } {

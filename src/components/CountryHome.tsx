@@ -53,7 +53,7 @@ export default function CountryHome({ country }: Props) {
       code: c,
       ratio: COUNTRIES[c].medianHomePrice / COUNTRIES[c].medianHouseholdIncome,
     }))
-    .sort((a, b) => b.ratio - a.ratio);
+    .sort((a, b) => a.ratio - b.ratio); // rank 1 = lowest price-to-income = most affordable
   const rank = ranked.findIndex((r) => r.code === country.code) + 1;
   const total = ranked.length;
 

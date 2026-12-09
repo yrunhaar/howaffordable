@@ -45,7 +45,7 @@ export default function HomeClient({ initialCountry, topics }: Props) {
   return (
     <main id="main" className="flex-1">
       <HomeHero locale={locale} h1={t.home.headline} copy={bs} initialCountry={initialCountry} viewCountry={ui.viewCountry} />
-      <PullQuote {...QUOTES.udhr25} sourceLabel={v2.quoteSource} />
+      <div className="quote-long"><PullQuote {...QUOTES.udhr25} sourceLabel={v2.quoteSource} /></div>
       <BillionaireTeaser copy={bs} locale={locale} />
 
       <Chapter no="02" id="why" title={v2.purposeHeading}>

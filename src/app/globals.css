@@ -85,3 +85,6 @@ main p,
 main li {
   overflow-wrap: break-word;
 }
+
+/* Long verbatim quote (UDHR Art. 25): smaller display size, wider measure. */
+.quote-long blockquote p { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); max-width: 34ch; line-height: 1.2; }

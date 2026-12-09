@@ -9,7 +9,7 @@ export function BillionaireTeaser({ copy, locale }: { readonly copy: HomeBroadsh
   return (
     <Reveal as="section" className="container-page pt-24" aria-labelledby="teaser-h">
       <div className="grid gap-x-6 border-t border-fg pt-6 md:grid-cols-[64px_minmax(0,1fr)]">
-        <span aria-hidden="true" className="num text-sm font-semibold leading-[1.9] text-accent-text">↗</span>
+        <span aria-hidden="true" className="num text-sm font-semibold leading-none pt-[0.55rem] text-accent-text">↗</span>
         <div>
           <h2 id="teaser-h" className="m-0 font-display text-3xl font-medium">{copy.teaserHeading}</h2>
           <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-fg-muted">{copy.teaserBody}</p>

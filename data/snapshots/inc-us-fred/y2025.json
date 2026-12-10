@@ -1,1 +1,1 @@
-{"dataset":"inc-us-fred","vintage":"y2025","rows":[{"geo":"US","year":2025,"metric":"income_median_household","value":87460,"unit":"USD/year (real 2024 $)","tag":"2025"}]}
+{"dataset":"inc-us-fred","vintage":"y2025","rows":[{"geo":"US","year":2025,"metric":"income_median_household","value":87460,"unit":"USD/year (CPI-U-RS-adjusted dollars, as published by FRED)","tag":"2025"}]}

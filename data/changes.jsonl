@@ -28,3 +28,5 @@
 {"date":"2026-12-08","dataset":"inc-au-wpi","source_id":"inc-au-wpi","vintage_from":null,"vintage_to":"2015","kind":"added","changes":0,"rows":11}
 {"date":"2026-12-10","dataset":"inc-us-fred","source_id":"inc-us-fred","vintage_from":"y2025","vintage_to":"y2025","kind":"revised","changes":0,"rows":1}
 {"date":"2026-12-10","dataset":"rate-us","source_id":"rate-us","vintage_from":"2026-12-03","vintage_to":"2026-12-10","kind":"new-vintage","changes":1,"rows":1}
+{"date":"2026-12-16","dataset":"lvl-gb","source_id":"lvl-gb","vintage_from":"2026-09","vintage_to":"2026-10","kind":"new-vintage","changes":1,"rows":1}
+{"date":"2026-12-16","dataset":"lvl-ie","source_id":"lvl-ie","vintage_from":"2026-09","vintage_to":"2026-10","kind":"new-vintage","changes":1,"rows":1}

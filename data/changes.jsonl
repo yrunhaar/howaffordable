@@ -31,3 +31,5 @@
 {"date":"2026-12-16","dataset":"lvl-gb","source_id":"lvl-gb","vintage_from":"2026-09","vintage_to":"2026-10","kind":"new-vintage","changes":1,"rows":1}
 {"date":"2026-12-16","dataset":"lvl-ie","source_id":"lvl-ie","vintage_from":"2026-09","vintage_to":"2026-10","kind":"new-vintage","changes":1,"rows":1}
 {"date":"2026-12-18","dataset":"rate-us","source_id":"rate-us","vintage_from":"2026-12-10","vintage_to":"2026-12-17","kind":"new-vintage","changes":1,"rows":1}
+{"date":"2026-12-22","dataset":"lvl-nl","source_id":"lvl-nl","vintage_from":"2026-10","vintage_to":"2026-11","kind":"new-vintage","changes":1,"rows":1}
+{"date":"2026-12-22","dataset":"lvl-be","source_id":"lvl-be","vintage_from":"2026-Q2","vintage_to":"2026-Q3","kind":"new-vintage","changes":1,"rows":1}

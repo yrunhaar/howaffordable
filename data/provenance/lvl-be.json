@@ -3,15 +3,15 @@
   "source_id": "lvl-be",
   "source_url": "https://bestat.statbel.fgov.be/bestat/",
   "licence": "CC BY 4.0 (Statbel open data)",
-  "retrieved_at": "2026-12-08",
-  "checked_at": "2026-12-16",
+  "retrieved_at": "2026-12-22",
+  "checked_at": "2026-12-22",
   "latest_year": 2026,
-  "vintage": "2026-Q2",
-  "sha256": "6f6e7d6330e1bc930f5a8de43de0fadc7a00ce180594b0ab38016c49a14ca7e9",
-  "snapshot_sha256": "98e75f0699a397faaea32168622b13ad9b826457c67ad444fb2a6c73c2ea2d6c",
+  "vintage": "2026-Q3",
+  "sha256": "3a429f4453a3fc6bfeaf876f24b83cb1627a713e0e4b97568b9edbe0bdf279e9",
+  "snapshot_sha256": "343469fb6a3b811ce3ec8899eaae75ba0b4bff9460068c74bfcf1255303153d2",
   "rows": 1,
   "countries": 1,
   "schema_v": 1,
   "fetcher_v": 1,
-  "updated_at": "2026-12-08"
+  "updated_at": "2026-12-22"
 }

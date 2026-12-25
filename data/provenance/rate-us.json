@@ -3,15 +3,15 @@
   "source_id": "rate-us",
   "source_url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
   "licence": "Freddie Mac PMMS via FRED; cite source",
-  "retrieved_at": "2026-12-18",
-  "checked_at": "2026-12-18",
+  "retrieved_at": "2026-12-25",
+  "checked_at": "2026-12-25",
   "latest_year": 2026,
-  "vintage": "2026-12-17",
-  "sha256": "765aa0c382ada4a3380f09f05ad29e98986a184686471d06969180382152367e",
-  "snapshot_sha256": "66bd2e996fbe7daff4266a9e6ecd696d4be54e0c9b69236524e679221aeb2e19",
+  "vintage": "2026-12-24",
+  "sha256": "2b4187103dd343ad909e6cfa2585edd4e78098917d5c732697952d1ff6f12db6",
+  "snapshot_sha256": "ad65afed29ec77cd79c6d807db03530b4bdca561ffad2320ad7535a31b092767",
   "rows": 1,
   "countries": 1,
   "schema_v": 1,
   "fetcher_v": 1,
-  "updated_at": "2026-12-18"
+  "updated_at": "2026-12-25"
 }
